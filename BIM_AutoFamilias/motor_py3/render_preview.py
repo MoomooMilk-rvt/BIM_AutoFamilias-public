@@ -4,8 +4,7 @@ from pathlib import Path
 import fitz  # pymupdf
 from PIL import Image
 
-BASE_DIR = Path(r"C:\BIM_AutoFamilias")
-PREVIEW_PNG = BASE_DIR / "salidas" / "preview_hoja.png"
+from config_app import PREVIEW_PNG
 
 def main():
     if len(sys.argv) < 2:

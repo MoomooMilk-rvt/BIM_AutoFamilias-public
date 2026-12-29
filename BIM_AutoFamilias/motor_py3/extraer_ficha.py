@@ -4,16 +4,8 @@ import time
 import json
 import subprocess
 from pathlib import Path
-import fitz  # pymupdf
-from PIL import Image
-from google import genai
-from google.genai import types
 
-BASE_DIR = Path(r"C:\BIM_AutoFamilias")
-CONFIG_PATH = BASE_DIR / "motor_py3" / "config.json"
-SALIDA_JSON = BASE_DIR / "salidas" / "ultimo_modelo.json"
-SCRIPT_CAD = BASE_DIR / "motor_py3" / "generar_cad.py"
-PYTHON_EXE = BASE_DIR / "motor_py3" / "venv" / "Scripts" / "python.exe"
+from config_app import PYTHON_EXE, SALIDA_JSON, SCRIPT_CAD, cargar_config
 
 PROMPT_TABLA = """
 Eres un extractor técnico BIM. Analiza esta ficha técnica y primero IDENTIFICA el tipo de bomba:
@@ -116,12 +108,37 @@ Notas clave:
 """
 
 
-def val(cotas, key, default):
-    v = cotas.get(key)
-    try:
-        return float(v) if v is not None else float(default)
-    except Exception:
-        return float(default)
+class Cotas(dict):
+    """Mantiene la trazabilidad de una sola construcción sin modificar la ficha."""
+
+    def __init__(self, info):
+        super().__init__(info.get("cotas") or {})
+        self.por_defecto = []
+        self.advertencias = []
+
+    def corregir(self, clave, valor, factor, dividir=False):
+        nuevo = valor / factor if dividir else valor * factor
+        operacion = "/" if dividir else "×"
+        self.advertencias.append(
+            f"Autocorrección de {clave}: {valor:g} {operacion}{factor:g} = {nuevo:g} mm."
+        )
+        return nuevo
+
+    def trazabilidad(self):
+        return {"cotas_por_defecto": self.por_defecto, "advertencias": self.advertencias}
+
+
+def val(cotas, key, default, alterna=None):
+    for clave in (key, alterna):
+        if clave is None or cotas.get(clave) is None:
+            continue
+        try:
+            return float(cotas[clave])
+        except Exception:
+            continue
+    if isinstance(cotas, Cotas):
+        cotas.por_defecto.append(key)
+    return float(default)
 
 
 def agregar_pernos_brida_y(piezas, prefijo, x, y, z, radio_circulo, n_pernos=8, r_perno=7.5, largo=38.0):
@@ -157,7 +174,7 @@ def agregar_pernos_brida_x(piezas, prefijo, x, y, z, radio_circulo, n_pernos=4, 
 
 
 def construir_bomba_splitcase_diesel(info: dict) -> dict:
-    c = info.get("cotas") or {}
+    c = Cotas(info)
 
     HB = val(c, "HB", 1981)
     HA = val(c, "HA", 813)
@@ -305,7 +322,7 @@ def construir_bomba_splitcase_diesel(info: dict) -> dict:
 
     nombre_fam = "{}_Diesel_{}".format((info.get("fabricante") or "Bomba").replace(" ", "_"), (info.get("modelo") or "Modelo").replace(" ", "_").replace("/", "-"))
     return {
-        "metadata": {"nombre_familia": nombre_fam, "categoria": "Mechanical Equipment", "plantilla_rft": "Metric Mechanical Equipment.rft", "unidades": "mm", "modo_geometria": "cad_step"},
+        "metadata": {**c.trazabilidad(), "nombre_familia": nombre_fam, "categoria": "Mechanical Equipment", "plantilla_rft": "Metric Mechanical Equipment.rft", "unidades": "mm", "modo_geometria": "cad_step"},
         "tipos": [{"nombre": "{}_{}".format(info.get("modelo") or "Base", (info.get("potencia") or "").replace(" ", "")), "parametros": {"Fabricante": info.get("fabricante") or "", "Modelo": info.get("modelo") or "", "Tamano": info.get("tamano") or "", "Potencia": info.get("potencia") or "", "Succion_mm": suc_d, "Descarga_mm": des_d}}],
         "geometria": piezas,
         "conectores": [
@@ -317,7 +334,7 @@ def construir_bomba_splitcase_diesel(info: dict) -> dict:
 
 
 def construir_bomba_vertical_multietapa(info: dict) -> dict:
-    c = info.get("cotas") or {}
+    c = Cotas(info)
 
     A = val(c, "A", 429)
     B = val(c, "B", 284)
@@ -411,7 +428,7 @@ def construir_bomba_vertical_multietapa(info: dict) -> dict:
 
     nombre_fam = "{}_Vertical_{}".format((info.get("fabricante") or "Bomba").replace(" ", "_"), (info.get("modelo") or "Multietapa").replace(" ", "_").replace("/", "-"))
     return {
-        "metadata": {"nombre_familia": nombre_fam, "categoria": "Mechanical Equipment", "plantilla_rft": "Metric Mechanical Equipment.rft", "unidades": "mm", "modo_geometria": "cad_step"},
+        "metadata": {**c.trazabilidad(), "nombre_familia": nombre_fam, "categoria": "Mechanical Equipment", "plantilla_rft": "Metric Mechanical Equipment.rft", "unidades": "mm", "modo_geometria": "cad_step"},
         "tipos": [{"nombre": "{}_{}".format(info.get("modelo") or "Base", (info.get("potencia") or "").replace(" ", "")), "parametros": {"Fabricante": info.get("fabricante") or "", "Modelo": info.get("modelo") or "", "Altura_Total_mm": A + B, "Brida_a_Brida_mm": largo_bb, "Succion_mm": suc_d, "Descarga_mm": des_d}}],
         "geometria": piezas,
         "conectores": [
@@ -423,7 +440,7 @@ def construir_bomba_vertical_multietapa(info: dict) -> dict:
 
 
 def construir_bomba_splitcase(info: dict) -> dict:
-    c = info.get("cotas") or {}
+    c = Cotas(info)
 
     HB = val(c, "HB", 1219)
     HA = val(c, "HA", 457)
@@ -513,7 +530,7 @@ def construir_bomba_splitcase(info: dict) -> dict:
 
     nombre_fam = "{}_Splitcase_{}".format((info.get("fabricante") or "Bomba").replace(" ", "_"), (info.get("modelo") or "Modelo").replace(" ", "_").replace("/", "-"))
     return {
-        "metadata": {"nombre_familia": nombre_fam, "categoria": "Mechanical Equipment", "plantilla_rft": "Metric Mechanical Equipment.rft", "unidades": "mm", "modo_geometria": "cad_step"},
+        "metadata": {**c.trazabilidad(), "nombre_familia": nombre_fam, "categoria": "Mechanical Equipment", "plantilla_rft": "Metric Mechanical Equipment.rft", "unidades": "mm", "modo_geometria": "cad_step"},
         "tipos": [{"nombre": "{}_{}".format(info.get("modelo", "Base"), (info.get("potencia") or "").replace(" ", "")), "parametros": {"Fabricante": info.get("fabricante") or "", "Modelo": info.get("modelo") or "", "Tamano": info.get("tamano") or "", "Potencia": info.get("potencia") or "", "Succion_mm": suc_d, "Descarga_mm": des_d}}],
         "geometria": piezas,
         "conectores": [
@@ -525,7 +542,7 @@ def construir_bomba_splitcase(info: dict) -> dict:
 
 
 def construir_tanque_gas_estacionario(info: dict) -> dict:
-    c = info.get("cotas") or {}
+    c = Cotas(info)
 
     # Cotas por defecto basadas en CYTSA 120 L (en mm)
     A = val(c, "A", 508.0)          # Diámetro
@@ -537,29 +554,29 @@ def construir_tanque_gas_estacionario(info: dict) -> dict:
 
     # Autocorrección si la IA dejó algún valor en cm (falta x10) o lo multiplicó de más (sobra /10)
     if A > 0 and A < 150:
-        A *= 10.0
+        A = c.corregir("A", A, 10.0)
     if C > 0 and C < 180 and A >= 200:
-        C *= 10.0
+        C = c.corregir("C", C, 10.0)
     if B > 0 and B < 200 and A >= 200:
-        B *= 10.0
+        B = c.corregir("B", B, 10.0)
     if D > 0 and D < 120 and A >= 200:
-        D *= 10.0
+        D = c.corregir("D", D, 10.0)
     if E > 0 and E < 100 and A >= 200:
-        E *= 10.0
+        E = c.corregir("E", E, 10.0)
     if F > 0 and F < 12 and A >= 200:
-        F *= 10.0
+        F = c.corregir("F", F, 10.0)
 
     # Si B quedó exageradamente largo respecto al diámetro A (ej. 7049 mm en vez de 704.9 mm)
     if A > 0 and B > A * 4.5:
-        B /= 10.0
+        B = c.corregir("B", B, 10.0, dividir=True)
     if A > 0 and C > A * 3.0:
-        C /= 10.0
+        C = c.corregir("C", C, 10.0, dividir=True)
     if B > 0 and D > B * 1.1:
-        D /= 10.0
+        D = c.corregir("D", D, 10.0, dividir=True)
     if A > 0 and E > A * 1.2:
-        E /= 10.0
+        E = c.corregir("E", E, 10.0, dividir=True)
     if A > 0 and F > A * 0.45:
-        F /= 10.0
+        F = c.corregir("F", F, 10.0, dividir=True)
     G_raw = c.get("G")
     try:
         G = float(G_raw) if G_raw is not None else None
@@ -657,6 +674,7 @@ def construir_tanque_gas_estacionario(info: dict) -> dict:
 
     return {
         "metadata": {
+            **c.trazabilidad(),
             "nombre_familia": nombre_fam,
             "categoria": "Mechanical Equipment",
             "plantilla_rft": "Metric Mechanical Equipment.rft",
@@ -694,13 +712,13 @@ def construir_tanque_gas_estacionario(info: dict) -> dict:
 
 
 def construir_cortina_aire(info: dict) -> dict:
-    c = info.get("cotas") or {}
+    c = Cotas(info)
 
     L = val(c, "L", 1500.0)
     A = val(c, "A", max(L - 80.0, 400.0))
     B = val(c, "B", A / 2.0)
-    prof = val(c, "profundidad", val(c, "C", 340.0))
-    alto = val(c, "alto", val(c, "D", 260.0))
+    prof = val(c, "profundidad", 340.0, alterna="C")
+    alto = val(c, "alto", 260.0, alterna="D")
 
     # Origen Z = 0 en la base de la cortina (cara de descarga hacia abajo -Z, aspiración al frente -Y)
     z_centro = alto / 2.0
@@ -829,6 +847,7 @@ def construir_cortina_aire(info: dict) -> dict:
 
     return {
         "metadata": {
+            **c.trazabilidad(),
             "nombre_familia": nombre_fam,
             "categoria": "Mechanical Equipment",
             "plantilla_rft": "Metric Mechanical Equipment.rft",
@@ -856,26 +875,26 @@ def construir_cortina_aire(info: dict) -> dict:
 
 
 def construir_bomba_duplex_vertical(info: dict) -> dict:
-    c = info.get("cotas") or {}
+    c = Cotas(info)
 
     # Cotas por defecto basadas en el skid dúplex (55" x 60" x 4", H=63", cabezales=10")
-    skid_x = val(c, "skid_largo", val(c, "L", 1400.0))
-    skid_y = val(c, "skid_ancho", val(c, "W", 1520.0))
+    skid_x = val(c, "skid_largo", 1400.0, alterna="L")
+    skid_y = val(c, "skid_ancho", 1520.0, alterna="W")
     skid_h = val(c, "skid_alto", 100.0)
     h_total = val(c, "altura_total", 1600.0)
     h_cab = val(c, "altura_cabezales", 250.0)
 
     # Autocorrección si la IA entregó metros en lugar de mm
     if 0.4 <= skid_x <= 5.0:
-        skid_x *= 1000.0
+        skid_x = c.corregir("skid_largo", skid_x, 1000.0)
     if 0.4 <= skid_y <= 5.0:
-        skid_y *= 1000.0
+        skid_y = c.corregir("skid_ancho", skid_y, 1000.0)
     if 0.04 <= skid_h <= 0.5:
-        skid_h *= 1000.0
+        skid_h = c.corregir("skid_alto", skid_h, 1000.0)
     if 0.8 <= h_total <= 4.0:
-        h_total *= 1000.0
+        h_total = c.corregir("altura_total", h_total, 1000.0)
     if 0.08 <= h_cab <= 1.2:
-        h_cab *= 1000.0
+        h_cab = c.corregir("altura_cabezales", h_cab, 1000.0)
 
     suc_d = float(info.get("succion_mm") or 63.5)   # 2.5"
     des_d = float(info.get("descarga_mm") or 50.8)  # 2"
@@ -1016,6 +1035,7 @@ def construir_bomba_duplex_vertical(info: dict) -> dict:
 
     return {
         "metadata": {
+            **c.trazabilidad(),
             "nombre_familia": nombre_fam,
             "categoria": "Mechanical Equipment",
             "plantilla_rft": "Metric Mechanical Equipment.rft",
@@ -1060,7 +1080,7 @@ def construir_bomba_duplex_vertical(info: dict) -> dict:
 
 
 def construir_valvula_expansion_termostatica(info: dict) -> dict:
-    c = info.get("cotas") or {}
+    c = Cotas(info)
 
     # Cotas por defecto basadas en Danfoss TE 5 Solder angleway (en mm)
     L1 = val(c, "L1", 17.0)
@@ -1076,17 +1096,17 @@ def construir_valvula_expansion_termostatica(info: dict) -> dict:
 
     # Autocorrección si la IA dejó algún valor en pulgadas (sin multiplicar x25.4)
     if 0 < h_diaf < 10.0:
-        h_diaf *= 25.4
+        h_diaf = c.corregir("altura_diafragma", h_diaf, 25.4)
     if 0 < h_bulbo < 10.0:
-        h_bulbo *= 25.4
+        h_bulbo = c.corregir("altura_bulbo", h_bulbo, 25.4)
     if 0 < d_bulbo < 3.0:
-        d_bulbo *= 25.4
+        d_bulbo = c.corregir("diametro_bulbo", d_bulbo, 25.4)
     if 0 < dist_bulbo < 8.0:
-        dist_bulbo *= 25.4
+        dist_bulbo = c.corregir("distancia_bulbo", dist_bulbo, 25.4)
     if 0 < h_ecual < 8.0:
-        h_ecual *= 25.4
+        h_ecual = c.corregir("altura_ecualizador", h_ecual, 25.4)
     if 0 < dist_ecual < 8.0:
-        dist_ecual *= 25.4
+        dist_ecual = c.corregir("distancia_ecualizador", dist_ecual, 25.4)
 
     d_in = float(info.get("succion_mm") or 22.0)    # 7/8 in / 22 mm ODF
     d_out = float(info.get("descarga_mm") or 28.0)  # 1-1/8 in / 28 mm ODM
@@ -1269,6 +1289,7 @@ def construir_valvula_expansion_termostatica(info: dict) -> dict:
 
     return {
         "metadata": {
+            **c.trazabilidad(),
             "nombre_familia": nombre_fam,
             "categoria": "Pipe Accessories",
             "plantilla_rft": "Metric Pipe Accessories.rft",
@@ -1313,6 +1334,17 @@ def construir_valvula_expansion_termostatica(info: dict) -> dict:
 
 
 
+ALIAS_CATALOGO = {
+    "tanque_gas_estacionario": {
+        "a": "Diametro_A_mm",
+        "b": "Longitud_B_mm",
+        "c": "Altura_C_mm",
+        "capacidad_litros": "Capacidad_Litros",
+        "tara_kg": "Tara_kg",
+    },
+}
+
+
 def fusionar_catalogo_tipos(datos_finales: dict, extraido: dict) -> dict:
     """Agrega todas las filas de 'catalogo_filas' a datos_finales['tipos'] sin duplicar."""
     filas = extraido.get("catalogo_filas")
@@ -1321,6 +1353,11 @@ def fusionar_catalogo_tipos(datos_finales: dict, extraido: dict) -> dict:
 
     tipos_actuales = list(datos_finales.get("tipos") or [])
     params_base = dict((tipos_actuales[0].get("parametros") or {}) if tipos_actuales else {})
+    tipo = (extraido.get("tipo_equipo") or "").strip().lower()
+    if not tipo and "Diametro_A_mm" in params_base:
+        tipo = "tanque_gas_estacionario"
+    canonicas = {k.lower(): k for k in params_base}
+    canonicas.update(ALIAS_CATALOGO.get(tipo, {}))
     nombres_existentes = {str(t.get("nombre") or "").strip().lower() for t in tipos_actuales}
 
     for i, fila in enumerate(filas, start=1):
@@ -1333,11 +1370,12 @@ def fusionar_catalogo_tipos(datos_finales: dict, extraido: dict) -> dict:
 
         params_fila = dict(params_base)
         for k, v in (fila.get("parametros") or {}).items():
-            if v is None:
+            if v is None or (isinstance(v, str) and not v.strip()):
                 continue
             clave = str(k).strip().replace(" ", "_").replace(",", "")
             if not clave:
                 continue
+            clave = canonicas.setdefault(clave.lower(), clave)
             if isinstance(v, (int, float, bool)):
                 params_fila[clave] = v
             else:
@@ -1380,9 +1418,13 @@ def parsear_paginas(texto: str, total_paginas: int):
 
 
 def cargar_imagenes(ruta_archivo: Path, paginas_str: str = ""):
+    from PIL import Image
+
     ext = ruta_archivo.suffix.lower()
     imagenes = []
     if ext == ".pdf":
+        import fitz
+
         doc = fitz.open(str(ruta_archivo))
         indices = parsear_paginas(paginas_str, len(doc))
         dpi = 250 if paginas_str.strip() else 200
@@ -1416,6 +1458,8 @@ def enriquecer_con_web(client, modelo: str, extraido: dict, tipo: str = "") -> d
     mod = (extraido.get("modelo") or "").strip()
     if not fab and not mod:
         return {}
+
+    from google.genai import types
 
     tipo_l = (tipo or extraido.get("tipo_equipo") or "").lower()
     if "diesel" in tipo_l:
@@ -1481,6 +1525,29 @@ def enriquecer_con_web(client, modelo: str, extraido: dict, tipo: str = "") -> d
     return {}
 
 
+CONSTRUCTORES = {
+    "bomba_splitcase": construir_bomba_splitcase,
+    "bomba_splitcase_diesel": construir_bomba_splitcase_diesel,
+    "bomba_vertical_multietapa": construir_bomba_vertical_multietapa,
+    "tanque_gas_estacionario": construir_tanque_gas_estacionario,
+    "cortina_aire": construir_cortina_aire,
+    "bomba_duplex_vertical": construir_bomba_duplex_vertical,
+    "valvula_expansion_termostatica": construir_valvula_expansion_termostatica,
+}
+
+
+def resolver_tipo_equipo(extraido):
+    tipo = str(extraido.get("tipo_equipo") or "").strip().lower()
+    cotas = extraido.get("cotas") or {}
+    if tipo in ("", "bomba_splitcase") and any(cotas.get(k) is not None for k in ("EL", "EY", "DSL")):
+        return "bomba_splitcase_diesel"
+    if tipo not in CONSTRUCTORES:
+        print(f"Tipo de equipo desconocido '{tipo}'. Tipos soportados: {', '.join(CONSTRUCTORES)}",
+              file=sys.stderr)
+        raise SystemExit(2)
+    return tipo
+
+
 def main():
     if len(sys.argv) < 2:
         print("Uso: python extraer_ficha.py <ruta_pdf_o_imagen> [paginas]")
@@ -1494,7 +1561,10 @@ def main():
     if not ruta_ficha.exists():
         raise FileNotFoundError(f"No existe el archivo: {ruta_ficha}")
 
-    config = json.loads(CONFIG_PATH.read_text(encoding="utf-8-sig"))
+    from google import genai
+    from google.genai import types
+
+    config = cargar_config()
     api_key = config.get("gemini_api_key", "").strip()
     modelo = config.get("modelo", "gemini-3.5-flash-lite")
 
@@ -1528,29 +1598,9 @@ def main():
         raise ultimo_error
 
     extraido = json.loads(limpiar_json(response.text))
-    tipo = (extraido.get("tipo_equipo") or "bomba_splitcase").strip().lower()
-    cotas = extraido.get("cotas") or {}
-
-    # Respaldo automático: si tiene cotas típicas de motor diésel, forzar constructor diésel
-    if tipo == "bomba_splitcase" and (cotas.get("EL") is not None or cotas.get("EY") is not None or cotas.get("DSL") is not None):
-        tipo = "bomba_splitcase_diesel"
-
+    tipo = resolver_tipo_equipo(extraido)
     print(f"Tipo detectado: {tipo} | {extraido.get('fabricante')} {extraido.get('modelo')}")
-
-    if tipo == "valvula_expansion_termostatica":
-        datos_finales = construir_valvula_expansion_termostatica(extraido)
-    elif tipo == "bomba_duplex_vertical":
-        datos_finales = construir_bomba_duplex_vertical(extraido)
-    elif tipo == "cortina_aire":
-        datos_finales = construir_cortina_aire(extraido)
-    elif tipo == "tanque_gas_estacionario":
-        datos_finales = construir_tanque_gas_estacionario(extraido)
-    elif tipo == "bomba_splitcase_diesel":
-        datos_finales = construir_bomba_splitcase_diesel(extraido)
-    elif tipo == "bomba_vertical_multietapa":
-        datos_finales = construir_bomba_vertical_multietapa(extraido)
-    else:
-        datos_finales = construir_bomba_splitcase(extraido)
+    datos_finales = CONSTRUCTORES[tipo](extraido)
 
     if usar_web:
         print("Buscando información complementaria en la web...")

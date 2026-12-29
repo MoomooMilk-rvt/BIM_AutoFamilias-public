@@ -1,12 +1,8 @@
 ﻿import math
 import json
-from pathlib import Path
 import cadquery as cq
 
-BASE_DIR = Path(r"C:\BIM_AutoFamilias")
-JSON_PATH = BASE_DIR / "salidas" / "ultimo_modelo.json"
-STEP_PATH = BASE_DIR / "salidas" / "solido_temp.step"
-STL_PATH = BASE_DIR / "salidas" / "solido_temp.stl"
+from config_app import SALIDA_JSON as JSON_PATH, STEP_PATH, STL_PATH
 
 
 def crear_caja(p: dict) -> cq.Workplane:
@@ -21,7 +17,6 @@ def crear_cilindro(p: dict) -> cq.Workplane:
     l = float(p["longitud"])
     eje = (p.get("eje") or "Z").upper()
 
-    sol = cq.Workplane("XY").circle(r).extrude(l, both=True)
     # extrude(l, both=True) crea longitud 2*l; usamos l/2.0
     sol = cq.Workplane("XY").circle(r).extrude(l / 2.0, both=True)
 

@@ -1,0 +1,331 @@
+{
+  "metadata": {
+    "cotas_por_defecto": [
+      "altura_diafragma",
+      "altura_bulbo",
+      "diametro_bulbo",
+      "distancia_bulbo",
+      "altura_ecualizador",
+      "distancia_ecualizador"
+    ],
+    "advertencias": [],
+    "nombre_familia": "Danfoss_Valvula_Expansion_TE_5",
+    "categoria": "Pipe Accessories",
+    "plantilla_rft": "Metric Pipe Accessories.rft",
+    "unidades": "mm",
+    "modo_geometria": "cad_step"
+  },
+  "tipos": [
+    {
+      "nombre": "TE_5_22x28mm",
+      "parametros": {
+        "Fabricante": "Danfoss",
+        "Modelo": "TE 5",
+        "Entrada_mm": 22.0,
+        "Salida_mm": 28.0,
+        "L1_mm": 17.0,
+        "L3_mm": 39.0,
+        "L4_mm": 52.0,
+        "D3_mm": 60.0
+      }
+    }
+  ],
+  "geometria": [
+    {
+      "id": "cuerpo_inf",
+      "tipo": "cilindro",
+      "origen": [
+        0,
+        0,
+        -5.85
+      ],
+      "eje": "Z",
+      "radio": 16.52,
+      "longitud": 40.08,
+      "material": "Bronce"
+    },
+    {
+      "id": "brida_orificio_media",
+      "tipo": "caja",
+      "origen": [
+        0,
+        0,
+        15.75
+      ],
+      "dimensiones": [
+        42.13,
+        42.13,
+        10.0
+      ],
+      "material": "Bronce"
+    },
+    {
+      "id": "cuerpo_sup",
+      "tipo": "cilindro",
+      "origen": [
+        0,
+        0,
+        26.77
+      ],
+      "eje": "Z",
+      "radio": 15.2,
+      "longitud": 41.15,
+      "material": "Bronce"
+    },
+    {
+      "id": "boquilla_entrada",
+      "tipo": "cilindro",
+      "origen": [
+        0,
+        0,
+        -30.5
+      ],
+      "eje": "Z",
+      "radio": 12.1,
+      "longitud": 17.0,
+      "material": "Bronce"
+    },
+    {
+      "id": "boquilla_salida",
+      "tipo": "cilindro",
+      "origen": [
+        26.0,
+        0,
+        0
+      ],
+      "eje": "X",
+      "radio": 15.12,
+      "longitud": 52.0,
+      "material": "Bronce"
+    },
+    {
+      "id": "collar_salida",
+      "tipo": "cilindro",
+      "origen": [
+        43.5,
+        0,
+        0
+      ],
+      "eje": "X",
+      "radio": 17.36,
+      "longitud": 17.0,
+      "material": "Bronce"
+    },
+    {
+      "id": "cuello_diafragma",
+      "tipo": "cilindro",
+      "origen": [
+        0,
+        0,
+        56.9
+      ],
+      "eje": "Z",
+      "radio": 14.04,
+      "longitud": 14.0,
+      "material": "Bronce"
+    },
+    {
+      "id": "diafragma_base",
+      "tipo": "cilindro",
+      "origen": [
+        0,
+        0,
+        66.9
+      ],
+      "eje": "Z",
+      "radio": 30.0,
+      "longitud": 8.0,
+      "material": "Acero Inoxidable"
+    },
+    {
+      "id": "diafragma_domo",
+      "tipo": "cilindro",
+      "origen": [
+        0,
+        0,
+        73.9
+      ],
+      "eje": "Z",
+      "radio": 24.6,
+      "longitud": 6.0,
+      "material": "Acero Inoxidable"
+    },
+    {
+      "id": "capilar_bobina_1",
+      "tipo": "cilindro",
+      "origen": [
+        0,
+        0,
+        86.9
+      ],
+      "eje": "Z",
+      "radio": 28.8,
+      "longitud": 10.0,
+      "material": "Cobre"
+    },
+    {
+      "id": "capilar_bobina_2",
+      "tipo": "cilindro",
+      "origen": [
+        0,
+        0,
+        97.9
+      ],
+      "eje": "Z",
+      "radio": 28.8,
+      "longitud": 10.0,
+      "material": "Cobre"
+    },
+    {
+      "id": "puerto_ecualizador",
+      "tipo": "cilindro",
+      "origen": [
+        17.4,
+        0,
+        31.5
+      ],
+      "eje": "X",
+      "radio": 6.5,
+      "longitud": 34.8,
+      "material": "Bronce"
+    },
+    {
+      "id": "ajuste_sobrecalentamiento",
+      "tipo": "cilindro",
+      "origen": [
+        -25.52,
+        0,
+        31.5
+      ],
+      "eje": "X",
+      "radio": 11.0,
+      "longitud": 18.0,
+      "material": "Bronce"
+    },
+    {
+      "id": "bulbo_sensor",
+      "tipo": "cilindro",
+      "origen": [
+        -31.45,
+        0,
+        43.5
+      ],
+      "eje": "Z",
+      "radio": 9.65,
+      "longitud": 74.9,
+      "material": "Acero Inoxidable"
+    },
+    {
+      "id": "bulbo_tapa_sup",
+      "tipo": "cilindro",
+      "origen": [
+        -31.45,
+        0,
+        83.95
+      ],
+      "eje": "Z",
+      "radio": 6.95,
+      "longitud": 6.0,
+      "material": "Acero Inoxidable"
+    },
+    {
+      "id": "tubo_capilar_bulbo",
+      "tipo": "cilindro",
+      "origen": [
+        -31.45,
+        0,
+        83.93
+      ],
+      "eje": "Z",
+      "radio": 2.0,
+      "longitud": 10.0,
+      "material": "Cobre"
+    },
+    {
+      "id": "tornillo_base_1",
+      "tipo": "cilindro",
+      "origen": [
+        -13.68,
+        -13.68,
+        -19.5
+      ],
+      "eje": "Z",
+      "radio": 4.2,
+      "longitud": 9.0,
+      "material": "Acero Inoxidable"
+    },
+    {
+      "id": "tornillo_base_2",
+      "tipo": "cilindro",
+      "origen": [
+        13.68,
+        -13.68,
+        -19.5
+      ],
+      "eje": "Z",
+      "radio": 4.2,
+      "longitud": 9.0,
+      "material": "Acero Inoxidable"
+    },
+    {
+      "id": "tornillo_base_3",
+      "tipo": "cilindro",
+      "origen": [
+        -13.68,
+        13.68,
+        -19.5
+      ],
+      "eje": "Z",
+      "radio": 4.2,
+      "longitud": 9.0,
+      "material": "Acero Inoxidable"
+    },
+    {
+      "id": "tornillo_base_4",
+      "tipo": "cilindro",
+      "origen": [
+        13.68,
+        13.68,
+        -19.5
+      ],
+      "eje": "Z",
+      "radio": 4.2,
+      "longitud": 9.0,
+      "material": "Acero Inoxidable"
+    }
+  ],
+  "conectores": [
+    {
+      "id": "entrada",
+      "disciplina": "Piping",
+      "sistema": "OtherPipe",
+      "origen": [
+        0,
+        0,
+        -39.0
+      ],
+      "direccion": [
+        0,
+        0,
+        -1
+      ],
+      "diametro_mm": 22.0
+    },
+    {
+      "id": "salida",
+      "disciplina": "Piping",
+      "sistema": "OtherPipe",
+      "origen": [
+        52.0,
+        0,
+        0
+      ],
+      "direccion": [
+        1,
+        0,
+        0
+      ],
+      "diametro_mm": 28.0
+    }
+  ]
+}

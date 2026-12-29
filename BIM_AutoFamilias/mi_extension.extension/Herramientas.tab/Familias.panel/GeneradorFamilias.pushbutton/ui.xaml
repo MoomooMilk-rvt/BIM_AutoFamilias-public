@@ -47,7 +47,7 @@
                     <Button x:Name="btnLeerFicha"
                             Content="Analizar Ficha"
                             Height="34" Padding="14,0"
-                            Background="#10B981" Foreground="White"
+                            Background="#047857" Foreground="White"
                             FontWeight="Bold" FontSize="12" Cursor="Hand"/>
                 </StackPanel>
             </Grid>
@@ -151,7 +151,7 @@
                             <TextBlock x:Name="txtSinPreview"
                                        Text="Sin vista previa.&#x0a;Pulsa &quot;Elegir PDF / IMG&quot; arriba."
                                        TextAlignment="Center" HorizontalAlignment="Center" VerticalAlignment="Center"
-                                       Foreground="#94A3B8" FontSize="12"/>
+                                       Foreground="#475569" FontSize="12"/>
                             <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
                                 <Image x:Name="imgPreview" Stretch="Uniform" Margin="4"/>
                             </ScrollViewer>
@@ -180,7 +180,7 @@
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
             <TextBlock Grid.Column="0" x:Name="txtEstado" Text="Listo." VerticalAlignment="Center" Foreground="#475569"/>
-            <Button Grid.Column="1" x:Name="btnCancelar" Content="Cancelar" Width="100" Height="34" Margin="0,0,8,0"/>
+            <Button Grid.Column="1" x:Name="btnCancelar" Content="Cancelar" IsCancel="True" Width="100" Height="34" Margin="0,0,8,0"/>
             <Button Grid.Column="2" x:Name="btnGenerar" Content="Generar Familia (.rfa)" Width="170" Height="34"
                     Background="#2563EB" Foreground="White" FontWeight="Bold"/>
         </Grid>

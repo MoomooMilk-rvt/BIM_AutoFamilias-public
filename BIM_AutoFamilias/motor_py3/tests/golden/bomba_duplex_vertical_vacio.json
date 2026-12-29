@@ -1,0 +1,570 @@
+{
+  "metadata": {
+    "nombre_familia": "Equipo_Bomba_Duplex_Duplex_TBDT-45",
+    "categoria": "Mechanical Equipment",
+    "plantilla_rft": "Metric Mechanical Equipment.rft",
+    "unidades": "mm",
+    "modo_geometria": "cad_step"
+  },
+  "tipos": [
+    {
+      "nombre": "Duplex_1400x1520",
+      "parametros": {
+        "Fabricante": "",
+        "Modelo": "TBDT-45",
+        "Skid_Largo_mm": 1400.0,
+        "Skid_Ancho_mm": 1520.0,
+        "Altura_Total_mm": 1600.0,
+        "Succion_mm": 63.5,
+        "Descarga_mm": 50.8
+      }
+    }
+  ],
+  "geometria": [
+    {
+      "id": "skid_base",
+      "tipo": "caja",
+      "origen": [
+        0,
+        0,
+        50.0
+      ],
+      "dimensiones": [
+        1400.0,
+        1520.0,
+        100.0
+      ],
+      "material": "Acero Estructural"
+    },
+    {
+      "id": "cabezal_succion",
+      "tipo": "cilindro",
+      "origen": [
+        -56.0,
+        -668.8,
+        250.0
+      ],
+      "eje": "X",
+      "radio": 36.51,
+      "longitud": 1204.0,
+      "material": "Acero Inoxidable"
+    },
+    {
+      "id": "brida_cabezal_succion",
+      "tipo": "cilindro",
+      "origen": [
+        -658.0,
+        -668.8,
+        250.0
+      ],
+      "eje": "X",
+      "radio": 61.91,
+      "longitud": 22,
+      "material": "Acero"
+    },
+    {
+      "id": "cabezal_descarga",
+      "tipo": "cilindro",
+      "origen": [
+        -56.0,
+        668.8,
+        250.0
+      ],
+      "eje": "X",
+      "radio": 29.21,
+      "longitud": 1204.0,
+      "material": "Acero Inoxidable"
+    },
+    {
+      "id": "brida_cabezal_descarga",
+      "tipo": "cilindro",
+      "origen": [
+        -658.0,
+        668.8,
+        250.0
+      ],
+      "eje": "X",
+      "radio": 49.53,
+      "longitud": 22,
+      "material": "Acero"
+    },
+    {
+      "id": "manometro_vastago",
+      "tipo": "cilindro",
+      "origen": [
+        92.0,
+        578.8,
+        320.0
+      ],
+      "eje": "Z",
+      "radio": 10,
+      "longitud": 90,
+      "material": "Bronce"
+    },
+    {
+      "id": "manometro_caratula",
+      "tipo": "cilindro",
+      "origen": [
+        92.0,
+        578.8,
+        395.0
+      ],
+      "eje": "Y",
+      "radio": 42,
+      "longitud": 26,
+      "material": "Acero Inoxidable"
+    },
+    {
+      "id": "b1_base",
+      "tipo": "caja",
+      "origen": [
+        -420.0,
+        0,
+        122.0
+      ],
+      "dimensiones": [
+        190,
+        220,
+        44
+      ],
+      "material": "Hierro Fundido"
+    },
+    {
+      "id": "b1_cabezal_inf",
+      "tipo": "cilindro",
+      "origen": [
+        -420.0,
+        0,
+        202.5
+      ],
+      "eje": "Z",
+      "radio": 72,
+      "longitud": 205.0,
+      "material": "Hierro Fundido"
+    },
+    {
+      "id": "b1_camisa",
+      "tipo": "cilindro",
+      "origen": [
+        -420.0,
+        0,
+        627.5
+      ],
+      "eje": "Z",
+      "radio": 56.0,
+      "longitud": 645.0,
+      "material": "Acero Inoxidable"
+    },
+    {
+      "id": "b1_cabezal_sup",
+      "tipo": "cilindro",
+      "origen": [
+        -420.0,
+        0,
+        968.0
+      ],
+      "eje": "Z",
+      "radio": 70,
+      "longitud": 36,
+      "material": "Hierro Fundido"
+    },
+    {
+      "id": "b1_linterna",
+      "tipo": "caja",
+      "origen": [
+        -420.0,
+        0,
+        1043.0
+      ],
+      "dimensiones": [
+        110,
+        110,
+        114.0
+      ],
+      "material": "Hierro Fundido"
+    },
+    {
+      "id": "b1_motor",
+      "tipo": "cilindro",
+      "origen": [
+        -420.0,
+        0,
+        1270.0
+      ],
+      "eje": "Z",
+      "radio": 92.0,
+      "longitud": 340.0,
+      "material": "Acero"
+    },
+    {
+      "id": "b1_caja_elec",
+      "tipo": "caja",
+      "origen": [
+        -542.0,
+        0,
+        1250.0
+      ],
+      "dimensiones": [
+        60,
+        88,
+        120
+      ],
+      "material": "Acero"
+    },
+    {
+      "id": "b1_ramal_suc",
+      "tipo": "cilindro",
+      "origen": [
+        -420.0,
+        -334.4,
+        250.0
+      ],
+      "eje": "Y",
+      "radio": 31.75,
+      "longitud": 668.8,
+      "material": "Acero Inoxidable"
+    },
+    {
+      "id": "b1_valv_suc",
+      "tipo": "cilindro",
+      "origen": [
+        -420.0,
+        -414.66,
+        250.0
+      ],
+      "eje": "Y",
+      "radio": 46.04,
+      "longitud": 75,
+      "material": "Bronce"
+    },
+    {
+      "id": "b1_ramal_des",
+      "tipo": "cilindro",
+      "origen": [
+        -420.0,
+        334.4,
+        250.0
+      ],
+      "eje": "Y",
+      "radio": 25.4,
+      "longitud": 668.8,
+      "material": "Acero Inoxidable"
+    },
+    {
+      "id": "b1_valv_des",
+      "tipo": "cilindro",
+      "origen": [
+        -420.0,
+        414.66,
+        250.0
+      ],
+      "eje": "Y",
+      "radio": 39.37,
+      "longitud": 85,
+      "material": "Bronce"
+    },
+    {
+      "id": "b1_sop_suc",
+      "tipo": "caja",
+      "origen": [
+        -420.0,
+        -668.8,
+        175.0
+      ],
+      "dimensiones": [
+        40,
+        40,
+        150.0
+      ],
+      "material": "Acero Estructural"
+    },
+    {
+      "id": "b1_sop_des",
+      "tipo": "caja",
+      "origen": [
+        -420.0,
+        668.8,
+        175.0
+      ],
+      "dimensiones": [
+        40,
+        40,
+        150.0
+      ],
+      "material": "Acero Estructural"
+    },
+    {
+      "id": "b2_base",
+      "tipo": "caja",
+      "origen": [
+        -28.0,
+        0,
+        122.0
+      ],
+      "dimensiones": [
+        190,
+        220,
+        44
+      ],
+      "material": "Hierro Fundido"
+    },
+    {
+      "id": "b2_cabezal_inf",
+      "tipo": "cilindro",
+      "origen": [
+        -28.0,
+        0,
+        202.5
+      ],
+      "eje": "Z",
+      "radio": 72,
+      "longitud": 205.0,
+      "material": "Hierro Fundido"
+    },
+    {
+      "id": "b2_camisa",
+      "tipo": "cilindro",
+      "origen": [
+        -28.0,
+        0,
+        627.5
+      ],
+      "eje": "Z",
+      "radio": 56.0,
+      "longitud": 645.0,
+      "material": "Acero Inoxidable"
+    },
+    {
+      "id": "b2_cabezal_sup",
+      "tipo": "cilindro",
+      "origen": [
+        -28.0,
+        0,
+        968.0
+      ],
+      "eje": "Z",
+      "radio": 70,
+      "longitud": 36,
+      "material": "Hierro Fundido"
+    },
+    {
+      "id": "b2_linterna",
+      "tipo": "caja",
+      "origen": [
+        -28.0,
+        0,
+        1043.0
+      ],
+      "dimensiones": [
+        110,
+        110,
+        114.0
+      ],
+      "material": "Hierro Fundido"
+    },
+    {
+      "id": "b2_motor",
+      "tipo": "cilindro",
+      "origen": [
+        -28.0,
+        0,
+        1270.0
+      ],
+      "eje": "Z",
+      "radio": 92.0,
+      "longitud": 340.0,
+      "material": "Acero"
+    },
+    {
+      "id": "b2_caja_elec",
+      "tipo": "caja",
+      "origen": [
+        -150.0,
+        0,
+        1250.0
+      ],
+      "dimensiones": [
+        60,
+        88,
+        120
+      ],
+      "material": "Acero"
+    },
+    {
+      "id": "b2_ramal_suc",
+      "tipo": "cilindro",
+      "origen": [
+        -28.0,
+        -334.4,
+        250.0
+      ],
+      "eje": "Y",
+      "radio": 31.75,
+      "longitud": 668.8,
+      "material": "Acero Inoxidable"
+    },
+    {
+      "id": "b2_valv_suc",
+      "tipo": "cilindro",
+      "origen": [
+        -28.0,
+        -414.66,
+        250.0
+      ],
+      "eje": "Y",
+      "radio": 46.04,
+      "longitud": 75,
+      "material": "Bronce"
+    },
+    {
+      "id": "b2_ramal_des",
+      "tipo": "cilindro",
+      "origen": [
+        -28.0,
+        334.4,
+        250.0
+      ],
+      "eje": "Y",
+      "radio": 25.4,
+      "longitud": 668.8,
+      "material": "Acero Inoxidable"
+    },
+    {
+      "id": "b2_valv_des",
+      "tipo": "cilindro",
+      "origen": [
+        -28.0,
+        414.66,
+        250.0
+      ],
+      "eje": "Y",
+      "radio": 39.37,
+      "longitud": 85,
+      "material": "Bronce"
+    },
+    {
+      "id": "b2_sop_suc",
+      "tipo": "caja",
+      "origen": [
+        -28.0,
+        -668.8,
+        175.0
+      ],
+      "dimensiones": [
+        40,
+        40,
+        150.0
+      ],
+      "material": "Acero Estructural"
+    },
+    {
+      "id": "b2_sop_des",
+      "tipo": "caja",
+      "origen": [
+        -28.0,
+        668.8,
+        175.0
+      ],
+      "dimensiones": [
+        40,
+        40,
+        150.0
+      ],
+      "material": "Acero Estructural"
+    },
+    {
+      "id": "tablero_poste_izq",
+      "tipo": "caja",
+      "origen": [
+        441.0,
+        -240,
+        850.0
+      ],
+      "dimensiones": [
+        45,
+        45,
+        1500.0
+      ],
+      "material": "Acero Estructural"
+    },
+    {
+      "id": "tablero_poste_der",
+      "tipo": "caja",
+      "origen": [
+        441.0,
+        240,
+        850.0
+      ],
+      "dimensiones": [
+        45,
+        45,
+        1500.0
+      ],
+      "material": "Acero Estructural"
+    },
+    {
+      "id": "tablero_gabinete",
+      "tipo": "caja",
+      "origen": [
+        546.0,
+        0,
+        1260.0
+      ],
+      "dimensiones": [
+        240.0,
+        540.0,
+        680.0
+      ],
+      "material": "Acero"
+    },
+    {
+      "id": "tablero_puerta",
+      "tipo": "caja",
+      "origen": [
+        676.0,
+        0,
+        1260.0
+      ],
+      "dimensiones": [
+        20,
+        510.0,
+        650.0
+      ],
+      "material": "Acero Estructural"
+    }
+  ],
+  "conectores": [
+    {
+      "id": "succion_cabezal",
+      "disciplina": "Piping",
+      "sistema": "DomesticColdWater",
+      "origen": [
+        -669.0,
+        -668.8,
+        250.0
+      ],
+      "direccion": [
+        -1,
+        0,
+        0
+      ],
+      "diametro_mm": 63.5
+    },
+    {
+      "id": "descarga_cabezal",
+      "disciplina": "Piping",
+      "sistema": "DomesticColdWater",
+      "origen": [
+        -669.0,
+        668.8,
+        250.0
+      ],
+      "direccion": [
+        -1,
+        0,
+        0
+      ],
+      "diametro_mm": 50.8
+    }
+  ]
+}

@@ -1,0 +1,493 @@
+{
+  "metadata": {
+    "nombre_familia": "Bomba_Vertical_Multietapa",
+    "categoria": "Mechanical Equipment",
+    "plantilla_rft": "Metric Mechanical Equipment.rft",
+    "unidades": "mm",
+    "modo_geometria": "cad_step"
+  },
+  "tipos": [
+    {
+      "nombre": "Base_",
+      "parametros": {
+        "Fabricante": "",
+        "Modelo": "",
+        "Altura_Total_mm": 713.0,
+        "Brida_a_Brida_mm": 251.0,
+        "Succion_mm": 31.75,
+        "Descarga_mm": 31.75
+      }
+    }
+  ],
+  "geometria": [
+    {
+      "id": "base_placa",
+      "tipo": "caja",
+      "origen": [
+        0,
+        0,
+        10.5
+      ],
+      "dimensiones": [
+        141.0,
+        221.0,
+        21.0
+      ],
+      "material": "Hierro Fundido"
+    },
+    {
+      "id": "cabezal_inferior",
+      "tipo": "cilindro",
+      "origen": [
+        0,
+        0,
+        60.75
+      ],
+      "eje": "Z",
+      "radio": 56.85,
+      "longitud": 121.5,
+      "material": "Hierro Fundido"
+    },
+    {
+      "id": "boquilla_succion",
+      "tipo": "cilindro",
+      "origen": [
+        -53.75,
+        0,
+        76.0
+      ],
+      "eje": "X",
+      "radio": 22.86,
+      "longitud": 107.5,
+      "material": "Hierro Fundido"
+    },
+    {
+      "id": "brida_succion",
+      "tipo": "cilindro",
+      "origen": [
+        -116.5,
+        0,
+        76.0
+      ],
+      "eje": "X",
+      "radio": 70.0,
+      "longitud": 18.0,
+      "material": "Hierro Fundido"
+    },
+    {
+      "id": "boquilla_descarga",
+      "tipo": "cilindro",
+      "origen": [
+        53.75,
+        0,
+        76.0
+      ],
+      "eje": "X",
+      "radio": 22.86,
+      "longitud": 107.5,
+      "material": "Hierro Fundido"
+    },
+    {
+      "id": "brida_descarga",
+      "tipo": "cilindro",
+      "origen": [
+        116.5,
+        0,
+        76.0
+      ],
+      "eje": "X",
+      "radio": 70.0,
+      "longitud": 18.0,
+      "material": "Hierro Fundido"
+    },
+    {
+      "id": "camisa_multietapa",
+      "tipo": "cilindro",
+      "origen": [
+        0,
+        0,
+        215.35
+      ],
+      "eje": "Z",
+      "radio": 50.76,
+      "longitud": 187.7,
+      "material": "Acero Inoxidable"
+    },
+    {
+      "id": "anillo_camisa_1",
+      "tipo": "cilindro",
+      "origen": [
+        0,
+        0,
+        183.44
+      ],
+      "eje": "Z",
+      "radio": 54.76,
+      "longitud": 14,
+      "material": "Acero Inoxidable"
+    },
+    {
+      "id": "anillo_camisa_2",
+      "tipo": "cilindro",
+      "origen": [
+        0,
+        0,
+        245.38
+      ],
+      "eje": "Z",
+      "radio": 54.76,
+      "longitud": 14,
+      "material": "Acero Inoxidable"
+    },
+    {
+      "id": "tapon_purga_inf",
+      "tipo": "cilindro",
+      "origen": [
+        0,
+        -66.85,
+        76.0
+      ],
+      "eje": "Y",
+      "radio": 11,
+      "longitud": 26,
+      "material": "Bronce"
+    },
+    {
+      "id": "cabezal_superior",
+      "tipo": "cilindro",
+      "origen": [
+        0,
+        0,
+        326.2
+      ],
+      "eje": "Z",
+      "radio": 59.9,
+      "longitud": 34.0,
+      "material": "Hierro Fundido"
+    },
+    {
+      "id": "linterna_acople",
+      "tipo": "caja",
+      "origen": [
+        0,
+        0,
+        386.1
+      ],
+      "dimensiones": [
+        63.45,
+        63.45,
+        85.8
+      ],
+      "material": "Hierro Fundido"
+    },
+    {
+      "id": "eje_vertical",
+      "tipo": "cilindro",
+      "origen": [
+        0,
+        0,
+        386.1
+      ],
+      "eje": "Z",
+      "radio": 16,
+      "longitud": 105.8,
+      "material": "Acero Inoxidable"
+    },
+    {
+      "id": "brida_motor",
+      "tipo": "cilindro",
+      "origen": [
+        0,
+        0,
+        439.0
+      ],
+      "eje": "Z",
+      "radio": 84.18,
+      "longitud": 20,
+      "material": "Hierro Fundido"
+    },
+    {
+      "id": "motor_cuerpo",
+      "tipo": "cilindro",
+      "origen": [
+        0,
+        0,
+        551.24
+      ],
+      "eje": "Z",
+      "radio": 91.5,
+      "longitud": 204.48,
+      "material": "Acero"
+    },
+    {
+      "id": "motor_caperuza",
+      "tipo": "cilindro",
+      "origen": [
+        0,
+        0,
+        683.24
+      ],
+      "eje": "Z",
+      "radio": 87.84,
+      "longitud": 59.52,
+      "material": "Acero"
+    },
+    {
+      "id": "motor_caja_conexiones",
+      "tipo": "caja",
+      "origen": [
+        -137.25,
+        0,
+        519.88
+      ],
+      "dimensiones": [
+        91.5,
+        86.92,
+        102.24
+      ],
+      "material": "Acero"
+    },
+    {
+      "id": "tirante_1",
+      "tipo": "cilindro",
+      "origen": [
+        41.55,
+        41.55,
+        232.35
+      ],
+      "eje": "Z",
+      "radio": 6.0,
+      "longitud": 239.7,
+      "material": "Acero Galvanizado"
+    },
+    {
+      "id": "tirante_2",
+      "tipo": "cilindro",
+      "origen": [
+        -41.55,
+        41.55,
+        232.35
+      ],
+      "eje": "Z",
+      "radio": 6.0,
+      "longitud": 239.7,
+      "material": "Acero Galvanizado"
+    },
+    {
+      "id": "tirante_3",
+      "tipo": "cilindro",
+      "origen": [
+        -41.55,
+        -41.55,
+        232.35
+      ],
+      "eje": "Z",
+      "radio": 6.0,
+      "longitud": 239.7,
+      "material": "Acero Galvanizado"
+    },
+    {
+      "id": "tirante_4",
+      "tipo": "cilindro",
+      "origen": [
+        41.55,
+        -41.55,
+        232.35
+      ],
+      "eje": "Z",
+      "radio": 6.0,
+      "longitud": 239.7,
+      "material": "Acero Galvanizado"
+    },
+    {
+      "id": "perno_suc_1",
+      "tipo": "cilindro",
+      "origen": [
+        -116.5,
+        35.64,
+        111.64
+      ],
+      "eje": "X",
+      "radio": 7.0,
+      "longitud": 32.0,
+      "material": "Acero Galvanizado"
+    },
+    {
+      "id": "perno_suc_2",
+      "tipo": "cilindro",
+      "origen": [
+        -116.5,
+        -35.64,
+        111.64
+      ],
+      "eje": "X",
+      "radio": 7.0,
+      "longitud": 32.0,
+      "material": "Acero Galvanizado"
+    },
+    {
+      "id": "perno_suc_3",
+      "tipo": "cilindro",
+      "origen": [
+        -116.5,
+        -35.64,
+        40.36
+      ],
+      "eje": "X",
+      "radio": 7.0,
+      "longitud": 32.0,
+      "material": "Acero Galvanizado"
+    },
+    {
+      "id": "perno_suc_4",
+      "tipo": "cilindro",
+      "origen": [
+        -116.5,
+        35.64,
+        40.36
+      ],
+      "eje": "X",
+      "radio": 7.0,
+      "longitud": 32.0,
+      "material": "Acero Galvanizado"
+    },
+    {
+      "id": "perno_des_1",
+      "tipo": "cilindro",
+      "origen": [
+        116.5,
+        35.64,
+        111.64
+      ],
+      "eje": "X",
+      "radio": 7.0,
+      "longitud": 32.0,
+      "material": "Acero Galvanizado"
+    },
+    {
+      "id": "perno_des_2",
+      "tipo": "cilindro",
+      "origen": [
+        116.5,
+        -35.64,
+        111.64
+      ],
+      "eje": "X",
+      "radio": 7.0,
+      "longitud": 32.0,
+      "material": "Acero Galvanizado"
+    },
+    {
+      "id": "perno_des_3",
+      "tipo": "cilindro",
+      "origen": [
+        116.5,
+        -35.64,
+        40.36
+      ],
+      "eje": "X",
+      "radio": 7.0,
+      "longitud": 32.0,
+      "material": "Acero Galvanizado"
+    },
+    {
+      "id": "perno_des_4",
+      "tipo": "cilindro",
+      "origen": [
+        116.5,
+        35.64,
+        40.36
+      ],
+      "eje": "X",
+      "radio": 7.0,
+      "longitud": 32.0,
+      "material": "Acero Galvanizado"
+    },
+    {
+      "id": "perno_base_1_1",
+      "tipo": "cilindro",
+      "origen": [
+        -50.0,
+        -89.5,
+        28.0
+      ],
+      "eje": "Z",
+      "radio": 7.0,
+      "longitud": 16,
+      "material": "Acero Galvanizado"
+    },
+    {
+      "id": "perno_base_1_2",
+      "tipo": "cilindro",
+      "origen": [
+        -50.0,
+        89.5,
+        28.0
+      ],
+      "eje": "Z",
+      "radio": 7.0,
+      "longitud": 16,
+      "material": "Acero Galvanizado"
+    },
+    {
+      "id": "perno_base_2_1",
+      "tipo": "cilindro",
+      "origen": [
+        50.0,
+        -89.5,
+        28.0
+      ],
+      "eje": "Z",
+      "radio": 7.0,
+      "longitud": 16,
+      "material": "Acero Galvanizado"
+    },
+    {
+      "id": "perno_base_2_2",
+      "tipo": "cilindro",
+      "origen": [
+        50.0,
+        89.5,
+        28.0
+      ],
+      "eje": "Z",
+      "radio": 7.0,
+      "longitud": 16,
+      "material": "Acero Galvanizado"
+    }
+  ],
+  "conectores": [
+    {
+      "id": "succion",
+      "disciplina": "Piping",
+      "sistema": "FireProtectionWet",
+      "origen": [
+        -125.5,
+        0,
+        76.0
+      ],
+      "direccion": [
+        -1,
+        0,
+        0
+      ],
+      "diametro_mm": 31.75
+    },
+    {
+      "id": "descarga",
+      "disciplina": "Piping",
+      "sistema": "FireProtectionWet",
+      "origen": [
+        125.5,
+        0,
+        76.0
+      ],
+      "direccion": [
+        1,
+        0,
+        0
+      ],
+      "diametro_mm": 31.75
+    }
+  ]
+}

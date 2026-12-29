@@ -1,0 +1,104 @@
+{
+  "metadata": {
+    "nombre_familia": "Prueba_Conectores_MEP",
+    "categoria": "Mechanical Equipment",
+    "plantilla_rft": "Metric Mechanical Equipment.rft",
+    "unidades": "mm",
+    "cotas_por_defecto": [],
+    "advertencias": []
+  },
+  "tipos": [
+    {
+      "nombre": "Prueba",
+      "parametros": {
+        "Fabricante": "Prueba",
+        "Modelo": "Prueba_Conectores_MEP"
+      }
+    }
+  ],
+  "geometria": [
+    {
+      "id": "gabinete",
+      "tipo": "caja",
+      "origen": [
+        0,
+        0,
+        250
+      ],
+      "dimensiones": [
+        600,
+        400,
+        500
+      ],
+      "material": "Acero"
+    }
+  ],
+  "conectores": [
+    {
+      "id": "agua",
+      "disciplina": "Piping",
+      "sistema": "DomesticColdWater",
+      "origen": [
+        0,
+        200,
+        250
+      ],
+      "direccion": [
+        0,
+        1,
+        0
+      ],
+      "diametro_mm": 50
+    },
+    {
+      "id": "fuerza",
+      "disciplina": "Electrical",
+      "sistema": "PowerBalanced",
+      "origen": [
+        0,
+        0,
+        500
+      ],
+      "direccion": [
+        0,
+        0,
+        1
+      ],
+      "voltaje_v": 220,
+      "potencia_va": 1500
+    },
+    {
+      "id": "inyeccion",
+      "disciplina": "HVAC",
+      "sistema": "SupplyAir",
+      "origen": [
+        300,
+        0,
+        250
+      ],
+      "direccion": [
+        1,
+        0,
+        0
+      ],
+      "diametro_mm": 200
+    },
+    {
+      "id": "retorno",
+      "disciplina": "HVAC",
+      "sistema": "ReturnAir",
+      "origen": [
+        -300,
+        0,
+        250
+      ],
+      "direccion": [
+        -1,
+        0,
+        0
+      ],
+      "ancho_mm": 300,
+      "alto_mm": 200
+    }
+  ]
+}

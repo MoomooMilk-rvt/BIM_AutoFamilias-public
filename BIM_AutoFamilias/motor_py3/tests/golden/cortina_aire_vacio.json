@@ -1,0 +1,375 @@
+{
+  "metadata": {
+    "nombre_familia": "Airtècnics_Cortina_Aire_KOOL_1500",
+    "categoria": "Mechanical Equipment",
+    "plantilla_rft": "Metric Mechanical Equipment.rft",
+    "unidades": "mm",
+    "modo_geometria": "cad_step"
+  },
+  "tipos": [
+    {
+      "nombre": "KOOL_1500mm",
+      "parametros": {
+        "Fabricante": "Airtècnics",
+        "Modelo": "KOOL 1500",
+        "Longitud_L_mm": 1500.0,
+        "Anclaje_A_mm": 1420.0,
+        "Anclaje_B_mm": 710.0,
+        "Profundidad_mm": 340.0,
+        "Altura_mm": 260.0
+      }
+    }
+  ],
+  "geometria": [
+    {
+      "id": "cortina_carcasa",
+      "tipo": "caja",
+      "origen": [
+        0,
+        0,
+        130.0
+      ],
+      "dimensiones": [
+        1468.0,
+        340.0,
+        260.0
+      ],
+      "material": "Acero"
+    },
+    {
+      "id": "cortina_tapa_izq",
+      "tipo": "caja",
+      "origen": [
+        -742.0,
+        0,
+        130.0
+      ],
+      "dimensiones": [
+        16.0,
+        344.0,
+        264.0
+      ],
+      "material": "Acero"
+    },
+    {
+      "id": "cortina_tapa_der",
+      "tipo": "caja",
+      "origen": [
+        742.0,
+        0,
+        130.0
+      ],
+      "dimensiones": [
+        16.0,
+        344.0,
+        264.0
+      ],
+      "material": "Acero"
+    },
+    {
+      "id": "rejilla_marco",
+      "tipo": "caja",
+      "origen": [
+        0,
+        -174.0,
+        136.0
+      ],
+      "dimensiones": [
+        1430.0,
+        8,
+        212.0
+      ],
+      "material": "Acero Estructural"
+    },
+    {
+      "id": "rejilla_lama_1",
+      "tipo": "caja",
+      "origen": [
+        0,
+        -178.0,
+        42.0
+      ],
+      "dimensiones": [
+        1404.0,
+        10,
+        6
+      ],
+      "material": "Acero Galvanizado"
+    },
+    {
+      "id": "rejilla_lama_2",
+      "tipo": "caja",
+      "origen": [
+        0,
+        -178.0,
+        86.0
+      ],
+      "dimensiones": [
+        1404.0,
+        10,
+        6
+      ],
+      "material": "Acero Galvanizado"
+    },
+    {
+      "id": "rejilla_lama_3",
+      "tipo": "caja",
+      "origen": [
+        0,
+        -178.0,
+        130.0
+      ],
+      "dimensiones": [
+        1404.0,
+        10,
+        6
+      ],
+      "material": "Acero Galvanizado"
+    },
+    {
+      "id": "rejilla_lama_4",
+      "tipo": "caja",
+      "origen": [
+        0,
+        -178.0,
+        174.0
+      ],
+      "dimensiones": [
+        1404.0,
+        10,
+        6
+      ],
+      "material": "Acero Galvanizado"
+    },
+    {
+      "id": "rejilla_lama_5",
+      "tipo": "caja",
+      "origen": [
+        0,
+        -178.0,
+        218.0
+      ],
+      "dimensiones": [
+        1404.0,
+        10,
+        6
+      ],
+      "material": "Acero Galvanizado"
+    },
+    {
+      "id": "boquilla_descarga_aire",
+      "tipo": "caja",
+      "origen": [
+        0,
+        -77.6,
+        -8.0
+      ],
+      "dimensiones": [
+        1420.0,
+        74.8,
+        16
+      ],
+      "material": "Acero Galvanizado"
+    },
+    {
+      "id": "lama_deflectora",
+      "tipo": "caja",
+      "origen": [
+        0,
+        -71.6,
+        -20.0
+      ],
+      "dimensiones": [
+        1410.0,
+        26,
+        8
+      ],
+      "material": "Acero"
+    },
+    {
+      "id": "registro_control_tapa",
+      "tipo": "caja",
+      "origen": [
+        120.0,
+        -25.0,
+        263.0
+      ],
+      "dimensiones": [
+        150,
+        95,
+        6
+      ],
+      "material": "Acero Estructural"
+    },
+    {
+      "id": "prensaestopas_cable",
+      "tipo": "cilindro",
+      "origen": [
+        -420.0,
+        0.0,
+        270.0
+      ],
+      "eje": "Z",
+      "radio": 11,
+      "longitud": 20,
+      "material": "Acero Galvanizado"
+    },
+    {
+      "id": "anclaje_sup_m8_1_1",
+      "tipo": "cilindro",
+      "origen": [
+        -710.0,
+        -104.0,
+        264.0
+      ],
+      "eje": "Z",
+      "radio": 7,
+      "longitud": 8,
+      "material": "Acero Galvanizado"
+    },
+    {
+      "id": "anclaje_sup_m8_1_2",
+      "tipo": "cilindro",
+      "origen": [
+        -710.0,
+        153.0,
+        264.0
+      ],
+      "eje": "Z",
+      "radio": 7,
+      "longitud": 8,
+      "material": "Acero Galvanizado"
+    },
+    {
+      "id": "anclaje_sup_m8_2_1",
+      "tipo": "cilindro",
+      "origen": [
+        0.0,
+        -104.0,
+        264.0
+      ],
+      "eje": "Z",
+      "radio": 7,
+      "longitud": 8,
+      "material": "Acero Galvanizado"
+    },
+    {
+      "id": "anclaje_sup_m8_2_2",
+      "tipo": "cilindro",
+      "origen": [
+        0.0,
+        153.0,
+        264.0
+      ],
+      "eje": "Z",
+      "radio": 7,
+      "longitud": 8,
+      "material": "Acero Galvanizado"
+    },
+    {
+      "id": "anclaje_sup_m8_3_1",
+      "tipo": "cilindro",
+      "origen": [
+        710.0,
+        -104.0,
+        264.0
+      ],
+      "eje": "Z",
+      "radio": 7,
+      "longitud": 8,
+      "material": "Acero Galvanizado"
+    },
+    {
+      "id": "anclaje_sup_m8_3_2",
+      "tipo": "cilindro",
+      "origen": [
+        710.0,
+        153.0,
+        264.0
+      ],
+      "eje": "Z",
+      "radio": 7,
+      "longitud": 8,
+      "material": "Acero Galvanizado"
+    },
+    {
+      "id": "anclaje_tras_m8_1_1",
+      "tipo": "cilindro",
+      "origen": [
+        -710.0,
+        174.0,
+        49.0
+      ],
+      "eje": "Y",
+      "radio": 7,
+      "longitud": 8,
+      "material": "Acero Galvanizado"
+    },
+    {
+      "id": "anclaje_tras_m8_1_2",
+      "tipo": "cilindro",
+      "origen": [
+        -710.0,
+        174.0,
+        242.0
+      ],
+      "eje": "Y",
+      "radio": 7,
+      "longitud": 8,
+      "material": "Acero Galvanizado"
+    },
+    {
+      "id": "anclaje_tras_m8_2_1",
+      "tipo": "cilindro",
+      "origen": [
+        0.0,
+        174.0,
+        49.0
+      ],
+      "eje": "Y",
+      "radio": 7,
+      "longitud": 8,
+      "material": "Acero Galvanizado"
+    },
+    {
+      "id": "anclaje_tras_m8_2_2",
+      "tipo": "cilindro",
+      "origen": [
+        0.0,
+        174.0,
+        242.0
+      ],
+      "eje": "Y",
+      "radio": 7,
+      "longitud": 8,
+      "material": "Acero Galvanizado"
+    },
+    {
+      "id": "anclaje_tras_m8_3_1",
+      "tipo": "cilindro",
+      "origen": [
+        710.0,
+        174.0,
+        49.0
+      ],
+      "eje": "Y",
+      "radio": 7,
+      "longitud": 8,
+      "material": "Acero Galvanizado"
+    },
+    {
+      "id": "anclaje_tras_m8_3_2",
+      "tipo": "cilindro",
+      "origen": [
+        710.0,
+        174.0,
+        242.0
+      ],
+      "eje": "Y",
+      "radio": 7,
+      "longitud": 8,
+      "material": "Acero Galvanizado"
+    }
+  ],
+  "conectores": []
+}

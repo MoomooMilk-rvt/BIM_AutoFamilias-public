@@ -1,0 +1,161 @@
+{
+  "metadata": {
+    "nombre_familia": "CYTSA_Tanque_Gas_120L",
+    "categoria": "Mechanical Equipment",
+    "plantilla_rft": "Metric Mechanical Equipment.rft",
+    "unidades": "mm",
+    "modo_geometria": "cad_step"
+  },
+  "tipos": [
+    {
+      "nombre": "Tanque_120L",
+      "parametros": {
+        "Fabricante": "CYTSA",
+        "Modelo": "120L",
+        "Capacidad_Litros": 120.0,
+        "Tara_kg": 47.0,
+        "Tipo_Cabeza": "Semielipsoidal",
+        "Diametro_A_mm": 508.0,
+        "Longitud_B_mm": 704.9,
+        "Altura_C_mm": 717.6
+      }
+    }
+  ],
+  "geometria": [
+    {
+      "id": "tanque_cuerpo_revolucion",
+      "tipo": "tanque_revolucion",
+      "origen": [
+        0,
+        0,
+        362.99
+      ],
+      "eje": "X",
+      "radio": 254.0,
+      "largo_recto": 425.5,
+      "prof_cabeza": 139.7,
+      "material": "Acero"
+    },
+    {
+      "id": "pata_1_1",
+      "tipo": "caja",
+      "origen": [
+        -222.25,
+        -158.0,
+        90.06
+      ],
+      "dimensiones": [
+        38.1,
+        43.81,
+        180.11
+      ],
+      "material": "Acero Estructural"
+    },
+    {
+      "id": "pata_1_2",
+      "tipo": "caja",
+      "origen": [
+        -222.25,
+        158.0,
+        90.06
+      ],
+      "dimensiones": [
+        38.1,
+        43.81,
+        180.11
+      ],
+      "material": "Acero Estructural"
+    },
+    {
+      "id": "pata_2_1",
+      "tipo": "caja",
+      "origen": [
+        222.25,
+        -158.0,
+        90.06
+      ],
+      "dimensiones": [
+        38.1,
+        43.81,
+        180.11
+      ],
+      "material": "Acero Estructural"
+    },
+    {
+      "id": "pata_2_2",
+      "tipo": "caja",
+      "origen": [
+        222.25,
+        158.0,
+        90.06
+      ],
+      "dimensiones": [
+        38.1,
+        43.81,
+        180.11
+      ],
+      "material": "Acero Estructural"
+    },
+    {
+      "id": "capuchon_cuerpo",
+      "tipo": "caja",
+      "origen": [
+        0,
+        0,
+        641.21
+      ],
+      "dimensiones": [
+        221.26,
+        157.48,
+        72.44
+      ],
+      "material": "Acero"
+    },
+    {
+      "id": "capuchon_tapa",
+      "tipo": "caja",
+      "origen": [
+        0,
+        0,
+        691.51
+      ],
+      "dimensiones": [
+        234.54,
+        125.98,
+        28.17
+      ],
+      "material": "Acero"
+    },
+    {
+      "id": "boquilla_servicio_gas",
+      "tipo": "cilindro",
+      "origen": [
+        0,
+        0,
+        626.99
+      ],
+      "eje": "Z",
+      "radio": 16,
+      "longitud": 40,
+      "material": "Bronce"
+    }
+  ],
+  "conectores": [
+    {
+      "id": "salida_gas",
+      "disciplina": "Piping",
+      "sistema": "OtherPipe",
+      "origen": [
+        0,
+        0,
+        646.99
+      ],
+      "direccion": [
+        0,
+        0,
+        1
+      ],
+      "diametro_mm": 19.05
+    }
+  ]
+}

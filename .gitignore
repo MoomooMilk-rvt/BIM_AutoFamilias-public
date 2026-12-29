@@ -15,3 +15,6 @@ __pycache__/
 # Preferencias locales del plugin (contienen rutas del equipo) y archivos generados.
 /BIM_AutoFamilias/mi_extension.extension/Herramientas.tab/Familias.panel/GeneradorFamilias.pushbutton/prefs.json
 /BIM_AutoFamilias/salidas/
+
+# Catálogo comercial regenerado para las pruebas locales de Revit.
+/BIM_AutoFamilias/motor_py3/tests/revit_manual/01_tanque_catalogo_corregido.json

@@ -3,6 +3,7 @@ import os
 import json
 import subprocess
 import codecs
+from collections import OrderedDict
 
 import clr
 clr.AddReference("System")
@@ -18,10 +19,14 @@ from System.Windows.Forms import OpenFileDialog, FolderBrowserDialog, SaveFileDi
 from System.Windows.Media.Imaging import BitmapImage, BitmapCacheOption, BitmapCreateOptions
 
 from pyrevit import revit, forms, script
+from autofamilias_logica import (
+    _es_param_longitud, _limpiar_params_unicos, _reescalar_geometria_tipo,
+    generar_catalogo_tipos_txt, limpiar_parametros_tipos, validar_modelo_previo,
+)
 
 from Autodesk.Revit.DB import (
     XYZ, Line, Plane, SketchPlane, CurveArray, CurveArrArray,
-    Transaction, SaveAsOptions, Arc, Ellipse, IFamilyLoadOptions,
+    Transaction, TransactionStatus, SaveAsOptions, Arc, Ellipse, IFamilyLoadOptions,
     Options, Solid, PlanarFace, ConnectorElement,
     BuiltInParameter, ViewDetailLevel
 )
@@ -29,7 +34,9 @@ from Autodesk.Revit.DB.Plumbing import PipeSystemType
 from Autodesk.Revit.DB import FlowDirectionType
 
 # Rutas base del proyecto
-BASE_DIR = r"C:\BIM_AutoFamilias"
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+BASE_DIR = os.path.abspath(os.environ.get("BIM_AUTOFAMILIAS_HOME") or
+                           os.path.join(SCRIPT_DIR, "..", "..", "..", ".."))
 PYTHON_EXE = os.path.join(BASE_DIR, "motor_py3", "venv", "Scripts", "python.exe")
 SCRIPT_CAD = os.path.join(BASE_DIR, "motor_py3", "generar_cad.py")
 SCRIPT_EXTRAER = os.path.join(BASE_DIR, "motor_py3", "extraer_ficha.py")
@@ -38,7 +45,6 @@ JSON_DEFAULT = os.path.join(BASE_DIR, "salidas", "ultimo_modelo.json")
 PREVIEW_PNG = os.path.join(BASE_DIR, "salidas", "preview_hoja.png")
 SALIDA_DEFAULT = os.path.join(BASE_DIR, "salidas")
 
-SCRIPT_DIR = os.path.dirname(__file__)
 PREFS_PATH = os.path.join(SCRIPT_DIR, "prefs.json")
 
 MM_TO_FT = 1.0 / 304.8
@@ -220,7 +226,7 @@ def crear_extrusion_cilindro(fam_doc, pieza):
 def parametrizar_tanque_basico(fam_doc, fm, rev_elem):
     """Intenta acotar el tramo recto de la revolución con un plano de referencia y ligarlo a Longitud_B_mm / Diametro_A_mm."""
     try:
-        from Autodesk.Revit.DB import ReferenceArray, Line, XYZ
+        from Autodesk.Revit.DB import ReferenceArray, Line, XYZ, FilteredElementCollector, View, ViewType
         if rev_elem is None or not hasattr(rev_elem, "Sketch") or rev_elem.Sketch is None:
             return
         fp_largo = None
@@ -290,110 +296,48 @@ def construir_geometria_en_familia(fam_doc, geometria):
         elif ptipo == "cilindro":
             elem = crear_extrusion_cilindro(fam_doc, pz)
         if elem is not None:
+            asignar_material_seguro(elem, fam_doc, pz.get("material"))
             extrusiones[pid] = elem
     return extrusiones
 
-def _limpiar_params_unicos(params_dict):
-    """Elimina duplicados por mayúsculas/minúsculas (ej. Tara_kg vs tara_kg)."""
-    out = {}
-    if not params_dict:
-        return out
-    for k, v in params_dict.items():
-        if v is None:
-            continue
-        k_str = str(k).strip()
-        if not k_str:
-            continue
-        existente = next((x for x in out if x.lower() == k_str.lower()), None)
-        if existente is not None:
-            # Sobrescribir si el nuevo valor es real (no 0/vacío)
-            out[existente] = v
-        else:
-            out[k_str] = v
-    return out
 
-def _reescalar_geometria_tipo(geometria_base, nombre_tipo, params):
-    """Recalcula las piezas de un tanque horizontal usando A, B/D, C, E, F y tipo de cabeza."""
-    import copy
-    geo = copy.deepcopy(geometria_base)
-    if not geo or not params:
-        return geo
+def generar_lote(app, rft_path, carpeta, nombre_base, tipos, geo_base, conectores):
+    creados, fallidos, errores_cierre = [], [], []
+    for indice, tipo in enumerate(tipos, 1):
+        nombre = tipo.get("nombre") or "Tipo_{}".format(indice)
+        doc_t = None
+        try:
+            nt = nombre.replace(" ", "_").replace("(", "").replace(")", "").replace("/", "-")
+            params = _limpiar_params_unicos(tipo.get("parametros"))
+            geometria = _reescalar_geometria_tipo(geo_base, nt, params)
+            doc_t = app.NewFamilyDocument(rft_path)
+            tr_t = Transaction(doc_t, "Generar " + nt)
+            try:
+                tr_t.Start()
+                piezas = construir_geometria_en_familia(doc_t, geometria)
+                crear_conectores_mep(doc_t, piezas, conectores)
+                inyectar_parametros_tipo(doc_t.FamilyManager, nt, params)
+                if tr_t.Commit() != TransactionStatus.Committed:
+                    raise RuntimeError("Revit no confirmó la transacción.")
+            finally:
+                if tr_t.GetStatus() == TransactionStatus.Started:
+                    tr_t.RollBack()
+            ruta = os.path.join(carpeta, "{}_{}.rfa".format(nombre_base, nt))
+            opciones = SaveAsOptions()
+            opciones.OverwriteExistingFile = True
+            doc_t.SaveAs(ruta, opciones)
+            creados.append(ruta)
+        except Exception as error:
+            fallidos.append("{}: {}".format(nombre, error))
+        finally:
+            if doc_t is not None:
+                try:
+                    if not doc_t.Close(False):
+                        errores_cierre.append(nombre)
+                except Exception as error:
+                    errores_cierre.append("{}: {}".format(nombre, error))
+    return creados, fallidos, errores_cierre
 
-    def _f(claves, default=None):
-        for c in claves:
-            for k, v in params.items():
-                if k.lower() == c.lower():
-                    try:
-                        val = float(v)
-                        if val > 0:
-                            return val
-                    except Exception:
-                        pass
-        return default
-
-    A = _f(["diametro_mm", "A", "Diametro_A_mm"])
-    B = _f(["longitud_mm", "B", "Longitud_B_mm"])
-    C = _f(["altura_mm", "C", "Altura_C_mm"])
-    D = _f(["distancia_patas_mm", "D"])
-    E = _f(["ancho_patas_mm", "E"])
-    F = _f(["ancho_de_patas_mm", "F"])
-
-    if A is None:
-        return geo
-
-    radio = A / 2.0
-    es_esferica = "esf" in str(nombre_tipo).lower()
-    prof_cabeza = radio if es_esferica else (radio * 0.55)
-
-    # Largo del tramo recto: en tanques grandes D es la distancia entre patas/cuerpo
-    if D is not None and D > A:
-        largo_entre_patas = D
-        largo_recto = max(200.0, D + 150.0)
-    elif B is not None and B > A:
-        largo_recto = max(150.0, B - 2.0 * prof_cabeza)
-        largo_entre_patas = D if D is not None else (largo_recto * 0.85)
-    else:
-        largo_recto = max(200.0, A * 0.85)
-        largo_entre_patas = D if D is not None else (largo_recto * 0.85)
-
-    sep_y = (E / 2.0) if E is not None else (radio * 0.62)
-    ancho_pata = F if F is not None else 38.1
-
-    # Calcular oz del tanque manteniendo la holgura de patas
-    alt_capuchon = 100.61
-    if C is not None and C > (A + 80.0):
-        oz_tanque = C - radio - alt_capuchon
-    else:
-        oz_tanque = radio + 109.0
-
-    # Altura de patas desde el piso (Z=0) hasta la panza del tanque
-    alt_pata = max(80.0, oz_tanque - radio * 0.72)
-
-    for pz in geo:
-        pid = str(pz.get("id", "")).lower()
-        ptipo = str(pz.get("tipo", "")).lower()
-
-        if ptipo == "tanque_revolucion" or "tanque" in pid:
-            pz["origen"] = [0.0, 0.0, round(oz_tanque, 2)]
-            pz["radio"] = round(radio, 2)
-            pz["largo_recto"] = round(largo_recto, 2)
-            pz["prof_cabeza"] = round(prof_cabeza, 2)
-        elif pid.startswith("pata_"):
-            sx = -1.0 if pz["origen"][0] < 0 else 1.0
-            sy = -1.0 if pz["origen"][1] < 0 else 1.0
-            pz["origen"] = [round(sx * largo_entre_patas / 2.0, 2), round(sy * sep_y, 2), round(alt_pata / 2.0, 2)]
-            dims = list(pz.get("dimensiones", [38.1, 43.81, alt_pata]))
-            dims[0] = round(ancho_pata, 2)
-            dims[2] = round(alt_pata, 2)
-            pz["dimensiones"] = dims
-        elif "capuchon_cuerpo" in pid:
-            pz["origen"] = [0.0, 0.0, round(oz_tanque + radio + 24.22, 2)]
-        elif "capuchon_tapa" in pid:
-            pz["origen"] = [0.0, 0.0, round(oz_tanque + radio + 74.52, 2)]
-        elif "boquilla" in pid:
-            pz["origen"] = [0.0, 0.0, round(oz_tanque + radio + 10.0, 2)]
-
-    return geo
 
 def crear_revolucion_tanque(fam_doc, pieza):
     """Crea un tanque horizontal continuo con cabezas semielipsoidales mediante NewRevolution."""
@@ -435,7 +379,7 @@ def crear_revolucion_tanque(fam_doc, pieza):
 
 def crear_conector_multidisciplina(fam_doc, con_data, cara_ref):
     """Crea conectores Electrical o HVAC/Duct sobre una referencia de cara plana."""
-    from Autodesk.Revit.DB import BuiltInParameter, ConnectorElement
+    from Autodesk.Revit.DB import BuiltInParameter, ConnectorElement, ConnectorProfileType
     from Autodesk.Revit.DB.Electrical import ElectricalSystemType
     from Autodesk.Revit.DB.Mechanical import DuctSystemType
 
@@ -480,10 +424,11 @@ def crear_conector_multidisciplina(fam_doc, con_data, cara_ref):
         else:
             sys_duct = DuctSystemType.SupplyAir
 
-        con = ConnectorElement.CreateDuctConnector(fam_doc, sys_duct, cara_ref)
         ancho_mm = con_data.get("ancho_mm")
         alto_mm = con_data.get("alto_mm")
         diam_mm = con_data.get("diametro_mm")
+        perfil = ConnectorProfileType.Rectangular if ancho_mm and alto_mm else ConnectorProfileType.Round
+        con = ConnectorElement.CreateDuctConnector(fam_doc, sys_duct, perfil, cara_ref)
 
         if ancho_mm and alto_mm:
             p_w = con.get_Parameter(BuiltInParameter.CONNECTOR_WIDTH)
@@ -576,14 +521,9 @@ def crear_conectores_mep(fam_doc, extrusiones_dict, conectores_json):
     fam_doc.Regenerate()
 
     for con in conectores_json:
-        if con.get("disciplina", "Piping").lower() != "piping":
-            continue
-
         con_id = con.get("id", "conector")
         orig = con.get("origen", [0, 0, 0])
         direc = con.get("direccion", [1, 0, 0])
-        diam_mm = float(con.get("diametro_mm", 100))
-        sistema_str = con.get("sistema", "FireProtectionWet")
 
         origen_xyz = XYZ(mm_to_ft(orig[0]), mm_to_ft(orig[1]), mm_to_ft(orig[2]))
         dir_xyz = XYZ(float(direc[0]), float(direc[1]), float(direc[2]))
@@ -594,7 +534,13 @@ def crear_conectores_mep(fam_doc, extrusiones_dict, conectores_json):
         if cara is None:
             continue
 
-        pipe_sys = resolver_sistema_tuberia(sistema_str)
+        if (con.get("disciplina") or "Piping").strip().lower() != "piping":
+            if crear_conector_multidisciplina(fam_doc, con, cara.Reference) is not None:
+                creados += 1
+            continue
+
+        diam_mm = float(con.get("diametro_mm", 100))
+        pipe_sys = resolver_sistema_tuberia(con.get("sistema", "FireProtectionWet"))
         conn_elem = ConnectorElement.CreatePipeConnector(fam_doc, pipe_sys, cara.Reference)
         if conn_elem is None:
             continue
@@ -633,12 +579,6 @@ def crear_conectores_mep(fam_doc, extrusiones_dict, conectores_json):
     return creados
 
 
-
-def _es_param_longitud(nombre):
-    n = str(nombre or "").strip().lower()
-    if n.endswith("_mm"):
-        return True
-    return n in ("a", "b", "c", "d", "e", "f", "g")
 
 def inyectar_parametros_tipo(fm, nombre_tipo, params_dict):
     from Autodesk.Revit.DB import GroupTypeId, SpecTypeId
@@ -762,35 +702,6 @@ def asignar_material_seguro(ext, fam_doc, nombre_mat):
         pass
 
 
-def limpiar_parametros_tipos(tipos):
-    """Limpia parámetros vacíos, nulos o duplicados (case-insensitive) en cada tipo."""
-    if not tipos:
-        return []
-    tipos_limpios = []
-    for t in tipos:
-        params = t.get("parametros") or {}
-        vistos = set()
-        params_ok = {}
-        for k, v in params.items():
-            if v is None:
-                continue
-            clave = str(k).strip()
-            if not clave:
-                continue
-            if isinstance(v, str) and not v.strip():
-                continue
-            clave_l = clave.lower()
-            if clave_l in vistos:
-                continue
-            vistos.add(clave_l)
-            params_ok[clave] = v.strip() if isinstance(v, str) else v
-        tipos_limpios.append({
-            "nombre": str(t.get("nombre") or "Tipo").strip(),
-            "parametros": params_ok
-        })
-    return tipos_limpios
-
-
 def resolver_plantilla_rft_inteligente(app, categoria):
     """Busca la plantilla .rft adecuada en todas las versiones de Revit instaladas."""
     import glob
@@ -826,150 +737,6 @@ def resolver_plantilla_rft_inteligente(app, categoria):
     if elegida:
         return elegida
     raise Exception("No se encontró ninguna plantilla .rft para la categoría: {}".format(categoria))
-
-
-def validar_modelo_previo(datos):
-    """Revisa el JSON antes de crear el .rfa y devuelve (resumen_texto, lista_alertas)."""
-    meta = datos.get("metadata") or {}
-    nombre = meta.get("nombre_familia") or "(Sin nombre)"
-    categoria = meta.get("categoria") or "Mechanical Equipment"
-    geometria = datos.get("geometria") or []
-    tipos = datos.get("tipos") or []
-    conectores = datos.get("conectores") or []
-
-    alertas = []
-
-    if not geometria:
-        alertas.append("ERROR: No hay piezas en 'geometria'.")
-
-    # Revisar dimensiones extremas o inválidas en cada pieza
-    for p in geometria:
-        pid = p.get("id", "pieza")
-        tipo = (p.get("tipo") or "caja").lower()
-        if tipo == "caja":
-            dims = p.get("dimensiones") or []
-            if len(dims) < 3 or any(float(v) <= 0 for v in dims[:3]):
-                alertas.append("Pieza '{}' (caja): dimensión inválida o <= 0 -> {}".format(pid, dims))
-            elif any(float(v) > 6000 for v in dims[:3]):
-                alertas.append("Pieza '{}' (caja): dimensión muy grande (> 6 m) -> {} mm".format(pid, dims))
-        elif tipo == "tanque_revolucion":
-            r = float(p.get("radio") or 0)
-            lr = float(p.get("largo_recto") or 0)
-            pc = float(p.get("prof_cabeza") or 0)
-            if r <= 0 or lr <= 0 or pc <= 0:
-                alertas.append("Pieza '{}' (tanque_revolucion): radio/largo/cabeza inválido.".format(pid))
-            elif (lr + 2 * pc) > 8000 or r > 2500:
-                alertas.append("Pieza '{}' (tanque_revolucion): revisar escala cm/mm (r={}, largo_total={}).".format(pid, r, lr + 2 * pc))
-        else:
-            r = float(p.get("radio") or 0)
-            l = float(p.get("longitud") or 0)
-            if r <= 0 or l <= 0:
-                alertas.append("Pieza '{}' (cilindro): radio o longitud <= 0.".format(pid))
-            elif r > 2500 or l > 6000:
-                alertas.append("Pieza '{}' (cilindro): revisar escala cm/mm (r={}, l={}).".format(pid, r, l))
-
-    # Revisar conectores MEP
-    for c in conectores:
-        cid = c.get("id", "conector")
-        disc = (c.get("disciplina") or "Piping").lower()
-        if disc == "piping":
-            d = float(c.get("diametro_mm") or 0)
-            if d <= 0 or d > 1200:
-                alertas.append("Conector '{}': diámetro fuera de rango ({} mm).".format(cid, d))
-
-    # Armar resumen legible
-    txt_catalogo = "Sí ({} tipos -> archivo .txt)".format(len(tipos)) if len(tipos) >= 2 else "No ({} tipo)".format(len(tipos))
-    resumen = (
-        "RESUMEN PREVIO A GENERAR (.rfa)\n"
-        "----------------------------------\n"
-        "Familia    : {}\n"
-        "Categoría  : {}\n"
-        "Piezas 3D  : {}\n"
-        "Conectores : {}\n"
-        "Catálogo   : {}\n"
-    ).format(nombre, categoria, len(geometria), len(conectores), txt_catalogo)
-
-    if alertas:
-        resumen += "\nALERTAS DETECTADAS ({}):\n".format(len(alertas))
-        for a in alertas[:8]:
-            resumen += " • {}\n".format(a)
-        if len(alertas) > 8:
-            resumen += " • ... y {} alerta(s) más.\n".format(len(alertas) - 8)
-    else:
-        resumen += "\nEstado: OK (sin anomalías de escala o geometría)."
-
-    return resumen, alertas
-
-
-def generar_catalogo_tipos_txt(rfa_path, tipos):
-    """Genera un Type Catalog (.txt) junto al .rfa cuando hay 2 o más tipos."""
-    if not tipos or len(tipos) < 2:
-        return None
-
-    import codecs
-
-    # Recopilar todos los parámetros únicos y detectar si son numéricos o texto
-    orden_params = []
-    es_numerico = {}
-    for t in tipos:
-        params = t.get("parametros") or {}
-        for k, v in params.items():
-            if v is None:
-                continue
-            nombre_p = str(k).strip()
-            if not nombre_p:
-                continue
-            clave_norm = nombre_p.lower()
-            existente = next((x for x in es_numerico if x.lower() == clave_norm), None)
-            if existente is not None:
-                nombre_p = existente
-            if nombre_p not in es_numerico:
-                orden_params.append(nombre_p)
-                es_numerico[nombre_p] = isinstance(v, (int, float)) and not isinstance(v, bool)
-            else:
-                # Si algún tipo trae texto en ese parámetro, tratar la columna como texto
-                if not (isinstance(v, (int, float)) and not isinstance(v, bool)):
-                    es_numerico[nombre_p] = False
-
-    if not orden_params:
-        return None
-
-    def _limpiar(val):
-        s = str(val).replace("\r", " ").replace("\n", " ").strip()
-        if "," in s:
-            s = s.replace(",", ";")
-        return s
-
-    encabezados = [""]
-    for p in orden_params:
-        if es_numerico.get(p):
-            if _es_param_longitud(p):
-                encabezados.append("{}##LENGTH##MILLIMETERS".format(p))
-            else:
-                encabezados.append("{}##NUMBER##GENERAL".format(p))
-        else:
-            encabezados.append("{}##OTHER##".format(p))
-
-    lineas = [",".join(encabezados)]
-    for t in tipos:
-        nombre_t = _limpiar(t.get("nombre") or "Tipo")
-        params = t.get("parametros") or {}
-        fila = [nombre_t]
-        for p in orden_params:
-            v = params.get(p)
-            if v is None or (isinstance(v, str) and not v.strip()):
-                fila.append("0" if es_numerico.get(p) else "")
-            elif es_numerico.get(p) and isinstance(v, (int, float)) and not isinstance(v, bool):
-                fila.append(str(v))
-            else:
-                fila.append(_limpiar(v))
-        lineas.append(",".join(fila))
-
-    txt_path = os.path.splitext(rfa_path)[0] + ".txt"
-    contenido = "\r\n".join(lineas) + "\r\n"
-    with codecs.open(txt_path, "w", encoding="utf-16") as f:
-        f.write(contenido)
-    return txt_path
 
 
 def buscar_plantilla_rft_por_defecto():
@@ -1191,7 +958,7 @@ class GeneradorFamiliasWindow(forms.WPFWindow):
             return
         try:
             with codecs.open(ruta, "r", "utf-8-sig") as f:
-                self.json_data = json.load(f)
+                self.json_data = json.load(f, object_pairs_hook=OrderedDict)
             meta = self.json_data.get("metadata", {})
             self.txtNombre.Text = meta.get("nombre_familia", "Familia_Generada")
             self.piezas_vm.Clear()
@@ -1230,25 +997,28 @@ class GeneradorFamiliasWindow(forms.WPFWindow):
             pass
 
     def on_generar(self, sender, e):
+        # Un clic repetido no debe liberar el bloqueo de la generación en curso.
         if getattr(self, '_generando', False):
-            self._liberar_generar()
             return
         self._generando = True
         try:
             self.btnGenerar.IsEnabled = False
-        except Exception:
-            pass
+            self._generar_familia()
+        except Exception as ex:
+            forms.alert("Error al generar la familia:\n{}".format(ex), exitscript=False)
+        finally:
+            self._liberar_generar()
+
+    def _generar_familia(self):
         rft_path = self.txtRft.Text.strip()
         salida_dir = self.txtSalida.Text.strip()
         nombre = self.txtNombre.Text.strip() or "Familia_Generada"
 
         if not os.path.exists(rft_path):
             forms.alert("Selecciona una plantilla .rft válida.", exitscript=False)
-            self._liberar_generar()
             return
         if self.piezas_vm.Count == 0:
             forms.alert("No hay piezas geométricas para generar.", exitscript=False)
-            self._liberar_generar()
             return
 
         save_dlg = SaveFileDialog()
@@ -1262,7 +1032,6 @@ class GeneradorFamiliasWindow(forms.WPFWindow):
 
         if save_dlg.ShowDialog() != DialogResult.OK:
             self.txtEstado.Text = "Guardado cancelado por el usuario."
-            self._liberar_generar()
             return
 
         rfa_path_elegido = save_dlg.FileName
@@ -1281,14 +1050,13 @@ class GeneradorFamiliasWindow(forms.WPFWindow):
         doc_activo = __revit__.ActiveUIDocument.Document if __revit__.ActiveUIDocument else None
         # Limpieza de tipos y validación previa
         self.json_data["tipos"] = limpiar_parametros_tipos(self.json_data.get("tipos") or [])
-        _resumen_val, _alertas_val = validar_modelo_previo(self.json_data)
+        _resumen_val, _alertas_val = validar_modelo_previo(self.json_data, rft_path)
         if _alertas_val:
             msg_val = _resumen_val + chr(10) + chr(10) + "¿Deseas continuar de todos modos?"
             if not forms.alert(msg_val, yes=True, no=True):
-                self._liberar_generar()
                 return
         fam_doc = app.NewFamilyDocument(rft_path)
-
+        t = None
         try:
             t = Transaction(fam_doc, "Generar geometría y conectores MEP")
             t.Start()
@@ -1309,7 +1077,6 @@ class GeneradorFamiliasWindow(forms.WPFWindow):
                 if ext is not None:
                     extrusiones_dict[pieza["id"]] = ext
 
-            # Crear conectores MEP de tubería desde el JSON
             conectores_json = self.json_data.get("conectores", [])
             n_conectores = crear_conectores_mep(fam_doc, extrusiones_dict, conectores_json)
 
@@ -1329,41 +1096,35 @@ class GeneradorFamiliasWindow(forms.WPFWindow):
             t.Commit()
 
             # GENERAR_LOTE_RFA: opción de crear 1 .rfa exacto por cada capacidad en 'tipos'
-            generar_lote = False
+            por_lote = False
             if tipos and len(tipos) > 1:
-                generar_lote = forms.alert(
+                por_lote = forms.alert(
                     "Esta ficha contiene {} capacidades.\n\n¿Deseas generar un archivo .rfa con su GEOMETRÍA REAL EXACTA para cada tipo en una subcarpeta?\n\nSí = Generar los {} .rfa exactos\nNo = Solo guardar el .rfa actual con catálogo .txt".format(len(tipos), len(tipos)),
                     title="Generación por lote",
                     yes=True, no=True
                 )
-            if generar_lote:
+            if por_lote:
                 fam_doc.Close(False)
+                fam_doc = None
                 carpeta_base = os.path.dirname(rfa_path_elegido)
                 nombre_base = os.path.splitext(os.path.basename(rfa_path_elegido))[0]
                 carpeta_lote = os.path.join(carpeta_base, "Lote_" + nombre_base)
                 if not os.path.exists(carpeta_lote):
                     os.makedirs(carpeta_lote)
                 geo_base = self.json_data.get("geometria", [])
-                creados = []
-                for idx_t, t_item in enumerate(tipos):
-                    nt = str(t_item.get("nombre") or "Tipo_{}".format(idx_t+1)).replace(" ", "_").replace("(", "").replace(")", "").replace("/", "-")
-                    p_limpios = _limpiar_params_unicos(t_item.get("parametros") or {})
-                    geo_t = _reescalar_geometria_tipo(geo_base, nt, p_limpios)
-                    doc_t = __revit__.Application.NewFamilyDocument(rft_path)
-                    tr_t = Transaction(doc_t, "Generar " + nt)
-                    tr_t.Start()
-                    ext_t = construir_geometria_en_familia(doc_t, geo_t)
-                    crear_conectores_mep(doc_t, ext_t, conectores_json)
-                    inyectar_parametros_tipo(doc_t.FamilyManager, nt, p_limpios)
-                    tr_t.Commit()
-                    ruta_t = os.path.join(carpeta_lote, "{}_{}.rfa".format(nombre_base, nt))
-                    so_t = SaveAsOptions()
-                    so_t.OverwriteExistingFile = True
-                    doc_t.SaveAs(ruta_t, so_t)
-                    doc_t.Close(False)
-                    creados.append(ruta_t)
-                self.txtEstado.Text = "Lote creado: {} archivos .rfa en {}".format(len(creados), carpeta_lote)
-                forms.alert("Se generaron {} familias .rfa con geometría exacta en:\n{}".format(len(creados), carpeta_lote), title="Lote completado")
+                creados, fallidos, cierres = generar_lote(
+                    app, rft_path, carpeta_lote, nombre_base, tipos, geo_base, conectores_json)
+                estado = "Lote en {}\nCreados: {}. Fallidos: {}.".format(
+                    carpeta_lote, len(creados), len(fallidos))
+                self.txtEstado.Text = estado
+                detalles = [estado]
+                if creados:
+                    detalles.append("Creados:\n" + "\n".join(os.path.basename(r) for r in creados))
+                if fallidos:
+                    detalles.append("Fallidos:\n" + "\n".join(fallidos))
+                if cierres:
+                    detalles.append("No se pudo cerrar:\n" + "\n".join(cierres))
+                forms.alert("\n\n".join(detalles), title="Resultado del lote")
                 return
             rfa_path = rfa_path_elegido
             save_opts = SaveAsOptions()
@@ -1373,6 +1134,7 @@ class GeneradorFamiliasWindow(forms.WPFWindow):
 
             abrir = bool(self.chkAbrirFamilia.IsChecked)
             fam_doc.Close(False)
+            fam_doc = None
 
             if self.chkCargarProyecto.IsChecked and doc_activo and not doc_activo.IsFamilyDocument:
                 t_load = Transaction(doc_activo, "Cargar familia generada")
@@ -1395,15 +1157,15 @@ class GeneradorFamiliasWindow(forms.WPFWindow):
                 ),
                 exitscript=False
             )
-            self._liberar_generar()
             self.Close()
 
-        except Exception as ex:
-            forms.alert("Error al generar la familia:\n{}".format(ex), exitscript=False)
-            try:
-                fam_doc.Close(False)
-            except Exception:
-                pass
+        finally:
+            if fam_doc is not None:
+                try:
+                    if t is not None and t.GetStatus() == TransactionStatus.Started:
+                        t.RollBack()
+                finally:
+                    fam_doc.Close(False)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,25 @@
+import json
+import os
+from pathlib import Path
+
+
+BASE_DIR = Path(os.environ.get("BIM_AUTOFAMILIAS_HOME") or Path(__file__).resolve().parent.parent).resolve()
+MOTOR_DIR = BASE_DIR / "motor_py3"
+CONFIG_PATH = MOTOR_DIR / "config.json"
+SCRIPT_CAD = MOTOR_DIR / "generar_cad.py"
+PYTHON_EXE = MOTOR_DIR / "venv" / "Scripts" / "python.exe"
+SALIDAS = BASE_DIR / "salidas"
+SALIDA_JSON = SALIDAS / "ultimo_modelo.json"
+STEP_PATH = SALIDAS / "solido_temp.step"
+STL_PATH = SALIDAS / "solido_temp.stl"
+PREVIEW_PNG = SALIDAS / "preview_hoja.png"
+
+
+def cargar_config():
+    clave = os.environ.get("GEMINI_API_KEY")
+    config = {}
+    if CONFIG_PATH.is_file() or clave is None:
+        config = json.loads(CONFIG_PATH.read_text(encoding="utf-8-sig"))
+    if clave is not None:
+        config["gemini_api_key"] = clave
+    return config
