@@ -6,7 +6,12 @@ venv/
 .venv/
 __pycache__/
 *.pyc
+*.bak
 .env
 
 # Credenciales locales (clave API de Gemini). Usar config.example.json como plantilla.
 /BIM_AutoFamilias/motor_py3/config.json
+
+# Preferencias locales del plugin (contienen rutas del equipo) y archivos generados.
+/BIM_AutoFamilias/mi_extension.extension/Herramientas.tab/Familias.panel/GeneradorFamilias.pushbutton/prefs.json
+/BIM_AutoFamilias/salidas/
