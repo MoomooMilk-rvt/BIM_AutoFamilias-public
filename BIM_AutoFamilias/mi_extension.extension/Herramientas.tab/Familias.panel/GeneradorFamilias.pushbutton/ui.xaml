@@ -1,0 +1,189 @@
+﻿<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Generador de Familias desde Ficha Técnica"
+        Height="680" Width="1120"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="CanResizeWithGrip"
+        Background="#F4F6F9"
+        FontFamily="Segoe UI">
+
+    <Grid Margin="14">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Encabezado con selector de archivo, página y botón analizar -->
+        <Border Grid.Row="0" Background="#1E293B" CornerRadius="6" Padding="14,10" Margin="0,0,0,10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                    <TextBlock Text="GENERADOR AUTOMÁTICO DE FAMILIAS (.RFA)"
+                               Foreground="White" FontSize="15" FontWeight="Bold"/>
+                    <TextBlock x:Name="txtArchivoFicha"
+                               Text="Ninguna ficha seleccionada. Pulsa Elegir PDF / IMG para previsualizar."
+                               Foreground="#CBD5E1" FontSize="11" Margin="0,2,0,0"
+                               TextTrimming="CharacterEllipsis"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button x:Name="btnElegirFicha"
+                            Content="Elegir PDF / IMG"
+                            Height="34" Padding="12,0" Margin="0,0,10,0"
+                            Background="#334155" Foreground="White"
+                            FontWeight="SemiBold" FontSize="12" Cursor="Hand"/>
+                    <TextBlock Text="Pág(s):" Foreground="#E2E8F0" FontWeight="SemiBold"
+                               VerticalAlignment="Center" Margin="0,0,6,0"/>
+                    <TextBox x:Name="txtPaginas" Width="56" Height="30"
+                             VerticalContentAlignment="Center" HorizontalContentAlignment="Center"
+                             Margin="0,0,6,0"
+                             ToolTip="Ej: 7  o  2,3  o  2-4."/>
+                    <Button x:Name="btnVerPagina" Content="Ver" Height="30" Width="40" Margin="0,0,10,0"/>
+                    <Button x:Name="btnLeerFicha"
+                            Content="Analizar Ficha"
+                            Height="34" Padding="14,0"
+                            Background="#10B981" Foreground="White"
+                            FontWeight="Bold" FontSize="12" Cursor="Hand"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Rutas y configuración -->
+        <Border Grid.Row="1" Background="White" BorderBrush="#E2E8F0" BorderThickness="1"
+                CornerRadius="6" Padding="10" Margin="0,0,0,10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="120"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="95"/>
+                    <ColumnDefinition Width="20"/>
+                    <ColumnDefinition Width="115"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="95"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0" Grid.Column="0" Text="Archivo JSON:" VerticalAlignment="Center" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                <TextBox Grid.Row="0" Grid.Column="1" x:Name="txtJson" Height="25" VerticalContentAlignment="Center" Margin="0,0,6,6"/>
+                <Button Grid.Row="0" Grid.Column="2" x:Name="btnBuscarJson" Content="Examinar..." Height="25" Margin="0,0,0,6"/>
+
+                <TextBlock Grid.Row="0" Grid.Column="4" Text="Plantilla .rft:" VerticalAlignment="Center" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                <TextBox Grid.Row="0" Grid.Column="5" x:Name="txtRft" Height="25" VerticalContentAlignment="Center" Margin="0,0,6,6"/>
+                <Button Grid.Row="0" Grid.Column="6" x:Name="btnBuscarRft" Content="Examinar..." Height="25" Margin="0,0,0,6"/>
+
+                <TextBlock Grid.Row="1" Grid.Column="0" Text="Guardar .rfa en:" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                <TextBox Grid.Row="1" Grid.Column="1" x:Name="txtSalida" Height="25" VerticalContentAlignment="Center" Margin="0,0,6,0"/>
+                <Button Grid.Row="1" Grid.Column="2" x:Name="btnBuscarSalida" Content="Carpeta..." Height="25"/>
+
+                <TextBlock Grid.Row="1" Grid.Column="4" Text="Nombre familia:" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                <TextBox Grid.Row="1" Grid.Column="5" x:Name="txtNombre" Height="25" VerticalContentAlignment="Center" Margin="0,0,6,0"/>
+                <Button Grid.Row="1" Grid.Column="6" x:Name="btnRecargarJson" Content="Cargar JSON" Height="25"/>
+            </Grid>
+        </Border>
+
+        <!-- Área central dividida: Tabla (izq) + Vista Previa PDF (der) -->
+        <Grid Grid.Row="2" Margin="0,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1.25*"/>
+                <ColumnDefinition Width="10"/>
+                <ColumnDefinition Width="1*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Tabla editable de piezas -->
+            <Border Grid.Column="0" Background="White" BorderBrush="#E2E8F0" BorderThickness="1"
+                    CornerRadius="6" Padding="10">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <TextBlock Grid.Row="0" Text="Piezas geométricas (unidades en mm — editable antes de generar):"
+                               FontWeight="SemiBold" Foreground="#334155" Margin="0,0,0,6"/>
+                    <DataGrid Grid.Row="1" x:Name="dgPiezas" AutoGenerateColumns="False"
+                              CanUserAddRows="False" GridLinesVisibility="All"
+                              HeadersVisibility="Column" RowHeight="24">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID Pieza" Binding="{Binding Id}" Width="125"/>
+                            <DataGridTextColumn Header="Tipo" Binding="{Binding Tipo}" Width="65"/>
+                            <DataGridTextColumn Header="Eje" Binding="{Binding Eje}" Width="38"/>
+                            <DataGridTextColumn Header="Origen (X,Y,Z)" Binding="{Binding Origen}" Width="115"/>
+                            <DataGridTextColumn Header="Medidas" Binding="{Binding Medidas}" Width="*"/>
+                            <DataGridTextColumn Header="Material" Binding="{Binding Material}" Width="110"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </Border>
+
+            <!-- Vista previa de la hoja del PDF -->
+            <Border Grid.Column="2" Background="White" BorderBrush="#E2E8F0" BorderThickness="1"
+                    CornerRadius="6" Padding="10">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <Grid Grid.Row="0" Margin="0,0,0,6">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="Vista previa de la hoja:"
+                                   FontWeight="SemiBold" Foreground="#334155" VerticalAlignment="Center"/>
+                        <Button Grid.Column="1" x:Name="btnPagAnt" Content="◀" Width="28" Height="24" Margin="0,0,6,0"/>
+                        <TextBlock Grid.Column="2" x:Name="txtPagInfo" Text="0 / 0"
+                                   VerticalAlignment="Center" FontWeight="SemiBold" Foreground="#475569" Margin="0,0,6,0"/>
+                        <Button Grid.Column="3" x:Name="btnPagSig" Content="▶" Width="28" Height="24"/>
+                    </Grid>
+
+                    <Border Grid.Row="1" Background="#F8FAFC" BorderBrush="#CBD5E1" BorderThickness="1" CornerRadius="4">
+                        <Grid>
+                            <TextBlock x:Name="txtSinPreview"
+                                       Text="Sin vista previa.&#x0a;Pulsa &quot;Elegir PDF / IMG&quot; arriba."
+                                       TextAlignment="Center" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                       Foreground="#94A3B8" FontSize="12"/>
+                            <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                                <Image x:Name="imgPreview" Stretch="Uniform" Margin="4"/>
+                            </ScrollViewer>
+                        </Grid>
+                    </Border>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- Opciones -->
+        <Border Grid.Row="3" Background="White" BorderBrush="#E2E8F0" BorderThickness="1"
+                CornerRadius="6" Padding="12,8" Margin="0,0,0,10">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <CheckBox x:Name="chkCargarProyecto" Content="Cargar en proyecto activo" IsChecked="True" Margin="0,0,20,0"/>
+                <CheckBox x:Name="chkAbrirFamilia" Content="Abrir .rfa al terminar" IsChecked="False" Margin="0,0,20,0"/>
+<CheckBox x:Name="chkBuscarWeb" Content="Enriquecer datos (web)" IsChecked="False" Margin="14,0,0,0" VerticalAlignment="Center"/>
+                <Button x:Name="btnRegenerarCad" Content="Regenerar 3D (CadQuery)" Padding="10,4" Margin="10,0,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Barra inferior -->
+        <Grid Grid.Row="4">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Column="0" x:Name="txtEstado" Text="Listo." VerticalAlignment="Center" Foreground="#475569"/>
+            <Button Grid.Column="1" x:Name="btnCancelar" Content="Cancelar" Width="100" Height="34" Margin="0,0,8,0"/>
+            <Button Grid.Column="2" x:Name="btnGenerar" Content="Generar Familia (.rfa)" Width="170" Height="34"
+                    Background="#2563EB" Foreground="White" FontWeight="Bold"/>
+        </Grid>
+    </Grid>
+</Window>
+

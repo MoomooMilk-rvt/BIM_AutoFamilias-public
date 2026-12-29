@@ -1,0 +1,9 @@
+.DS_Store
+/BIM_AutoFamilias/motor_py3/venv/Lib/site-packages/certifi/cacert.pem
+/BIM_AutoFamilias/motor_py3/venv/Lib/site-packages/pip/_vendor/certifi/cacert.pem
+
+venv/
+.venv/
+__pycache__/
+*.pyc
+.env
