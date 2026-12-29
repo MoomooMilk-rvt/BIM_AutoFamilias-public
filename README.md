@@ -4,6 +4,8 @@ Extensión de pyRevit que lee una ficha técnica (PDF o imagen) con Gemini y gen
 
 Admite bombas *split-case* eléctrica y diésel, bomba vertical multietapa, equipo dúplex vertical, tanque estacionario de gas LP, cortina de aire y válvula de expansión termostática.
 
+**Para el creador del complemento** · [Trazabilidad de la Fase 1](docs/07_TRAZABILIDAD.md) reúne el historial, los 31 hallazgos de la auditoría, sus pruebas y las decisiones pendientes. Incluye un [ensayo de catálogo y lote con dos tipos](docs/07_TRAZABILIDAD.md#prueba-publica) y el [inventario verificable de la entrega](docs/07_TRAZABILIDAD.md#inventario).
+
 ## 1. Descargar desde GitHub
 
 Abre [MoomooMilk-rvt/BIM_AutoFamilias-public](https://github.com/MoomooMilk-rvt/BIM_AutoFamilias-public) y elige la rama `master`. Para subir una rama al repositorio necesitas permiso de escritura.
@@ -105,7 +107,7 @@ git rev-parse --short HEAD
 | `cf3a57b3` y `39ca356c` | Reglas de Git para excluir la configuración local, preferencias, salidas y respaldos. |
 | Fase 1 | Corrección del catálogo, avisos de cotas supuestas, rutas portables, 74 pruebas y tres ejemplos públicos para Revit. |
 
-**Ejemplo del catálogo de tanques.** Las pruebas P1 y P2 requieren el catálogo original del autor, excluido de esta copia pública. Antes, los 17 tipos repetían los datos de 120 L. La Fase 1 corrigió la lectura de cada fila. Al probar el tipo de 5,000 L, anota en el Issue el identificador de `HEAD`, la versión de Revit y el resultado de P1. Si el error reaparece, el autor podrá comparar la última versión correcta con la que falló.
+**Ejemplo del catálogo de tanques.** Las pruebas P1 y P2 completas requieren el catálogo original del autor. El [ensayo público](docs/07_TRAZABILIDAD.md#prueba-publica) permite comprobar dos tipos sin esa ficha. Antes, los 17 tipos repetían los datos de 120 L. La Fase 1 corrigió la lectura de cada fila. Al probar el tipo de 5,000 L, anota en el Issue el identificador de `HEAD`, la versión de Revit y el resultado de P1. Si el error reaparece, el autor podrá comparar la última versión correcta con la que falló.
 
 ## Mapa del proyecto
 
