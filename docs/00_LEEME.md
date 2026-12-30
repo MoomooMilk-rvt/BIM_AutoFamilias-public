@@ -2,6 +2,10 @@
 
 ![Propuesta de icono para AutoFamilias](identidad/autofamilias-96.png)
 
+## AutoFamilias 2.0.0-alpha.6
+
+[Leer fichas sin clave y comprobar bombas en Revit](13_BOMBAS_Y_LECTURA_LOCAL.md)
+
 ## AutoFamilias 2.0.0-alpha.5
 
 **[Revisar la oferta y los colores de cada modelo](12_SEGURIDAD_Y_OFERTA.md)**

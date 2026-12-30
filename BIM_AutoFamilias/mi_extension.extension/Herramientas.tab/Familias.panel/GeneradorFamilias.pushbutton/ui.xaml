@@ -153,7 +153,8 @@
                 <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
                 <DockPanel>
                     <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
-                        <Button x:Name="btnLeerFicha" Content="Anali_zar ficha" Foreground="White" Background="#235872" BorderBrush="#235872" ToolTip="Envía las páginas seleccionadas al proveedor de IA tras confirmar"/>
+                        <Button x:Name="btnLeerFicha" Content="Anali_zar ficha" Foreground="White" Background="#235872" BorderBrush="#235872" ToolTip="Lee medidas en el equipo sin enviar la ficha ni pedir una clave."/>
+                        <Button x:Name="btnAnalisisIA" Content="Usar _IA" Margin="6,0,0,0" ToolTip="Opcional. Envía las páginas al proveedor seleccionado después de confirmar."/>
                     </StackPanel>
                     <Label Content="_Equipo" Target="{Binding ElementName=cmbTipoEquipo}"/>
                     <ComboBox x:Name="cmbTipoEquipo" SelectedIndex="0" Width="194" AutomationProperties.Name="Equipo">
@@ -162,7 +163,7 @@
                     <Label Content="_Páginas" Target="{Binding ElementName=txtPaginas}" Margin="10,0,0,0"/>
                     <TextBox x:Name="txtPaginas" Width="78" ToolTip="Una página, una lista o un intervalo. Por ejemplo 2, 4-6." AutomationProperties.Name="Páginas de la ficha"/>
                     <Button x:Name="btnVerPagina" Content="_Ver" Margin="6,0,0,0" ToolTip="Consultar la primera página indicada"/>
-                    <CheckBox x:Name="chkBuscarWeb" Content="Consultar web" VerticalAlignment="Center" Margin="14,0,0,0" ToolTip="Solo para Gemini. La ficha conserva prioridad."/>
+                    <CheckBox x:Name="chkBuscarWeb" Content="Consultar web" VerticalAlignment="Center" Margin="14,0,0,0" ToolTip="Solo con Usar IA y Gemini. La ficha conserva prioridad."/>
                     <TextBlock x:Name="txtProveedor" Foreground="#486277" Text="Gemini" TextAlignment="Right" VerticalAlignment="Center" Margin="6,0,12,0" TextTrimming="CharacterEllipsis"/>
                 </DockPanel>
                 <Expander Grid.Row="1" x:Name="ajustes" Header="Ajustes de IA, plantilla y archivos" Margin="3,6,0,0" Foreground="#344F62">

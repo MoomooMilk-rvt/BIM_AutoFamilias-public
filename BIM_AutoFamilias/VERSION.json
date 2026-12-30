@@ -1,5 +1,5 @@
 {
-  "version": "2.0.0-alpha.5",
+  "version": "2.0.0-alpha.6",
   "familySpec": "1.0",
   "revitObjetivo": [
     2023,
@@ -9,8 +9,7 @@
     2027
   ],
   "revitValidados": [
-    2024,
-    2025
+    2024
   ],
-  "alcanceValidacion": "Alfa 5. Una familia de tres tipos por versión con control de RGB, atributos y geometría. Alfa 4. Dieciséis familias por versión."
+  "alcanceValidacion": "Alfa 6. Revit 2024. Tres familias de bombas, 16 tipos, 424 sólidos y 32 puertos. La alfa 5 se probó en 2024 y 2025."
 }

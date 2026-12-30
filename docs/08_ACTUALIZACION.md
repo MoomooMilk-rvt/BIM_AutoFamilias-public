@@ -1,6 +1,8 @@
 # Cómo actualizar AutoFamilias en Revit
 
-**Guía para Windows · Versión de referencia 2.0.0-alpha.5**
+**Guía para Windows · Versión de referencia 2.0.0-alpha.6**
+
+Pulsa **Analizar ficha** para leer un PDF en el equipo. **Usar IA** abre el flujo opcional con proveedor. [Prueba con bombas](13_BOMBAS_Y_LECTURA_LOCAL.md).
 
 La alfa 5 añade [Oferta, color por pieza y controles de privacidad](12_SEGURIDAD_Y_OFERTA.md). Tras actualizar, abre una ficha de prueba y revisa Oferta en dos tipos distintos. Los archivos JSON anteriores no contienen las nuevas citas. Para obtenerlas se requiere otra extracción. Conserva el respaldo de los RFA anteriores y guarda la primera prueba con otro nombre.
 
@@ -54,7 +56,7 @@ Get-Content -Raw .\BIM_AutoFamilias\VERSION.json | ConvertFrom-Json | Select-Obj
 
 El preparador crea o reutiliza `.venv` en la raíz, instala dependencias, ejecuta `pip check`, comprueba el motor y corre las pruebas. Puede descargar paquetes de Python. Estas comprobaciones no envían fichas a la IA.
 
-En la alfa 2.0.0-alpha.5 se verificaron **8 recetas y 227 pruebas aprobadas**. El conteo puede cambiar en versiones posteriores. Comprueba que no haya errores y que el preparador muestre la ruta para pyRevit al terminar. Si falla, corrige la causa antes de sustituir la instalación anterior.
+En la alfa 2.0.0-alpha.6 se verificaron **10 recetas y 238 pruebas aprobadas**. El conteo puede cambiar en versiones posteriores. Comprueba que no haya errores y que el preparador muestre la ruta para pyRevit al terminar. Si falla, corrige la causa antes de sustituir la instalación anterior.
 
 ## 3. Activar la versión en pyRevit
 
@@ -79,7 +81,7 @@ Raíz de la descarga
 
 En la cabecera aparecen **Abrir ficha** y **Abrir JSON**. Despliega **Ajustes de IA, plantilla y archivos**. El selector debe contener ocho perfiles. Usa **Comprobar sin enviar** para revisar los campos locales. [Consulta la guía de proveedores y capturas del editor](11_INTERFAZ_Y_PROVEEDORES.md).
 
-Abre un proyecto vacío. En **Abrir JSON** selecciona estos ejemplos de `BIM_AutoFamilias\motor_py3\tests\revit_manual`. El botón **Analizar ficha** consulta a un proveedor y puede generar cargos. Para esta comprobación basta cargar los JSON.
+Abre un proyecto vacío. En **Abrir JSON** selecciona estos ejemplos de `BIM_AutoFamilias\motor_py3\tests\revit_manual`. El botón **Usar IA** consulta a un proveedor y puede generar cargos. Para esta comprobación basta cargar los JSON.
 
 | Ejemplo | Qué comprobar |
 |---|---|

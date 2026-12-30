@@ -106,12 +106,13 @@ def construir_catalogo(info, campos, fuentes, web, construir, alias):
         atributos = oferta.seleccionar(info.get("oferta", {}), nombre, i == 0)
         oferta.aplicar(variantes[-1], fila, atributos)
     verificar(variantes)
+    comunes = set(variantes[0]["avisos"]).intersection(*(v["avisos"] for v in variantes[1:]))
     for v in variantes[1:]:
         if v["supuestos"]:
             base["metadata"].setdefault("advertencias", []).append(
                 f"{v['nombre']} · Cotas supuestas: {', '.join(v['supuestos'])}.")
         base["metadata"].setdefault("advertencias", []).extend(
-            f"{v['nombre']} · {a}" for a in v["avisos"])
+            f"{v['nombre']} · {a}" for a in v["avisos"] if a not in comunes)
     base["tipos"] = tipos
     spec = adaptar(tipo, base, dict(campos), [], {"web": web, "catalogo": fuentes, "variantes": variantes,
                                                  "montaje": info.get("montaje")})

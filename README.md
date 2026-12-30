@@ -1,12 +1,12 @@
 # BIM_AutoFamilias
 
-Extensión de pyRevit que lee una ficha técnica (PDF o imagen) con el modelo de visión que elijas y genera una familia de Revit (`.rfa`) con geometría, materiales, parámetros, catálogo de tipos y conectores MEP.
+Extensión de pyRevit que lee una ficha técnica (PDF o imagen) en el equipo o con un proveedor de visión opcional y genera una familia de Revit (`.rfa`) con geometría, materiales, parámetros, catálogo de tipos y conectores MEP.
 
-Admite bombas *split-case* eléctrica y diésel, bomba vertical multietapa, equipo dúplex vertical, tanque estacionario de gas LP, cortina de aire, válvula de expansión termostática y tablero de control de pared o piso.
+Admite bombas periféricas PK, autocebantes JSW, bombas *split-case* eléctrica y diésel, bomba vertical multietapa, equipo dúplex vertical, tanque estacionario de gas LP, cortina de aire, válvula de expansión termostática y tablero de control de pared o piso.
 
 **[Actualizar una instalación existente desde Git o ZIP](docs/08_ACTUALIZACION.md)**
 
-**2.0.0-alpha.5.** [Oferta y color de la ficha por tipo](docs/12_SEGURIDAD_Y_OFERTA.md) · [Interfaz, rendimiento y ocho perfiles de visión](docs/11_INTERFAZ_Y_PROVEEDORES.md) · [Pruebas de reapertura en Revit](docs/10_VALIDACION_REVIT.md)
+**2.0.0-alpha.6.** [Lectura local y pruebas con bombas Pedrollo](docs/13_BOMBAS_Y_LECTURA_LOCAL.md) · [Oferta y color de la ficha por tipo](docs/12_SEGURIDAD_Y_OFERTA.md) · [Interfaz, rendimiento y ocho perfiles de visión](docs/11_INTERFAZ_Y_PROVEEDORES.md) · [Pruebas de reapertura en Revit](docs/10_VALIDACION_REVIT.md)
 
 ## 1. Descargar desde GitHub
 
@@ -26,13 +26,13 @@ Set-Location .\BIM_AutoFamilias-public
 
 ## 2. Instalar el complemento
 
-Para la alfa 5 necesitas Windows, Python 3.13 de 64 bits, Revit y pyRevit. El instalador prepara el entorno local, comprueba las dependencias y ejecuta las pruebas sin consultar a un proveedor de IA. La primera instalación descarga paquetes de Python. Abre PowerShell en la raíz del paquete.
+Para la alfa 6 necesitas Windows, Python 3.13 de 64 bits, Revit y pyRevit. El instalador prepara el entorno local, comprueba las dependencias y ejecuta las pruebas sin consultar a un proveedor de IA. La primera instalación descarga paquetes de Python. Abre PowerShell en la raíz del paquete.
 
 ```powershell
 .\Preparar-AutoFamilias.ps1
 ```
 
-1. En **Ajustes de IA, plantilla y archivos** elige Gemini, OpenAI, Claude, Mistral, Groq, OpenRouter, Ollama local o Personalizado. Consulta los [requisitos por perfil](docs/11_INTERFAZ_Y_PROVEEDORES.md). **Comprobar sin enviar** valida los campos sin consultas. **Analizar ficha** requiere confirmar el envío y puede tener costo.
+1. Para trabajar sin clave, abre el PDF y pulsa **Analizar ficha**. Solo si deseas usar IA, en **Ajustes de IA, plantilla y archivos** elige Gemini, OpenAI, Claude, Mistral, Groq, OpenRouter, Ollama local o Personalizado. Consulta los [requisitos por perfil](docs/11_INTERFAZ_Y_PROVEEDORES.md). **Comprobar sin enviar** valida los campos sin consultas. **Usar IA** requiere confirmar el envío y puede tener costo.
 2. En pyRevit, abre **Settings → Custom Extension Directories** y agrega la **carpeta interior** que contiene `mi_extension.extension`. Si el motor está en otra ubicación, define `BIM_AUTOFAMILIAS_HOME` con la ruta de la carpeta que contiene `motor_py3`.
 3. Reinicia Revit si cambiaste variables de entorno. Pulsa **pyRevit → Reload** y abre **Herramientas → Familias → GeneradorFamilias**.
 
@@ -45,6 +45,8 @@ py -3 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r .\BIM_AutoFamilias\motor_py3\requirements.txt -r .\BIM_AutoFamilias\motor_py3\requirements-dev.txt
 .\.venv\Scripts\python.exe -m pytest -q .\BIM_AutoFamilias\motor_py3\tests
 ```
+
+**Pruebas de la sexta alfa.** Pasaron 238 pruebas del motor y la interfaz y 5 de privacidad. En Revit 2024 se reabrieron tres familias de bombas con 16 tipos en total.
 
 **Pruebas de la quinta alfa.** Pasaron 227 pruebas del motor y la interfaz y 5 de privacidad. En Revit 2024 y 2025 se generó y reabrió una familia sintética con tres tipos por versión. Se comprobaron los atributos de cada tipo, los colores de los materiales y las medidas de nueve sólidos por tipo.
 

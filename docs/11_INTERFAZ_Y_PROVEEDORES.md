@@ -22,7 +22,7 @@ En **Herramientas → Familias → GeneradorFamilias**, pulsa **Abrir JSON** y e
 1. Abre **Ajustes de IA, plantilla y archivos**. Selecciona el servicio y escribe el identificador exacto de un modelo que admita imágenes y respuesta JSON. El acceso al modelo depende de la cuenta. La dirección queda fijada por perfil, salvo en **Personalizado**.
 2. Escribe la clave de sesión del servicio cuando corresponda. Cambiar de proveedor borra el modelo y la clave. Editar la URL personalizada también borra la clave. La selección inicial de cada ventana es Gemini.
 3. Pulsa **Comprobar sin enviar**. El motor revisa localmente la configuración, el formato de los campos y la instalación. Esta operación no abre la ficha, no transmite la clave y no valida el saldo, la conexión, los permisos ni la disponibilidad del modelo.
-4. Pulsa **Abrir ficha** y elige las páginas y el equipo. Comprueba el destino en el aviso de **Analizar ficha**. Al confirmar se transmiten las imágenes de las páginas elegidas y las instrucciones de extracción. El proveedor puede cobrar la operación. La búsqueda web opcional solo se habilita con Gemini.
+4. Pulsa **Abrir ficha** y elige las páginas y el equipo. Comprueba el destino en el aviso de **Usar IA** (desde la alfa 6). Al confirmar se transmiten las imágenes de las páginas elegidas y las instrucciones de extracción. El proveedor puede cobrar la operación. La búsqueda web opcional solo se habilita con Gemini.
 
 | Perfil | Configuración y protocolo |
 |---|---|

@@ -1625,12 +1625,17 @@ def main():
     parser.add_argument("ficha", nargs="?", type=Path)
     parser.add_argument("paginas", nargs="?", default="")
     parser.add_argument("--arquetipo", type=str.lower, choices=ARQUETIPOS, default="auto")
+    modo = parser.add_mutually_exclusive_group()
+    modo.add_argument("--local", action="store_true")
+    modo.add_argument("--ia", action="store_true")
     parser.add_argument("--web", action="store_true")
     parser.add_argument("--sesion", action="store_true")
     parser.add_argument("--completar", action="store_true")
     parser.add_argument("--comprobar", action="store_true")
     parser.add_argument("--diagnostico", action="store_true")
     args = parser.parse_args()
+    if args.local and (args.web or args.comprobar):
+        parser.error("El modo local no usa proveedores ni web.")
     carpeta = SALIDA_JSON.parent
     carpeta.mkdir(parents=True, exist_ok=True)
     preflight()
@@ -1660,29 +1665,40 @@ def main():
         def seleccionar(total):
             paginas.extend(i + 1 for i in parsear_paginas(args.paginas, total))
             return [i - 1 for i in paginas]
-        _, hojas = imagenes(args.ficha, seleccionar, 250 if args.paginas else 200)
-        ajustes = ajustes_proveedor()
         forzado = ARQUETIPOS[args.arquetipo]
-        prompt = PROMPT_TABLA + f"\nPáginas en orden: {paginas}. Equipos admitidos: {list(CONSTRUCTORES)}."
-        if forzado:
-            prompt += f"\nEl usuario seleccionó {forzado}. Extrae sólo sus datos."
-        try:
-            respuesta, cliente = consultar(ajustes, prompt, hojas)
-        except Exception as exc:
-            raise ErrorProveedor(mensaje_error(exc)) from None
-        try:
+        usar_ia = args.ia or args.web or sesion.get("clave") or sesion.get("proveedor") == "ollama"
+        if args.local or not usar_ia:
+            from reconocer_local import reconocer, ErrorLectura
             try:
-                lectura = Extraccion.model_validate_json(limpiar_json(respuesta))
+                lectura = reconocer(args.ficha, seleccionar, forzado)
+            except ErrorLectura:
+                raise
             except ValueError:
-                raise ValueError("La respuesta no cumple el esquema de la ficha. Revisa el modelo y las páginas.") from None
-            from oferta import cotejar_colores
-            cotejar_colores(lectura, args.ficha, paginas)
+                raise ErrorLectura("Revisa la página seleccionada y las cotas del plano.") from None
             datos = dict(lectura=lectura.model_dump(), paginas=paginas, forzado=forzado, web={})
-            if args.web:
-                datos["web"] = enriquecer_con_web(cliente, ajustes[1], datos["lectura"], forzado)
-        finally:
-            if cliente is not None:
-                cliente.close()
+        else:
+            _, hojas = imagenes(args.ficha, seleccionar, 250 if args.paginas else 200)
+            ajustes = ajustes_proveedor()
+            prompt = PROMPT_TABLA + f"\nPáginas en orden: {paginas}. Equipos admitidos: {list(CONSTRUCTORES)}."
+            if forzado:
+                prompt += f"\nEl usuario seleccionó {forzado}. Extrae sólo sus datos."
+            try:
+                respuesta, cliente = consultar(ajustes, prompt, hojas)
+            except Exception as exc:
+                raise ErrorProveedor(mensaje_error(exc)) from None
+            try:
+                try:
+                    lectura = Extraccion.model_validate_json(limpiar_json(respuesta))
+                except ValueError:
+                    raise ValueError("La respuesta no cumple el esquema de la ficha. Revisa el modelo y las páginas.") from None
+                from oferta import cotejar_colores
+                cotejar_colores(lectura, args.ficha, paginas)
+                datos = dict(lectura=lectura.model_dump(), paginas=paginas, forzado=forzado, web={})
+                if args.web:
+                    datos["web"] = enriquecer_con_web(cliente, ajustes[1], datos["lectura"], forzado)
+            finally:
+                if cliente is not None:
+                    cliente.close()
         guardar(ruta, datos)
     lectura = Extraccion.model_validate(datos["lectura"])
     info, campos, pendientes, fuentes = preparar(lectura, datos["paginas"], datos["forzado"], sesion.get("manual"))
@@ -1704,7 +1720,8 @@ if __name__ == "__main__":
         sys.exit(main())
     except Exception as error:
         from proveedores import ErrorConfiguracion, ErrorProveedor
-        if isinstance(error, (ErrorConfiguracion, ErrorProveedor)):
+        from reconocer_local import ErrorLectura
+        if isinstance(error, (ErrorConfiguracion, ErrorProveedor, ErrorLectura)):
             print(str(error), file=sys.stderr)
         else:
             print(f"Revisa la instalación, la ficha y la respuesta del modelo ({type(error).__name__}).",

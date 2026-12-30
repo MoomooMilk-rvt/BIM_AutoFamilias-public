@@ -838,6 +838,7 @@ class GeneradorFamiliasWindow(forms.WPFWindow):
         self.btnPagAnt.Click += self.on_pag_ant
         self.btnPagSig.Click += self.on_pag_sig
         self.btnLeerFicha.Click += self.on_leer_ficha
+        self.btnAnalisisIA.Click += self.on_analisis_ia
         self.btnBuscarJson.Click += self.on_buscar_json
         self.btnBuscarRft.Click += self.on_buscar_rft
         self.btnBuscarSalida.Click += self.on_buscar_salida
@@ -1033,6 +1034,12 @@ class GeneradorFamiliasWindow(forms.WPFWindow):
             self.mostrar_preview(self.pagina_actual + 1)
 
     def on_leer_ficha(self, sender, e):
+        self.iniciar_lectura(sender, e, True)
+
+    def on_analisis_ia(self, sender, e):
+        self.iniciar_lectura(sender, e, False)
+
+    def iniciar_lectura(self, sender, e, local):
         if not os.path.exists(PYTHON_EXE) or not os.path.exists(SCRIPT_EXTRAER):
             forms.alert("No se encontró Python 3 o extraer_ficha.py en:\n{}".format(BASE_DIR), exitscript=False)
             return
@@ -1042,6 +1049,13 @@ class GeneradorFamiliasWindow(forms.WPFWindow):
             if not self.ficha_actual:
                 return
 
+        if local:
+            self.nueva_corrida()
+            paginas = self.txtPaginas.Text.strip()
+            self.mostrar_preview(self._primer_numero_pagina(paginas))
+            self.ejecutar_analisis(["--local", self.ficha_actual, paginas, "--arquetipo",
+                                    str(self.cmbTipoEquipo.SelectedItem.Tag)], {})
+            return
         sesion = self.sesion_ia()
         perfil = sesion["proveedor"]
         if (perfil != "gemini" and not sesion["modelo"]) or (perfil == "compatible" and not sesion["url"]):
@@ -1074,7 +1088,7 @@ class GeneradorFamiliasWindow(forms.WPFWindow):
         self.nueva_corrida()
         paginas = self.txtPaginas.Text.strip()
         self.mostrar_preview(self._primer_numero_pagina(paginas))
-        args = [self.ficha_actual, paginas, "--arquetipo", str(self.cmbTipoEquipo.SelectedItem.Tag)]
+        args = ["--ia", self.ficha_actual, paginas, "--arquetipo", str(self.cmbTipoEquipo.SelectedItem.Tag)]
         if self.chkBuscarWeb.IsChecked:
             args.append("--web")
         self.ejecutar_analisis(args, sesion)
@@ -1092,6 +1106,10 @@ class GeneradorFamiliasWindow(forms.WPFWindow):
             control.IsEnabled = False
         self.txtEstado.Text = "Comprobando la ficha y preparando la familia…"
         comando = [PYTHON_EXE, SCRIPT_EXTRAER, "--sesion"] + argumentos
+        if "--completar" not in argumentos:
+            self._lectura_local = "--local" in argumentos
+        if self._lectura_local:
+            self.txtEstado.Text = "Leyendo medidas en este equipo…"
         fin = self.fin_analisis
         if comprobando:
             fin = self.fin_comprobacion
@@ -1133,7 +1151,7 @@ class GeneradorFamiliasWindow(forms.WPFWindow):
             fin(1, "No se pudo iniciar el proceso en segundo plano.")
 
     def controles_analisis(self):
-        return (self.btnLeerFicha, self.btnElegirFicha, self.btnBuscarJson, self.btnRecargarJson,
+        return (self.btnLeerFicha, self.btnAnalisisIA, self.btnElegirFicha, self.btnBuscarJson, self.btnRecargarJson,
                 self.btnGenerar, self.btnRegenerarCad, self.cmbTipoEquipo, self.txtPaginas,
                 self.cmbProveedor, self.pwdClave, self.txtModelo, self.chkBuscarWeb, self.txtJson,
                 self.btnVerPagina, self.btnPagAnt, self.btnPagSig, self.btnVista, self.btnIfc,
@@ -1172,8 +1190,11 @@ class GeneradorFamiliasWindow(forms.WPFWindow):
             self.txtJson.Text = ruta
             self.cargar_json(ruta)
             self.vinculada = True
+            if getattr(self, "_lectura_local", False) and self.variantes:
+                cantidad = "1 tipo" if len(self.variantes) == 1 else "{} tipos".format(len(self.variantes))
+                self.txtEstado.Text = "Lectura local · {}. Revisa medidas y supuestos.".format(cantidad)
         else:
-            self.ajustes.IsExpanded = True
+            self.ajustes.IsExpanded = not getattr(self, "_lectura_local", False)
             self.txtEstado.Text = detalle or "No se pudo procesar la ficha."
             forms.alert(detalle or self.txtEstado.Text, exitscript=False)
 

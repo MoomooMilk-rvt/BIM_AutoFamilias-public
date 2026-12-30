@@ -1,0 +1,34 @@
+{
+  "nombre": "Bomba periférica PK",
+  "instrucciones": "Solo PK 60 horizontal. a distancia de la cara de aspiración al eje de descarga, f largo total, h alto total, h1 altura del eje de succión, h3 altura de salida, t ancho. DN1 succion_mm, DN2 descarga_mm.",
+  "obligatorias": [
+    "a",
+    "f",
+    "h",
+    "h1",
+    "h3",
+    "t",
+    "succion_mm",
+    "descarga_mm"
+  ],
+  "alias": {
+    "a": "Entre_bocas_mm",
+    "f": "Largo_total_mm",
+    "h": "Altura_total_mm",
+    "h1": "Eje_succion_mm",
+    "h3": "Altura_descarga_mm",
+    "t": "Ancho_mm",
+    "succion_mm": "Succion_mm",
+    "descarga_mm": "Descarga_mm"
+  },
+  "ejemplo_sintetico": {
+    "a": 40,
+    "f": 210,
+    "h": 148,
+    "h1": 57,
+    "h3": 132,
+    "t": 120,
+    "succion_mm": 25,
+    "descarga_mm": 25
+  }
+}

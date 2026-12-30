@@ -1,5 +1,9 @@
 # AutoFamilias
 
+## 2.0.0-alpha.6 · 2026-12-30
+
+**Analizar ficha** lee las tablas compatibles sin clave. **Usar IA** mantiene el envío opcional con confirmación. Se incorporan bombas periféricas PK y autocebantes JSW. [Resultados y límites](docs/13_BOMBAS_Y_LECTURA_LOCAL.md).
+
 ## 2.0.0-alpha.5 · 2026-12-29
 
 La pestaña Oferta vincula cada modelo con sus características, pieza, estado y página de la ficha. Los colores HEX y RGB documentados se muestran en 3D y se asignan por tipo en Revit. Se protegen los mensajes de error y se incorporan controles locales de privacidad para Git y el ZIP.

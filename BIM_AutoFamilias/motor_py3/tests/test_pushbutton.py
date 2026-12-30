@@ -263,3 +263,16 @@ def test_nombre_y_encabezados_del_editor():
         assert columnas and all(int(c.get("MinWidth")) >= 40 for c in columnas)
     assert elementos["btnPagAnt"].get("AutomationProperties.Name") == "Página anterior"
     assert elementos["btnPagSig"].get("AutomationProperties.Name") == "Página siguiente"
+
+
+def test_analisis_local_no_pide_sesion(boton, tmp_path):
+    w = Mock()
+    w.ficha_actual = str(tmp_path / "bomba.pdf")
+    Path(w.ficha_actual).touch()
+    w.txtPaginas.Text = "3"
+    w.cmbTipoEquipo.SelectedItem.Tag = "auto"
+    boton.PYTHON_EXE = sys.executable
+    boton.GeneradorFamiliasWindow.iniciar_lectura(w, None, None, True)
+    w.sesion_ia.assert_not_called()
+    w.ejecutar_analisis.assert_called_once_with(
+        ["--local", w.ficha_actual, "3", "--arquetipo", "auto"], {})

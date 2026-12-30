@@ -10,6 +10,10 @@ El autor autorizó el arranque y resolvió D1–D7. Rigen las respuestas de Hoja
 
 Consulta el [instructivo de actualización](08_ACTUALIZACION.md) para instalar cada revisión. El autor indicó hacer commit y push tras cada modificación verificada. La instalación de cada usuario se actualiza por separado.
 
+### Ejecución de 2.0.0-alpha.6
+
+[Lectura local de fichas y bombas compactas](13_BOMBAS_Y_LECTURA_LOCAL.md). El autor aprobó integrar el análisis sin clave y comprobar volúmenes y puertos. F2 incorpora lectura de tablas y OCR local de apoyo. F3 y F4 añaden dos recetas. F5 separa la acción de IA. F6 comprobó en Revit 2024 tres familias con 16 tipos, 424 sólidos visibles y 32 puertos al sumar los tipos. Pasaron 238 pruebas del motor y la interfaz y 5 de privacidad. Quedan pendientes otros formatos, la revisión de detalles aproximados y las demás versiones de Revit.
+
 ### Ejecución de 2.0.0-alpha.5
 
 [Oferta, color por pieza y privacidad](12_SEGURIDAD_Y_OFERTA.md). El autor aprobó los controles locales y la trazabilidad de atributos. F0 y F5 incorporan revisión de commits, envíos y ZIP. F2 conserva citas y el alcance de los datos comerciales. F3 y F4 aplican colores explícitos por tipo de familia y los muestran en el editor.
