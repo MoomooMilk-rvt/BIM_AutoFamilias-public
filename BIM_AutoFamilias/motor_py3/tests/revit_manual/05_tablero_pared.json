@@ -1,0 +1,356 @@
+{
+  "metadata": {
+    "nombre_familia": "Ficticio_Tablero_Ejemplo_pared",
+    "fabricante": "Ficticio",
+    "modelo": "Ejemplo_pared",
+    "categoria": "Electrical Equipment",
+    "arquetipo": "TABLERO_CONTROL",
+    "unidades": "mm",
+    "advertencias": [
+      "Supuesto de la receta V2. Revisa accesorios, materiales y posición de conexiones.",
+      "Sin AGUA_MM. Se omite conexion_agua."
+    ],
+    "montaje": "pared",
+    "tipo_equipo": "tablero_control"
+  },
+  "tipos": [
+    {
+      "nombre": "Ejemplo_pared",
+      "parametros": {
+        "Ancho_mm": 241.0,
+        "Fondo_mm": 170.0,
+        "Alto_mm": 305.0,
+        "Fabricante": "Ficticio",
+        "Modelo": "Ejemplo_pared"
+      }
+    }
+  ],
+  "geometria": [
+    {
+      "id": "gabinete_principal",
+      "tipo": "caja",
+      "origen": [
+        0.0,
+        0.0,
+        152.5
+      ],
+      "dimensiones": [
+        241.0,
+        170.0,
+        305.0
+      ],
+      "material": "Rojo PCI"
+    },
+    {
+      "id": "puerta_frontal",
+      "tipo": "caja",
+      "origen": [
+        0.0,
+        90.0,
+        152.5
+      ],
+      "dimensiones": [
+        233.0,
+        10.0,
+        297.0
+      ],
+      "material": "Rojo PCI"
+    },
+    {
+      "id": "oreja_sup_izq",
+      "tipo": "caja",
+      "origen": [
+        -101.22,
+        -81.0,
+        314.0
+      ],
+      "dimensiones": [
+        22.0,
+        8.0,
+        18.0
+      ],
+      "material": "Rojo PCI"
+    },
+    {
+      "id": "oreja_sup_der",
+      "tipo": "caja",
+      "origen": [
+        101.22,
+        -81.0,
+        314.0
+      ],
+      "dimensiones": [
+        22.0,
+        8.0,
+        18.0
+      ],
+      "material": "Rojo PCI"
+    },
+    {
+      "id": "oreja_inf_izq",
+      "tipo": "caja",
+      "origen": [
+        -101.22,
+        -81.0,
+        -9.0
+      ],
+      "dimensiones": [
+        22.0,
+        8.0,
+        18.0
+      ],
+      "material": "Rojo PCI"
+    },
+    {
+      "id": "oreja_inf_der",
+      "tipo": "caja",
+      "origen": [
+        101.22,
+        -81.0,
+        -9.0
+      ],
+      "dimensiones": [
+        22.0,
+        8.0,
+        18.0
+      ],
+      "material": "Rojo PCI"
+    },
+    {
+      "id": "modulo_display",
+      "tipo": "caja",
+      "origen": [
+        -38.56,
+        98.0,
+        183.0
+      ],
+      "dimensiones": [
+        96.4,
+        8.0,
+        122.0
+      ],
+      "material": "Hierro Fundido"
+    },
+    {
+      "id": "selector_rotativo",
+      "tipo": "caja",
+      "origen": [
+        60.25,
+        105.0,
+        183.0
+      ],
+      "dimensiones": [
+        48.0,
+        22.0,
+        52.0
+      ],
+      "material": "Hierro Fundido"
+    },
+    {
+      "id": "boquilla_agua_inf",
+      "tipo": "cilindro",
+      "eje": "Z",
+      "origen": [
+        0.0,
+        15.0,
+        -10.0
+      ],
+      "radio": 12.0,
+      "longitud": 20.0,
+      "material": "Acero Galvanizado"
+    }
+  ],
+  "conectores": [],
+  "family_spec": {
+    "version": "1.0",
+    "tipo_equipo": "tablero_control",
+    "categoria": "Electrical Equipment",
+    "plantilla": null,
+    "parametros": {
+      "W": {
+        "valor": 241.0,
+        "unidad": "mm",
+        "fuente": "manual",
+        "estado": "ok",
+        "evidencia": "Ejemplo sintético de prueba"
+      },
+      "D": {
+        "valor": 170.0,
+        "unidad": "mm",
+        "fuente": "manual",
+        "estado": "ok",
+        "evidencia": "Ejemplo sintético de prueba"
+      },
+      "H": {
+        "valor": 305.0,
+        "unidad": "mm",
+        "fuente": "manual",
+        "estado": "ok",
+        "evidencia": "Ejemplo sintético de prueba"
+      }
+    },
+    "planos": [],
+    "geometria": [
+      {
+        "id": "gabinete_principal",
+        "tipo": "caja",
+        "origen": [
+          0.0,
+          0.0,
+          152.5
+        ],
+        "expresiones": {},
+        "dimensiones": [
+          241.0,
+          170.0,
+          305.0
+        ],
+        "material": "Rojo PCI"
+      },
+      {
+        "id": "puerta_frontal",
+        "tipo": "caja",
+        "origen": [
+          0.0,
+          90.0,
+          152.5
+        ],
+        "expresiones": {},
+        "dimensiones": [
+          233.0,
+          10.0,
+          297.0
+        ],
+        "material": "Rojo PCI"
+      },
+      {
+        "id": "oreja_sup_izq",
+        "tipo": "caja",
+        "origen": [
+          -101.22,
+          -81.0,
+          314.0
+        ],
+        "expresiones": {},
+        "dimensiones": [
+          22.0,
+          8.0,
+          18.0
+        ],
+        "material": "Rojo PCI"
+      },
+      {
+        "id": "oreja_sup_der",
+        "tipo": "caja",
+        "origen": [
+          101.22,
+          -81.0,
+          314.0
+        ],
+        "expresiones": {},
+        "dimensiones": [
+          22.0,
+          8.0,
+          18.0
+        ],
+        "material": "Rojo PCI"
+      },
+      {
+        "id": "oreja_inf_izq",
+        "tipo": "caja",
+        "origen": [
+          -101.22,
+          -81.0,
+          -9.0
+        ],
+        "expresiones": {},
+        "dimensiones": [
+          22.0,
+          8.0,
+          18.0
+        ],
+        "material": "Rojo PCI"
+      },
+      {
+        "id": "oreja_inf_der",
+        "tipo": "caja",
+        "origen": [
+          101.22,
+          -81.0,
+          -9.0
+        ],
+        "expresiones": {},
+        "dimensiones": [
+          22.0,
+          8.0,
+          18.0
+        ],
+        "material": "Rojo PCI"
+      },
+      {
+        "id": "modulo_display",
+        "tipo": "caja",
+        "origen": [
+          -38.56,
+          98.0,
+          183.0
+        ],
+        "expresiones": {},
+        "dimensiones": [
+          96.4,
+          8.0,
+          122.0
+        ],
+        "material": "Hierro Fundido"
+      },
+      {
+        "id": "selector_rotativo",
+        "tipo": "caja",
+        "origen": [
+          60.25,
+          105.0,
+          183.0
+        ],
+        "expresiones": {},
+        "dimensiones": [
+          48.0,
+          22.0,
+          52.0
+        ],
+        "material": "Hierro Fundido"
+      },
+      {
+        "id": "boquilla_agua_inf",
+        "tipo": "cilindro",
+        "origen": [
+          0.0,
+          15.0,
+          -10.0
+        ],
+        "expresiones": {},
+        "eje": "Z",
+        "radio": 12.0,
+        "longitud": 20.0,
+        "material": "Acero Galvanizado"
+      }
+    ],
+    "conectores": [],
+    "tipos": [
+      {
+        "nombre": "Ejemplo_pared",
+        "parametros": {
+          "Ancho_mm": 241.0,
+          "Fondo_mm": 170.0,
+          "Alto_mm": 305.0,
+          "Fabricante": "Ficticio",
+          "Modelo": "Ejemplo_pared"
+        }
+      }
+    ],
+    "pendientes": [],
+    "extras": {
+      "web": {},
+      "catalogo": {}
+    }
+  }
+}

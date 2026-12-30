@@ -1,0 +1,19 @@
+{
+  "nombre": "Bomba diésel",
+  "instrucciones": "HB HA HG HE HF1 HP HY HD CP W X YY S Z EL EW EW1 EW2 EX EY EZ DSL H_Dia.",
+  "obligatorias": [
+    "HB",
+    "HA",
+    "EL",
+    "succion_mm",
+    "descarga_mm"
+  ],
+  "alias": {},
+  "ejemplo_sintetico": {
+    "HB": 2100,
+    "HA": 830,
+    "EL": 990,
+    "succion_mm": 120,
+    "descarga_mm": 100
+  }
+}

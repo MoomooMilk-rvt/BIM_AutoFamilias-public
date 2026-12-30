@@ -1,0 +1,437 @@
+[
+  {
+    "paquete": "aiohappyeyeballs",
+    "version": "2.7.1",
+    "licencia": "Python Software Foundation License"
+  },
+  {
+    "paquete": "aiohttp",
+    "version": "3.14.5",
+    "licencia": "Apache-2.0 AND MIT"
+  },
+  {
+    "paquete": "aiosignal",
+    "version": "1.4.0",
+    "licencia": "Apache Software License"
+  },
+  {
+    "paquete": "annotated-types",
+    "version": "0.9.0",
+    "licencia": "MIT"
+  },
+  {
+    "paquete": "anyio",
+    "version": "4.17.0",
+    "licencia": "MIT"
+  },
+  {
+    "paquete": "attrs",
+    "version": "26.1.0",
+    "licencia": "MIT"
+  },
+  {
+    "paquete": "cadquery",
+    "version": "2.8.0",
+    "licencia": "Apache Software License"
+  },
+  {
+    "paquete": "cadquery-ocp",
+    "version": "7.9.3.1.1",
+    "licencia": "Apache Software License"
+  },
+  {
+    "paquete": "cadquery-ocp-proxy",
+    "version": "7.9.3.1.1",
+    "licencia": "Apache Software License"
+  },
+  {
+    "paquete": "casadi",
+    "version": "3.8.2",
+    "licencia": "GNU Lesser General Public License v3 or later (LGPLv3+)"
+  },
+  {
+    "paquete": "certifi",
+    "version": "2026.11.20",
+    "licencia": "Mozilla Public License 2.0 (MPL 2.0)"
+  },
+  {
+    "paquete": "cffi",
+    "version": "2.1.1",
+    "licencia": "MIT-0"
+  },
+  {
+    "paquete": "charset-normalizer",
+    "version": "3.5.3",
+    "licencia": "MIT"
+  },
+  {
+    "paquete": "colorama",
+    "version": "0.4.6",
+    "licencia": "BSD License"
+  },
+  {
+    "paquete": "contourpy",
+    "version": "1.4.0",
+    "licencia": "BSD-3-Clause"
+  },
+  {
+    "paquete": "cryptography",
+    "version": "51.0.1",
+    "licencia": "Apache-2.0 OR BSD-3-Clause"
+  },
+  {
+    "paquete": "cycler",
+    "version": "0.12.1",
+    "licencia": "BSD License"
+  },
+  {
+    "paquete": "distro",
+    "version": "1.9.0",
+    "licencia": "Apache Software License"
+  },
+  {
+    "paquete": "ezdxf",
+    "version": "1.4.5",
+    "licencia": "MIT License"
+  },
+  {
+    "paquete": "flexcache",
+    "version": "0.3",
+    "licencia": "BSD License"
+  },
+  {
+    "paquete": "flexparser",
+    "version": "0.4",
+    "licencia": "BSD License"
+  },
+  {
+    "paquete": "fonttools",
+    "version": "4.69.1",
+    "licencia": "MIT"
+  },
+  {
+    "paquete": "frozenlist",
+    "version": "1.8.0",
+    "licencia": "Apache-2.0"
+  },
+  {
+    "paquete": "google-auth",
+    "version": "2.63.7",
+    "licencia": "Apache Software License"
+  },
+  {
+    "paquete": "google-genai",
+    "version": "3.12.0",
+    "licencia": "Apache-2.0"
+  },
+  {
+    "paquete": "h11",
+    "version": "0.16.0",
+    "licencia": "MIT License"
+  },
+  {
+    "paquete": "httpcore2",
+    "version": "2.18.4",
+    "licencia": "BSD-3-Clause"
+  },
+  {
+    "paquete": "httpx2",
+    "version": "2.18.4",
+    "licencia": "BSD-3-Clause AND MIT"
+  },
+  {
+    "paquete": "idna",
+    "version": "3.22",
+    "licencia": "BSD-3-Clause"
+  },
+  {
+    "paquete": "ifcopenshell",
+    "version": "0.9.0.post1",
+    "licencia": "LGPL-3.0-or-later"
+  },
+  {
+    "paquete": "iniconfig",
+    "version": "2.3.1",
+    "licencia": "MIT"
+  },
+  {
+    "paquete": "isodate",
+    "version": "0.7.2",
+    "licencia": "BSD License"
+  },
+  {
+    "paquete": "jsonschema",
+    "version": "4.26.0",
+    "licencia": "MIT"
+  },
+  {
+    "paquete": "jsonschema-specifications",
+    "version": "2025.9.1",
+    "licencia": "MIT"
+  },
+  {
+    "paquete": "kiwisolver",
+    "version": "1.5.1",
+    "licencia": "BSD License"
+  },
+  {
+    "paquete": "lark",
+    "version": "1.3.1",
+    "licencia": "MIT License"
+  },
+  {
+    "paquete": "llvmlite",
+    "version": "0.50.0",
+    "licencia": "BSD-2-Clause AND Apache-2.0 WITH LLVM-exception"
+  },
+  {
+    "paquete": "matplotlib",
+    "version": "3.11.2",
+    "licencia": "Python Software Foundation License"
+  },
+  {
+    "paquete": "more-itertools",
+    "version": "11.2.1",
+    "licencia": "MIT"
+  },
+  {
+    "paquete": "msgpack",
+    "version": "1.2.4",
+    "licencia": "Apache-2.0"
+  },
+  {
+    "paquete": "multidict",
+    "version": "7.3.0",
+    "licencia": "Apache-2.0"
+  },
+  {
+    "paquete": "multimethod",
+    "version": "1.12",
+    "licencia": "Apache Software License"
+  },
+  {
+    "paquete": "nlopt",
+    "version": "2.11.0",
+    "licencia": "MIT License"
+  },
+  {
+    "paquete": "numba",
+    "version": "0.68.1",
+    "licencia": "BSD License"
+  },
+  {
+    "paquete": "numpy",
+    "version": "2.4.6",
+    "licencia": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0"
+  },
+  {
+    "paquete": "packaging",
+    "version": "26.4",
+    "licencia": "Apache-2.0 OR BSD-2-Clause"
+  },
+  {
+    "paquete": "pillow",
+    "version": "13.0.0",
+    "licencia": "MIT-CMU"
+  },
+  {
+    "paquete": "Pint",
+    "version": "0.26.2",
+    "licencia": "BSD-3-Clause"
+  },
+  {
+    "paquete": "pip",
+    "version": "25.1.1",
+    "licencia": "MIT License"
+  },
+  {
+    "paquete": "platformdirs",
+    "version": "4.16.0",
+    "licencia": "MIT"
+  },
+  {
+    "paquete": "pluggy",
+    "version": "1.7.0",
+    "licencia": "MIT License"
+  },
+  {
+    "paquete": "propcache",
+    "version": "0.5.4",
+    "licencia": "Apache-2.0"
+  },
+  {
+    "paquete": "pyasn1",
+    "version": "0.6.5",
+    "licencia": "BSD-2-Clause"
+  },
+  {
+    "paquete": "pyasn1_modules",
+    "version": "0.4.2",
+    "licencia": "BSD License"
+  },
+  {
+    "paquete": "pycparser",
+    "version": "3.12",
+    "licencia": "BSD-3-Clause"
+  },
+  {
+    "paquete": "pydantic",
+    "version": "2.14.4",
+    "licencia": "MIT"
+  },
+  {
+    "paquete": "pydantic_core",
+    "version": "2.50.5",
+    "licencia": "MIT"
+  },
+  {
+    "paquete": "Pygments",
+    "version": "2.21.1",
+    "licencia": "BSD-2-Clause"
+  },
+  {
+    "paquete": "pyparsing",
+    "version": "3.3.4",
+    "licencia": "MIT"
+  },
+  {
+    "paquete": "pypdfium2",
+    "version": "5.16.1",
+    "licencia": "BSD-3-Clause, Apache-2.0, dependency licenses"
+  },
+  {
+    "paquete": "pytest",
+    "version": "9.2.0",
+    "licencia": "MIT"
+  },
+  {
+    "paquete": "python-dateutil",
+    "version": "4.0.0",
+    "licencia": "BSD-3-Clause"
+  },
+  {
+    "paquete": "PyYAML",
+    "version": "6.0.5",
+    "licencia": "MIT License"
+  },
+  {
+    "paquete": "referencing",
+    "version": "0.37.0",
+    "licencia": "MIT"
+  },
+  {
+    "paquete": "requests",
+    "version": "2.34.2",
+    "licencia": "Apache Software License"
+  },
+  {
+    "paquete": "rpds-py",
+    "version": "2026.12.2",
+    "licencia": "MIT"
+  },
+  {
+    "paquete": "runtype",
+    "version": "0.5.3",
+    "licencia": "MIT License"
+  },
+  {
+    "paquete": "scipy",
+    "version": "1.18.1",
+    "licencia": "BSD License"
+  },
+  {
+    "paquete": "shapely",
+    "version": "2.2.0",
+    "licencia": "BSD-3-Clause"
+  },
+  {
+    "paquete": "sniffio",
+    "version": "1.3.1",
+    "licencia": "MIT License / Apache Software License"
+  },
+  {
+    "paquete": "tenacity",
+    "version": "9.1.4",
+    "licencia": "Apache Software License"
+  },
+  {
+    "paquete": "trame",
+    "version": "4.0.0",
+    "licencia": "Apache Software License"
+  },
+  {
+    "paquete": "trame-client",
+    "version": "4.1.5",
+    "licencia": "MIT License"
+  },
+  {
+    "paquete": "trame-common",
+    "version": "1.3.2",
+    "licencia": "Apache Software License"
+  },
+  {
+    "paquete": "trame-components",
+    "version": "2.5.0",
+    "licencia": "Apache Software License"
+  },
+  {
+    "paquete": "trame-server",
+    "version": "4.2.0",
+    "licencia": "Apache Software License"
+  },
+  {
+    "paquete": "trame-vtk",
+    "version": "2.11.17",
+    "licencia": "BSD License"
+  },
+  {
+    "paquete": "trame-vuetify",
+    "version": "3.3.0",
+    "licencia": "MIT License"
+  },
+  {
+    "paquete": "truststore",
+    "version": "0.10.5",
+    "licencia": "MIT"
+  },
+  {
+    "paquete": "typing-inspection",
+    "version": "0.4.5",
+    "licencia": "MIT"
+  },
+  {
+    "paquete": "typing_extensions",
+    "version": "4.16.0",
+    "licencia": "PSF-2.0"
+  },
+  {
+    "paquete": "tzdata",
+    "version": "2026.6",
+    "licencia": "Apache-2.0"
+  },
+  {
+    "paquete": "urllib3",
+    "version": "2.8.1",
+    "licencia": "MIT"
+  },
+  {
+    "paquete": "vtk",
+    "version": "9.6.2",
+    "licencia": "BSD License"
+  },
+  {
+    "paquete": "websockets",
+    "version": "17.4",
+    "licencia": "BSD-3-Clause"
+  },
+  {
+    "paquete": "wslink",
+    "version": "2.7.0",
+    "licencia": "BSD License"
+  },
+  {
+    "paquete": "yarl",
+    "version": "1.25.1",
+    "licencia": "Apache-2.0"
+  }
+]

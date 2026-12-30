@@ -1,0 +1,26 @@
+{
+  "nombre": "Válvula termostática",
+  "instrucciones": "L1 L3 L4 D3 altura_diafragma altura_bulbo diametro_bulbo distancia_bulbo altura_ecualizador distancia_ecualizador.",
+  "obligatorias": [
+    "L3",
+    "L4",
+    "D3",
+    "succion_mm",
+    "descarga_mm"
+  ],
+  "alias": {
+    "succion_mm": "Entrada_mm",
+    "descarga_mm": "Salida_mm",
+    "l1": "L1_mm",
+    "l3": "L3_mm",
+    "l4": "L4_mm",
+    "d3": "D3_mm"
+  },
+  "ejemplo_sintetico": {
+    "L3": 39,
+    "L4": 52,
+    "D3": 62,
+    "succion_mm": 22,
+    "descarga_mm": 28
+  }
+}

@@ -1,5 +1,7 @@
 # Prompts por fase: Claude (planificador y auditor) y Codex `gpt-6.3-astra` (implementador)
 
+> **Actualización V2.** Este documento conserva el corte de la Fase 1. Para continuar rigen el [plan actualizado](02_PLAN_MEJORA.md) y la [auditoría y pruebas de la V2](07_AUDITORIA_V2.md). D1 a D7 quedaron resueltas. Las pruebas eléctricas anteriores ahora deben comprobar que se omiten esos conectores.
+
 > Parte del paquete de mejora de BIM_AutoFamilias. Si llegaste aquí directo, empieza por [00_LEEME.md](00_LEEME.md).
 
 Cada fase usa tres textos: el **prompt de planificación** (Claude), el **encargo de implementación** (Codex) y el **prompt de auditoría** (Claude).
@@ -23,6 +25,8 @@ Codex corre una tarea a la vez; los encargos se encadenan. Cada encargo es autoc
 Los marcadores `[D1]`…`[D7]` remiten a las decisiones del autor en `02_PLAN_MEJORA.md`. No se lanza un encargo con un marcador sin resolver.
 
 ---
+
+**Regla vigente de Git.** Al terminar una modificación, verifica los cambios, haz commit y push de los archivos propios y confirma el SHA remoto. El encargo original de F1 se conserva como registro histórico.
 
 ## Prompt de planificación (Claude Code, plan mode). Sirve para cualquier fase
 
@@ -146,7 +150,7 @@ geometría.
 ## Límites
 Archivos permitidos: `schemas/`, `motor_py3/contrato/`, `motor_py3/extraer_ficha.py` (sólo `main()`),
 `motor_py3/tests/`. Prohibido: script.py, ui.xaml, docs/, prompt de la IA, constructores.
-Sin commit. Sin llamadas a la API. Skills: codebase-design, domain-modeling, safe-refactor, antislop-code.
+Haz commit y push al terminar las pruebas. Sin llamadas a la API. Skills: codebase-design, domain-modeling, safe-refactor, antislop-code.
 
 ## Definición de completado
 pytest en verde con conteo; golden sin cambios; esquema publicado y probado.
@@ -192,7 +196,7 @@ la haga el código.
 Archivos permitidos: `motor_py3/extraccion/`, `motor_py3/extraer_ficha.py`, `motor_py3/requirements*.txt`,
 `motor_py3/tests/`. Prohibido: constructores (salvo leer su lista de defaults), script.py, docs/.
 No llamar a la API: si necesitas validar contra el modelo real, deja el comando listo y repórtalo como pendiente.
-Sin commit. Skills: safe-refactor, security-review (entradas externas), antislop-code.
+Haz commit y push de los cambios verificados. Skills: safe-refactor, security-review (entradas externas), antislop-code.
 
 ## Definición de completado
 pytest en verde con conteo; ningún valor supuesto sin estado; golden de geometría sin cambios para entradas
@@ -231,7 +235,7 @@ Que agregar un equipo no toque el núcleo, y poder medir la exactitud de la extr
 
 ## Límites
 Archivos permitidos: `motor_py3/equipos/`, `motor_py3/eval/`, `motor_py3/extraer_ficha.py`, `motor_py3/tests/`.
-Golden idénticos antes y después (safe-refactor). Sin commit. Sin llamadas a la API.
+Golden idénticos antes y después (safe-refactor). Haz commit y push al terminar las pruebas. Sin llamadas a la API.
 
 ## Definición de completado
 pytest en verde con conteo; golden idénticos; un equipo de prueba ficticio agregado y retirado en una prueba
@@ -284,7 +288,7 @@ proyecto MEP.
 
 ## Límites
 Archivos permitidos: `script.py`, `mi_extension.extension/lib/`, `config/`, pruebas. Prohibido: motor_py3/,
-docs/. Sin f-strings ni pathlib en código pyRevit. Sin commit.
+docs/. Sin f-strings ni pathlib en código pyRevit. Haz commit y push de los cambios verificados.
 Skills: codebase-design, safe-refactor, antislop-code.
 
 ## Definición de completado
@@ -323,7 +327,7 @@ fuente, estado y evidencia por cota.
 
 ## Límites
 Archivos permitidos: `ui.xaml`, `script.py`, `lib/`. Conservar los `x:Name` existentes salvo que se reemplace
-la sección completa. Sin commit.
+la sección completa. Haz commit y push de los cambios verificados.
 
 ## Definición de completado
 py_compile sin errores; pruebas de lógica en verde; guion de prueba manual (cronometrar: 0 s congelado).

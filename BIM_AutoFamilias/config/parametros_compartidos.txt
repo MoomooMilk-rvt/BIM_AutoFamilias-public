@@ -1,0 +1,16 @@
+# This is a Revit shared parameter file.
+# Do not edit manually.
+*META	VERSION	MINVERSION
+META	2	1
+*GROUP	ID	NAME
+GROUP	1	AutoFamilias
+*PARAM	GUID	NAME	DATATYPE	DATACATEGORY	GROUP	VISIBLE	DESCRIPTION	USERMODIFIABLE	HIDEWHENNOVALUE
+PARAM	f63849c1-e7a6-4c1b-b6e9-c845548074e8	Fabricante	TEXT		1	1	AutoFamilias	1	0
+PARAM	5b9fbb10-5f5d-49f8-bbb6-2cee18fcb769	Modelo	TEXT		1	1	AutoFamilias	1	0
+PARAM	b4a96cd2-32e5-4d8b-8ce7-4db590e6141e	Capacidad_Litros	NUMBER		1	1	AutoFamilias	1	0
+PARAM	47ece8f2-484c-4dc1-bd96-f4cf693c06e4	Tara_kg	NUMBER		1	1	AutoFamilias	1	0
+PARAM	962df528-2e65-4275-a7b7-0909acedea98	Diametro_A_mm	LENGTH		1	1	AutoFamilias	1	0
+PARAM	f53a3f4a-b35a-435d-aa1d-30ae33cbed23	Longitud_B_mm	LENGTH		1	1	AutoFamilias	1	0
+PARAM	2135b605-386b-45ff-8ade-14a9336d3867	Altura_C_mm	LENGTH		1	1	AutoFamilias	1	0
+PARAM	12cb8d38-d04a-49e3-b655-b1c3338e8149	Succion_mm	LENGTH		1	1	AutoFamilias	1	0
+PARAM	df69f789-df21-4bd4-8580-df3e89820d95	Descarga_mm	LENGTH		1	1	AutoFamilias	1	0

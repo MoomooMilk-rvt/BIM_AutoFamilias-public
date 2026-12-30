@@ -1,0 +1,2914 @@
+{
+  "metadata": {
+    "cotas_por_defecto": [],
+    "advertencias": [
+      "Referencia de tabla en cm redondeados. Coteja la revisión de la ficha de cada modelo. Sin diámetros de conexión documentados en la tabla.",
+      "FT-009 · Modelo 1900 y capacidad nominal de agua 1850 L. Se usa la columna de capacidad.",
+      "Falta el diámetro de salida de gas. Se omitió la conexión.",
+      "FT-007 · Falta el diámetro de salida de gas. Se omitió la conexión.",
+      "FT-008 · Falta el diámetro de salida de gas. Se omitió la conexión.",
+      "FT-009 · Falta el diámetro de salida de gas. Se omitió la conexión.",
+      "FT-010 · Falta el diámetro de salida de gas. Se omitió la conexión.",
+      "FT-011 · Falta el diámetro de salida de gas. Se omitió la conexión.",
+      "FT-012 · Falta el diámetro de salida de gas. Se omitió la conexión.",
+      "FT-013 · Revisar escala de B. Se conservaron 4870 mm.",
+      "FT-013 · Falta el diámetro de salida de gas. Se omitió la conexión.",
+      "FT-014 · Falta el diámetro de salida de gas. Se omitió la conexión."
+    ],
+    "nombre_familia": "INGUSA_Referencia_TCA_horizontal",
+    "categoria": "Mechanical Equipment",
+    "plantilla_rft": "Metric Mechanical Equipment.rft",
+    "unidades": "mm",
+    "modo_geometria": "cad_step",
+    "tipo_equipo": "tanque_gas_estacionario"
+  },
+  "tipos": [
+    {
+      "nombre": "FT-006",
+      "parametros": {
+        "Fabricante": "INGUSA",
+        "Modelo": "FT-006",
+        "Capacidad_Litros": 500.0,
+        "Tara_kg": 135.0,
+        "Diametro_A_mm": 610.0,
+        "Longitud_B_mm": 1850.0,
+        "Altura_C_mm": 820.0,
+        "D": 1030.0,
+        "E": 360.0,
+        "F": 80.0
+      }
+    },
+    {
+      "nombre": "FT-007",
+      "parametros": {
+        "Fabricante": "INGUSA",
+        "Modelo": "FT-007",
+        "Capacidad_Litros": 1000.0,
+        "Tara_kg": 254.0,
+        "Diametro_A_mm": 760.0,
+        "Longitud_B_mm": 2380.0,
+        "Altura_C_mm": 980.0,
+        "D": 1350.0,
+        "E": 420.0,
+        "F": 80.0
+      }
+    },
+    {
+      "nombre": "FT-008",
+      "parametros": {
+        "Fabricante": "INGUSA",
+        "Modelo": "FT-008",
+        "Capacidad_Litros": 1500.0,
+        "Tara_kg": 375.0,
+        "Diametro_A_mm": 960.0,
+        "Longitud_B_mm": 2440.0,
+        "Altura_C_mm": 1170.0,
+        "D": 860.0,
+        "E": 500.0,
+        "F": 80.0
+      }
+    },
+    {
+      "nombre": "FT-009",
+      "parametros": {
+        "Fabricante": "INGUSA",
+        "Modelo": "FT-009",
+        "Capacidad_Litros": 1850.0,
+        "Tara_kg": 455.0,
+        "Diametro_A_mm": 960.0,
+        "Longitud_B_mm": 2940.0,
+        "Altura_C_mm": 1170.0,
+        "D": 1520.0,
+        "E": 500.0,
+        "F": 80.0
+      }
+    },
+    {
+      "nombre": "FT-010",
+      "parametros": {
+        "Fabricante": "INGUSA",
+        "Modelo": "FT-010",
+        "Capacidad_Litros": 2200.0,
+        "Tara_kg": 525.0,
+        "Diametro_A_mm": 1040.0,
+        "Longitud_B_mm": 3000.0,
+        "Altura_C_mm": 1250.0,
+        "D": 1330.0,
+        "E": 540.0,
+        "F": 150.0
+      }
+    },
+    {
+      "nombre": "FT-011",
+      "parametros": {
+        "Fabricante": "INGUSA",
+        "Modelo": "FT-011",
+        "Capacidad_Litros": 2800.0,
+        "Tara_kg": 650.0,
+        "Diametro_A_mm": 1040.0,
+        "Longitud_B_mm": 3720.0,
+        "Altura_C_mm": 1250.0,
+        "D": 2160.0,
+        "E": 540.0,
+        "F": 150.0
+      }
+    },
+    {
+      "nombre": "FT-012",
+      "parametros": {
+        "Fabricante": "INGUSA",
+        "Modelo": "FT-012",
+        "Capacidad_Litros": 3400.0,
+        "Tara_kg": 760.0,
+        "Diametro_A_mm": 1040.0,
+        "Longitud_B_mm": 4440.0,
+        "Altura_C_mm": 1250.0,
+        "D": 2250.0,
+        "E": 540.0,
+        "F": 150.0
+      }
+    },
+    {
+      "nombre": "FT-013",
+      "parametros": {
+        "Fabricante": "INGUSA",
+        "Modelo": "FT-013",
+        "Capacidad_Litros": 3750.0,
+        "Tara_kg": 830.0,
+        "Diametro_A_mm": 1040.0,
+        "Longitud_B_mm": 4870.0,
+        "Altura_C_mm": 1250.0,
+        "D": 3200.0,
+        "E": 540.0,
+        "F": 150.0
+      }
+    },
+    {
+      "nombre": "FT-014",
+      "parametros": {
+        "Fabricante": "INGUSA",
+        "Modelo": "FT-014",
+        "Capacidad_Litros": 5000.0,
+        "Tara_kg": 1115.0,
+        "Diametro_A_mm": 1160.0,
+        "Longitud_B_mm": 5040.0,
+        "Altura_C_mm": 1370.0,
+        "D": 3400.0,
+        "E": 590.0,
+        "F": 150.0
+      }
+    }
+  ],
+  "geometria": [
+    {
+      "id": "tanque_cuerpo_revolucion",
+      "tipo": "tanque_revolucion",
+      "origen": [
+        0,
+        0,
+        414.2
+      ],
+      "eje": "X",
+      "radio": 305.0,
+      "largo_recto": 1514.5,
+      "prof_cabeza": 167.75,
+      "material": "Acero"
+    },
+    {
+      "id": "pata_1_1",
+      "tipo": "caja",
+      "origen": [
+        -515.0,
+        -180.0,
+        97.3
+      ],
+      "dimensiones": [
+        80.0,
+        92.0,
+        194.6
+      ],
+      "material": "Acero Estructural"
+    },
+    {
+      "id": "pata_1_2",
+      "tipo": "caja",
+      "origen": [
+        -515.0,
+        180.0,
+        97.3
+      ],
+      "dimensiones": [
+        80.0,
+        92.0,
+        194.6
+      ],
+      "material": "Acero Estructural"
+    },
+    {
+      "id": "pata_2_1",
+      "tipo": "caja",
+      "origen": [
+        515.0,
+        -180.0,
+        97.3
+      ],
+      "dimensiones": [
+        80.0,
+        92.0,
+        194.6
+      ],
+      "material": "Acero Estructural"
+    },
+    {
+      "id": "pata_2_2",
+      "tipo": "caja",
+      "origen": [
+        515.0,
+        180.0,
+        97.3
+      ],
+      "dimensiones": [
+        80.0,
+        92.0,
+        194.6
+      ],
+      "material": "Acero Estructural"
+    },
+    {
+      "id": "capuchon_cuerpo",
+      "tipo": "caja",
+      "origen": [
+        0,
+        0,
+        743.49
+      ],
+      "dimensiones": [
+        260.0,
+        165.0,
+        72.58
+      ],
+      "material": "Acero"
+    },
+    {
+      "id": "capuchon_tapa",
+      "tipo": "caja",
+      "origen": [
+        0,
+        0,
+        793.89
+      ],
+      "dimensiones": [
+        275.6,
+        132.0,
+        28.22
+      ],
+      "material": "Acero"
+    },
+    {
+      "id": "boquilla_servicio_gas",
+      "tipo": "cilindro",
+      "origen": [
+        0,
+        0,
+        729.2
+      ],
+      "eje": "Z",
+      "radio": 16,
+      "longitud": 40,
+      "material": "Bronce"
+    }
+  ],
+  "conectores": [],
+  "family_spec": {
+    "version": "1.0",
+    "tipo_equipo": "tanque_gas_estacionario",
+    "categoria": "Mechanical Equipment",
+    "plantilla": "Metric Mechanical Equipment.rft",
+    "parametros": {
+      "capacidad_litros": {
+        "valor": 500.0,
+        "unidad": "L",
+        "fuente": "ficha:p2",
+        "estado": "ok",
+        "evidencia": "FT-006 · capacidad_litros 500 L"
+      },
+      "tara_kg": {
+        "valor": 135.0,
+        "unidad": "kg",
+        "fuente": "ficha:p2",
+        "estado": "ok",
+        "evidencia": "FT-006 · tara_kg 135 kg"
+      },
+      "A": {
+        "valor": 610.0,
+        "unidad": "mm",
+        "fuente": "ficha:p2",
+        "estado": "ok",
+        "evidencia": "FT-006 · A 61 cm"
+      },
+      "B": {
+        "valor": 1850.0,
+        "unidad": "mm",
+        "fuente": "ficha:p2",
+        "estado": "ok",
+        "evidencia": "FT-006 · B 185 cm"
+      },
+      "C": {
+        "valor": 820.0,
+        "unidad": "mm",
+        "fuente": "ficha:p2",
+        "estado": "ok",
+        "evidencia": "FT-006 · C 82 cm"
+      },
+      "D": {
+        "valor": 1030.0,
+        "unidad": "mm",
+        "fuente": "ficha:p2",
+        "estado": "ok",
+        "evidencia": "FT-006 · D 103 cm"
+      },
+      "E": {
+        "valor": 360.0,
+        "unidad": "mm",
+        "fuente": "ficha:p2",
+        "estado": "ok",
+        "evidencia": "FT-006 · E 36 cm"
+      },
+      "F": {
+        "valor": 80.0,
+        "unidad": "mm",
+        "fuente": "ficha:p2",
+        "estado": "ok",
+        "evidencia": "FT-006 · F 8 cm"
+      }
+    },
+    "planos": [],
+    "geometria": [
+      {
+        "id": "tanque_cuerpo_revolucion",
+        "tipo": "tanque_revolucion",
+        "origen": [
+          0.0,
+          0.0,
+          414.2
+        ],
+        "expresiones": {},
+        "eje": "X",
+        "radio": 305.0,
+        "largo_recto": 1514.5,
+        "prof_cabeza": 167.75,
+        "material": "Acero"
+      },
+      {
+        "id": "pata_1_1",
+        "tipo": "caja",
+        "origen": [
+          -515.0,
+          -180.0,
+          97.3
+        ],
+        "expresiones": {},
+        "dimensiones": [
+          80.0,
+          92.0,
+          194.6
+        ],
+        "material": "Acero Estructural"
+      },
+      {
+        "id": "pata_1_2",
+        "tipo": "caja",
+        "origen": [
+          -515.0,
+          180.0,
+          97.3
+        ],
+        "expresiones": {},
+        "dimensiones": [
+          80.0,
+          92.0,
+          194.6
+        ],
+        "material": "Acero Estructural"
+      },
+      {
+        "id": "pata_2_1",
+        "tipo": "caja",
+        "origen": [
+          515.0,
+          -180.0,
+          97.3
+        ],
+        "expresiones": {},
+        "dimensiones": [
+          80.0,
+          92.0,
+          194.6
+        ],
+        "material": "Acero Estructural"
+      },
+      {
+        "id": "pata_2_2",
+        "tipo": "caja",
+        "origen": [
+          515.0,
+          180.0,
+          97.3
+        ],
+        "expresiones": {},
+        "dimensiones": [
+          80.0,
+          92.0,
+          194.6
+        ],
+        "material": "Acero Estructural"
+      },
+      {
+        "id": "capuchon_cuerpo",
+        "tipo": "caja",
+        "origen": [
+          0.0,
+          0.0,
+          743.49
+        ],
+        "expresiones": {},
+        "dimensiones": [
+          260.0,
+          165.0,
+          72.58
+        ],
+        "material": "Acero"
+      },
+      {
+        "id": "capuchon_tapa",
+        "tipo": "caja",
+        "origen": [
+          0.0,
+          0.0,
+          793.89
+        ],
+        "expresiones": {},
+        "dimensiones": [
+          275.6,
+          132.0,
+          28.22
+        ],
+        "material": "Acero"
+      },
+      {
+        "id": "boquilla_servicio_gas",
+        "tipo": "cilindro",
+        "origen": [
+          0.0,
+          0.0,
+          729.2
+        ],
+        "expresiones": {},
+        "eje": "Z",
+        "radio": 16,
+        "longitud": 40,
+        "material": "Bronce"
+      }
+    ],
+    "conectores": [],
+    "tipos": [
+      {
+        "nombre": "FT-006",
+        "parametros": {
+          "Fabricante": "INGUSA",
+          "Modelo": "FT-006",
+          "Capacidad_Litros": 500.0,
+          "Tara_kg": 135.0,
+          "Diametro_A_mm": 610.0,
+          "Longitud_B_mm": 1850.0,
+          "Altura_C_mm": 820.0,
+          "D": 1030.0,
+          "E": 360.0,
+          "F": 80.0
+        }
+      },
+      {
+        "nombre": "FT-007",
+        "parametros": {
+          "Fabricante": "INGUSA",
+          "Modelo": "FT-007",
+          "Capacidad_Litros": 1000.0,
+          "Tara_kg": 254.0,
+          "Diametro_A_mm": 760.0,
+          "Longitud_B_mm": 2380.0,
+          "Altura_C_mm": 980.0,
+          "D": 1350.0,
+          "E": 420.0,
+          "F": 80.0
+        }
+      },
+      {
+        "nombre": "FT-008",
+        "parametros": {
+          "Fabricante": "INGUSA",
+          "Modelo": "FT-008",
+          "Capacidad_Litros": 1500.0,
+          "Tara_kg": 375.0,
+          "Diametro_A_mm": 960.0,
+          "Longitud_B_mm": 2440.0,
+          "Altura_C_mm": 1170.0,
+          "D": 860.0,
+          "E": 500.0,
+          "F": 80.0
+        }
+      },
+      {
+        "nombre": "FT-009",
+        "parametros": {
+          "Fabricante": "INGUSA",
+          "Modelo": "FT-009",
+          "Capacidad_Litros": 1850.0,
+          "Tara_kg": 455.0,
+          "Diametro_A_mm": 960.0,
+          "Longitud_B_mm": 2940.0,
+          "Altura_C_mm": 1170.0,
+          "D": 1520.0,
+          "E": 500.0,
+          "F": 80.0
+        }
+      },
+      {
+        "nombre": "FT-010",
+        "parametros": {
+          "Fabricante": "INGUSA",
+          "Modelo": "FT-010",
+          "Capacidad_Litros": 2200.0,
+          "Tara_kg": 525.0,
+          "Diametro_A_mm": 1040.0,
+          "Longitud_B_mm": 3000.0,
+          "Altura_C_mm": 1250.0,
+          "D": 1330.0,
+          "E": 540.0,
+          "F": 150.0
+        }
+      },
+      {
+        "nombre": "FT-011",
+        "parametros": {
+          "Fabricante": "INGUSA",
+          "Modelo": "FT-011",
+          "Capacidad_Litros": 2800.0,
+          "Tara_kg": 650.0,
+          "Diametro_A_mm": 1040.0,
+          "Longitud_B_mm": 3720.0,
+          "Altura_C_mm": 1250.0,
+          "D": 2160.0,
+          "E": 540.0,
+          "F": 150.0
+        }
+      },
+      {
+        "nombre": "FT-012",
+        "parametros": {
+          "Fabricante": "INGUSA",
+          "Modelo": "FT-012",
+          "Capacidad_Litros": 3400.0,
+          "Tara_kg": 760.0,
+          "Diametro_A_mm": 1040.0,
+          "Longitud_B_mm": 4440.0,
+          "Altura_C_mm": 1250.0,
+          "D": 2250.0,
+          "E": 540.0,
+          "F": 150.0
+        }
+      },
+      {
+        "nombre": "FT-013",
+        "parametros": {
+          "Fabricante": "INGUSA",
+          "Modelo": "FT-013",
+          "Capacidad_Litros": 3750.0,
+          "Tara_kg": 830.0,
+          "Diametro_A_mm": 1040.0,
+          "Longitud_B_mm": 4870.0,
+          "Altura_C_mm": 1250.0,
+          "D": 3200.0,
+          "E": 540.0,
+          "F": 150.0
+        }
+      },
+      {
+        "nombre": "FT-014",
+        "parametros": {
+          "Fabricante": "INGUSA",
+          "Modelo": "FT-014",
+          "Capacidad_Litros": 5000.0,
+          "Tara_kg": 1115.0,
+          "Diametro_A_mm": 1160.0,
+          "Longitud_B_mm": 5040.0,
+          "Altura_C_mm": 1370.0,
+          "D": 3400.0,
+          "E": 590.0,
+          "F": 150.0
+        }
+      }
+    ],
+    "pendientes": [],
+    "extras": {
+      "web": {},
+      "catalogo": {
+        "FT-006": {
+          "capacidad_litros": {
+            "valor": 500.0,
+            "unidad": "L",
+            "fuente": "ficha:p2",
+            "estado": "ok",
+            "evidencia": "FT-006 · capacidad_litros 500 L"
+          },
+          "tara_kg": {
+            "valor": 135.0,
+            "unidad": "kg",
+            "fuente": "ficha:p2",
+            "estado": "ok",
+            "evidencia": "FT-006 · tara_kg 135 kg"
+          },
+          "A": {
+            "valor": 610.0,
+            "unidad": "mm",
+            "fuente": "ficha:p2",
+            "estado": "ok",
+            "evidencia": "FT-006 · A 61 cm"
+          },
+          "B": {
+            "valor": 1850.0,
+            "unidad": "mm",
+            "fuente": "ficha:p2",
+            "estado": "ok",
+            "evidencia": "FT-006 · B 185 cm"
+          },
+          "C": {
+            "valor": 820.0,
+            "unidad": "mm",
+            "fuente": "ficha:p2",
+            "estado": "ok",
+            "evidencia": "FT-006 · C 82 cm"
+          },
+          "D": {
+            "valor": 1030.0,
+            "unidad": "mm",
+            "fuente": "ficha:p2",
+            "estado": "ok",
+            "evidencia": "FT-006 · D 103 cm"
+          },
+          "E": {
+            "valor": 360.0,
+            "unidad": "mm",
+            "fuente": "ficha:p2",
+            "estado": "ok",
+            "evidencia": "FT-006 · E 36 cm"
+          },
+          "F": {
+            "valor": 80.0,
+            "unidad": "mm",
+            "fuente": "ficha:p2",
+            "estado": "ok",
+            "evidencia": "FT-006 · F 8 cm"
+          }
+        },
+        "FT-007": {
+          "capacidad_litros": {
+            "valor": 1000.0,
+            "unidad": "L",
+            "fuente": "ficha:p2",
+            "estado": "ok",
+            "evidencia": "FT-007 · capacidad_litros 1000 L"
+          },
+          "tara_kg": {
+            "valor": 254.0,
+            "unidad": "kg",
+            "fuente": "ficha:p2",
+            "estado": "ok",
+            "evidencia": "FT-007 · tara_kg 254 kg"
+          },
+          "A": {
+            "valor": 760.0,
+            "unidad": "mm",
+            "fuente": "ficha:p2",
+            "estado": "ok",
+            "evidencia": "FT-007 · A 76 cm"
+          },
+          "B": {
+            "valor": 2380.0,
+            "unidad": "mm",
+            "fuente": "ficha:p2",
+            "estado": "ok",
+            "evidencia": "FT-007 · B 238 cm"
+          },
+          "C": {
+            "valor": 980.0,
+            "unidad": "mm",
+            "fuente": "ficha:p2",
+            "estado": "ok",
+            "evidencia": "FT-007 · C 98 cm"
+          },
+          "D": {
+            "valor": 1350.0,
+            "unidad": "mm",
+            "fuente": "ficha:p2",
+            "estado": "ok",
+            "evidencia": "FT-007 · D 135 cm"
+          },
+          "E": {
+            "valor": 420.0,
+            "unidad": "mm",
+            "fuente": "ficha:p2",
+            "estado": "ok",
+            "evidencia": "FT-007 · E 42 cm"
+          },
+          "F": {
+            "valor": 80.0,
+            "unidad": "mm",
+            "fuente": "ficha:p2",
+            "estado": "ok",
+            "evidencia": "FT-007 · F 8 cm"
+          }
+        },
+        "FT-008": {
+          "capacidad_litros": {
+            "valor": 1500.0,
+            "unidad": "L",
+            "fuente": "ficha:p2",
+            "estado": "ok",
+            "evidencia": "FT-008 · capacidad_litros 1500 L"
+          },
+          "tara_kg": {
+            "valor": 375.0,
+            "unidad": "kg",
+            "fuente": "ficha:p2",
+            "estado": "ok",
+            "evidencia": "FT-008 · tara_kg 375 kg"
+          },
+          "A": {
+            "valor": 960.0,
+            "unidad": "mm",
+            "fuente": "ficha:p2",
+            "estado": "ok",
+            "evidencia": "FT-008 · A 96 cm"
+          },
+          "B": {
+            "valor": 2440.0,
+            "unidad": "mm",
+            "fuente": "ficha:p2",
+            "estado": "ok",
+            "evidencia": "FT-008 · B 244 cm"
+          },
+          "C": {
+            "valor": 1170.0,
+            "unidad": "mm",
+            "fuente": "ficha:p2",
+            "estado": "ok",
+            "evidencia": "FT-008 · C 117 cm"
+          },
+          "D": {
+            "valor": 860.0,
+            "unidad": "mm",
+            "fuente": "ficha:p2",
+            "estado": "ok",
+            "evidencia": "FT-008 · D 86 cm"
+          },
+          "E": {
+            "valor": 500.0,
+            "unidad": "mm",
+            "fuente": "ficha:p2",
+            "estado": "ok",
+            "evidencia": "FT-008 · E 50 cm"
+          },
+          "F": {
+            "valor": 80.0,
+            "unidad": "mm",
+            "fuente": "ficha:p2",
+            "estado": "ok",
+            "evidencia": "FT-008 · F 8 cm"
+          }
+        },
+        "FT-009": {
+          "capacidad_litros": {
+            "valor": 1850.0,
+            "unidad": "L",
+            "fuente": "ficha:p2",
+            "estado": "ok",
+            "evidencia": "FT-009 · capacidad_litros 1850 L"
+          },
+          "tara_kg": {
+            "valor": 455.0,
+            "unidad": "kg",
+            "fuente": "ficha:p2",
+            "estado": "ok",
+            "evidencia": "FT-009 · tara_kg 455 kg"
+          },
+          "A": {
+            "valor": 960.0,
+            "unidad": "mm",
+            "fuente": "ficha:p2",
+            "estado": "ok",
+            "evidencia": "FT-009 · A 96 cm"
+          },
+          "B": {
+            "valor": 2940.0,
+            "unidad": "mm",
+            "fuente": "ficha:p2",
+            "estado": "ok",
+            "evidencia": "FT-009 · B 294 cm"
+          },
+          "C": {
+            "valor": 1170.0,
+            "unidad": "mm",
+            "fuente": "ficha:p2",
+            "estado": "ok",
+            "evidencia": "FT-009 · C 117 cm"
+          },
+          "D": {
+            "valor": 1520.0,
+            "unidad": "mm",
+            "fuente": "ficha:p2",
+            "estado": "ok",
+            "evidencia": "FT-009 · D 152 cm"
+          },
+          "E": {
+            "valor": 500.0,
+            "unidad": "mm",
+            "fuente": "ficha:p2",
+            "estado": "ok",
+            "evidencia": "FT-009 · E 50 cm"
+          },
+          "F": {
+            "valor": 80.0,
+            "unidad": "mm",
+            "fuente": "ficha:p2",
+            "estado": "ok",
+            "evidencia": "FT-009 · F 8 cm"
+          }
+        },
+        "FT-010": {
+          "capacidad_litros": {
+            "valor": 2200.0,
+            "unidad": "L",
+            "fuente": "ficha:p2",
+            "estado": "ok",
+            "evidencia": "FT-010 · capacidad_litros 2200 L"
+          },
+          "tara_kg": {
+            "valor": 525.0,
+            "unidad": "kg",
+            "fuente": "ficha:p2",
+            "estado": "ok",
+            "evidencia": "FT-010 · tara_kg 525 kg"
+          },
+          "A": {
+            "valor": 1040.0,
+            "unidad": "mm",
+            "fuente": "ficha:p2",
+            "estado": "ok",
+            "evidencia": "FT-010 · A 104 cm"
+          },
+          "B": {
+            "valor": 3000.0,
+            "unidad": "mm",
+            "fuente": "ficha:p2",
+            "estado": "ok",
+            "evidencia": "FT-010 · B 300 cm"
+          },
+          "C": {
+            "valor": 1250.0,
+            "unidad": "mm",
+            "fuente": "ficha:p2",
+            "estado": "ok",
+            "evidencia": "FT-010 · C 125 cm"
+          },
+          "D": {
+            "valor": 1330.0,
+            "unidad": "mm",
+            "fuente": "ficha:p2",
+            "estado": "ok",
+            "evidencia": "FT-010 · D 133 cm"
+          },
+          "E": {
+            "valor": 540.0,
+            "unidad": "mm",
+            "fuente": "ficha:p2",
+            "estado": "ok",
+            "evidencia": "FT-010 · E 54 cm"
+          },
+          "F": {
+            "valor": 150.0,
+            "unidad": "mm",
+            "fuente": "ficha:p2",
+            "estado": "ok",
+            "evidencia": "FT-010 · F 15 cm"
+          }
+        },
+        "FT-011": {
+          "capacidad_litros": {
+            "valor": 2800.0,
+            "unidad": "L",
+            "fuente": "ficha:p2",
+            "estado": "ok",
+            "evidencia": "FT-011 · capacidad_litros 2800 L"
+          },
+          "tara_kg": {
+            "valor": 650.0,
+            "unidad": "kg",
+            "fuente": "ficha:p2",
+            "estado": "ok",
+            "evidencia": "FT-011 · tara_kg 650 kg"
+          },
+          "A": {
+            "valor": 1040.0,
+            "unidad": "mm",
+            "fuente": "ficha:p2",
+            "estado": "ok",
+            "evidencia": "FT-011 · A 104 cm"
+          },
+          "B": {
+            "valor": 3720.0,
+            "unidad": "mm",
+            "fuente": "ficha:p2",
+            "estado": "ok",
+            "evidencia": "FT-011 · B 372 cm"
+          },
+          "C": {
+            "valor": 1250.0,
+            "unidad": "mm",
+            "fuente": "ficha:p2",
+            "estado": "ok",
+            "evidencia": "FT-011 · C 125 cm"
+          },
+          "D": {
+            "valor": 2160.0,
+            "unidad": "mm",
+            "fuente": "ficha:p2",
+            "estado": "ok",
+            "evidencia": "FT-011 · D 216 cm"
+          },
+          "E": {
+            "valor": 540.0,
+            "unidad": "mm",
+            "fuente": "ficha:p2",
+            "estado": "ok",
+            "evidencia": "FT-011 · E 54 cm"
+          },
+          "F": {
+            "valor": 150.0,
+            "unidad": "mm",
+            "fuente": "ficha:p2",
+            "estado": "ok",
+            "evidencia": "FT-011 · F 15 cm"
+          }
+        },
+        "FT-012": {
+          "capacidad_litros": {
+            "valor": 3400.0,
+            "unidad": "L",
+            "fuente": "ficha:p2",
+            "estado": "ok",
+            "evidencia": "FT-012 · capacidad_litros 3400 L"
+          },
+          "tara_kg": {
+            "valor": 760.0,
+            "unidad": "kg",
+            "fuente": "ficha:p2",
+            "estado": "ok",
+            "evidencia": "FT-012 · tara_kg 760 kg"
+          },
+          "A": {
+            "valor": 1040.0,
+            "unidad": "mm",
+            "fuente": "ficha:p2",
+            "estado": "ok",
+            "evidencia": "FT-012 · A 104 cm"
+          },
+          "B": {
+            "valor": 4440.0,
+            "unidad": "mm",
+            "fuente": "ficha:p2",
+            "estado": "ok",
+            "evidencia": "FT-012 · B 444 cm"
+          },
+          "C": {
+            "valor": 1250.0,
+            "unidad": "mm",
+            "fuente": "ficha:p2",
+            "estado": "ok",
+            "evidencia": "FT-012 · C 125 cm"
+          },
+          "D": {
+            "valor": 2250.0,
+            "unidad": "mm",
+            "fuente": "ficha:p2",
+            "estado": "ok",
+            "evidencia": "FT-012 · D 225 cm"
+          },
+          "E": {
+            "valor": 540.0,
+            "unidad": "mm",
+            "fuente": "ficha:p2",
+            "estado": "ok",
+            "evidencia": "FT-012 · E 54 cm"
+          },
+          "F": {
+            "valor": 150.0,
+            "unidad": "mm",
+            "fuente": "ficha:p2",
+            "estado": "ok",
+            "evidencia": "FT-012 · F 15 cm"
+          }
+        },
+        "FT-013": {
+          "capacidad_litros": {
+            "valor": 3750.0,
+            "unidad": "L",
+            "fuente": "ficha:p2",
+            "estado": "ok",
+            "evidencia": "FT-013 · capacidad_litros 3750 L"
+          },
+          "tara_kg": {
+            "valor": 830.0,
+            "unidad": "kg",
+            "fuente": "ficha:p2",
+            "estado": "ok",
+            "evidencia": "FT-013 · tara_kg 830 kg"
+          },
+          "A": {
+            "valor": 1040.0,
+            "unidad": "mm",
+            "fuente": "ficha:p2",
+            "estado": "ok",
+            "evidencia": "FT-013 · A 104 cm"
+          },
+          "B": {
+            "valor": 4870.0,
+            "unidad": "mm",
+            "fuente": "ficha:p2",
+            "estado": "ok",
+            "evidencia": "FT-013 · B 487 cm"
+          },
+          "C": {
+            "valor": 1250.0,
+            "unidad": "mm",
+            "fuente": "ficha:p2",
+            "estado": "ok",
+            "evidencia": "FT-013 · C 125 cm"
+          },
+          "D": {
+            "valor": 3200.0,
+            "unidad": "mm",
+            "fuente": "ficha:p2",
+            "estado": "ok",
+            "evidencia": "FT-013 · D 320 cm"
+          },
+          "E": {
+            "valor": 540.0,
+            "unidad": "mm",
+            "fuente": "ficha:p2",
+            "estado": "ok",
+            "evidencia": "FT-013 · E 54 cm"
+          },
+          "F": {
+            "valor": 150.0,
+            "unidad": "mm",
+            "fuente": "ficha:p2",
+            "estado": "ok",
+            "evidencia": "FT-013 · F 15 cm"
+          }
+        },
+        "FT-014": {
+          "capacidad_litros": {
+            "valor": 5000.0,
+            "unidad": "L",
+            "fuente": "ficha:p2",
+            "estado": "ok",
+            "evidencia": "FT-014 · capacidad_litros 5000 L"
+          },
+          "tara_kg": {
+            "valor": 1115.0,
+            "unidad": "kg",
+            "fuente": "ficha:p2",
+            "estado": "ok",
+            "evidencia": "FT-014 · tara_kg 1115 kg"
+          },
+          "A": {
+            "valor": 1160.0,
+            "unidad": "mm",
+            "fuente": "ficha:p2",
+            "estado": "ok",
+            "evidencia": "FT-014 · A 116 cm"
+          },
+          "B": {
+            "valor": 5040.0,
+            "unidad": "mm",
+            "fuente": "ficha:p2",
+            "estado": "ok",
+            "evidencia": "FT-014 · B 504 cm"
+          },
+          "C": {
+            "valor": 1370.0,
+            "unidad": "mm",
+            "fuente": "ficha:p2",
+            "estado": "ok",
+            "evidencia": "FT-014 · C 137 cm"
+          },
+          "D": {
+            "valor": 3400.0,
+            "unidad": "mm",
+            "fuente": "ficha:p2",
+            "estado": "ok",
+            "evidencia": "FT-014 · D 340 cm"
+          },
+          "E": {
+            "valor": 590.0,
+            "unidad": "mm",
+            "fuente": "ficha:p2",
+            "estado": "ok",
+            "evidencia": "FT-014 · E 59 cm"
+          },
+          "F": {
+            "valor": 150.0,
+            "unidad": "mm",
+            "fuente": "ficha:p2",
+            "estado": "ok",
+            "evidencia": "FT-014 · F 15 cm"
+          }
+        }
+      },
+      "variantes": [
+        {
+          "nombre": "FT-006",
+          "geometria": [
+            {
+              "id": "tanque_cuerpo_revolucion",
+              "tipo": "tanque_revolucion",
+              "origen": [
+                0,
+                0,
+                414.2
+              ],
+              "eje": "X",
+              "radio": 305.0,
+              "largo_recto": 1514.5,
+              "prof_cabeza": 167.75,
+              "material": "Acero"
+            },
+            {
+              "id": "pata_1_1",
+              "tipo": "caja",
+              "origen": [
+                -515.0,
+                -180.0,
+                97.3
+              ],
+              "dimensiones": [
+                80.0,
+                92.0,
+                194.6
+              ],
+              "material": "Acero Estructural"
+            },
+            {
+              "id": "pata_1_2",
+              "tipo": "caja",
+              "origen": [
+                -515.0,
+                180.0,
+                97.3
+              ],
+              "dimensiones": [
+                80.0,
+                92.0,
+                194.6
+              ],
+              "material": "Acero Estructural"
+            },
+            {
+              "id": "pata_2_1",
+              "tipo": "caja",
+              "origen": [
+                515.0,
+                -180.0,
+                97.3
+              ],
+              "dimensiones": [
+                80.0,
+                92.0,
+                194.6
+              ],
+              "material": "Acero Estructural"
+            },
+            {
+              "id": "pata_2_2",
+              "tipo": "caja",
+              "origen": [
+                515.0,
+                180.0,
+                97.3
+              ],
+              "dimensiones": [
+                80.0,
+                92.0,
+                194.6
+              ],
+              "material": "Acero Estructural"
+            },
+            {
+              "id": "capuchon_cuerpo",
+              "tipo": "caja",
+              "origen": [
+                0,
+                0,
+                743.49
+              ],
+              "dimensiones": [
+                260.0,
+                165.0,
+                72.58
+              ],
+              "material": "Acero"
+            },
+            {
+              "id": "capuchon_tapa",
+              "tipo": "caja",
+              "origen": [
+                0,
+                0,
+                793.89
+              ],
+              "dimensiones": [
+                275.6,
+                132.0,
+                28.22
+              ],
+              "material": "Acero"
+            },
+            {
+              "id": "boquilla_servicio_gas",
+              "tipo": "cilindro",
+              "origen": [
+                0,
+                0,
+                729.2
+              ],
+              "eje": "Z",
+              "radio": 16,
+              "longitud": 40,
+              "material": "Bronce"
+            }
+          ],
+          "conectores": [],
+          "cotas": {
+            "capacidad_litros": 500.0,
+            "tara_kg": 135.0,
+            "A": 610.0,
+            "B": 1850.0,
+            "C": 820.0,
+            "D": 1030.0,
+            "E": 360.0,
+            "F": 80.0
+          },
+          "evidencia": {
+            "capacidad_litros": {
+              "valor": 500.0,
+              "unidad": "L",
+              "fuente": "ficha:p2",
+              "estado": "ok",
+              "evidencia": "FT-006 · capacidad_litros 500 L"
+            },
+            "tara_kg": {
+              "valor": 135.0,
+              "unidad": "kg",
+              "fuente": "ficha:p2",
+              "estado": "ok",
+              "evidencia": "FT-006 · tara_kg 135 kg"
+            },
+            "A": {
+              "valor": 610.0,
+              "unidad": "mm",
+              "fuente": "ficha:p2",
+              "estado": "ok",
+              "evidencia": "FT-006 · A 61 cm"
+            },
+            "B": {
+              "valor": 1850.0,
+              "unidad": "mm",
+              "fuente": "ficha:p2",
+              "estado": "ok",
+              "evidencia": "FT-006 · B 185 cm"
+            },
+            "C": {
+              "valor": 820.0,
+              "unidad": "mm",
+              "fuente": "ficha:p2",
+              "estado": "ok",
+              "evidencia": "FT-006 · C 82 cm"
+            },
+            "D": {
+              "valor": 1030.0,
+              "unidad": "mm",
+              "fuente": "ficha:p2",
+              "estado": "ok",
+              "evidencia": "FT-006 · D 103 cm"
+            },
+            "E": {
+              "valor": 360.0,
+              "unidad": "mm",
+              "fuente": "ficha:p2",
+              "estado": "ok",
+              "evidencia": "FT-006 · E 36 cm"
+            },
+            "F": {
+              "valor": 80.0,
+              "unidad": "mm",
+              "fuente": "ficha:p2",
+              "estado": "ok",
+              "evidencia": "FT-006 · F 8 cm"
+            }
+          },
+          "supuestos": [],
+          "avisos": [
+            "Falta el diámetro de salida de gas. Se omitió la conexión.",
+            "FT-007 · Falta el diámetro de salida de gas. Se omitió la conexión.",
+            "FT-008 · Falta el diámetro de salida de gas. Se omitió la conexión.",
+            "FT-009 · Falta el diámetro de salida de gas. Se omitió la conexión.",
+            "FT-010 · Falta el diámetro de salida de gas. Se omitió la conexión.",
+            "FT-011 · Falta el diámetro de salida de gas. Se omitió la conexión.",
+            "FT-012 · Falta el diámetro de salida de gas. Se omitió la conexión.",
+            "FT-013 · Revisar escala de B. Se conservaron 4870 mm.",
+            "FT-013 · Falta el diámetro de salida de gas. Se omitió la conexión.",
+            "FT-014 · Falta el diámetro de salida de gas. Se omitió la conexión."
+          ]
+        },
+        {
+          "nombre": "FT-007",
+          "geometria": [
+            {
+              "id": "tanque_cuerpo_revolucion",
+              "tipo": "tanque_revolucion",
+              "origen": [
+                0,
+                0,
+                494.4
+              ],
+              "eje": "X",
+              "radio": 380.0,
+              "largo_recto": 1962.0,
+              "prof_cabeza": 209.0,
+              "material": "Acero"
+            },
+            {
+              "id": "pata_1_1",
+              "tipo": "caja",
+              "origen": [
+                -675.0,
+                -210.0,
+                110.4
+              ],
+              "dimensiones": [
+                80.0,
+                92.0,
+                220.8
+              ],
+              "material": "Acero Estructural"
+            },
+            {
+              "id": "pata_1_2",
+              "tipo": "caja",
+              "origen": [
+                -675.0,
+                210.0,
+                110.4
+              ],
+              "dimensiones": [
+                80.0,
+                92.0,
+                220.8
+              ],
+              "material": "Acero Estructural"
+            },
+            {
+              "id": "pata_2_1",
+              "tipo": "caja",
+              "origen": [
+                675.0,
+                -210.0,
+                110.4
+              ],
+              "dimensiones": [
+                80.0,
+                92.0,
+                220.8
+              ],
+              "material": "Acero Estructural"
+            },
+            {
+              "id": "pata_2_2",
+              "tipo": "caja",
+              "origen": [
+                675.0,
+                210.0,
+                110.4
+              ],
+              "dimensiones": [
+                80.0,
+                92.0,
+                220.8
+              ],
+              "material": "Acero Estructural"
+            },
+            {
+              "id": "capuchon_cuerpo",
+              "tipo": "caja",
+              "origen": [
+                0,
+                0,
+                900.42
+              ],
+              "dimensiones": [
+                260.0,
+                165.0,
+                76.03
+              ],
+              "material": "Acero"
+            },
+            {
+              "id": "capuchon_tapa",
+              "tipo": "caja",
+              "origen": [
+                0,
+                0,
+                953.22
+              ],
+              "dimensiones": [
+                275.6,
+                132.0,
+                29.57
+              ],
+              "material": "Acero"
+            },
+            {
+              "id": "boquilla_servicio_gas",
+              "tipo": "cilindro",
+              "origen": [
+                0,
+                0,
+                884.4
+              ],
+              "eje": "Z",
+              "radio": 16,
+              "longitud": 40,
+              "material": "Bronce"
+            }
+          ],
+          "conectores": [],
+          "cotas": {
+            "capacidad_litros": 1000.0,
+            "tara_kg": 254.0,
+            "A": 760.0,
+            "B": 2380.0,
+            "C": 980.0,
+            "D": 1350.0,
+            "E": 420.0,
+            "F": 80.0
+          },
+          "evidencia": {
+            "capacidad_litros": {
+              "valor": 1000.0,
+              "unidad": "L",
+              "fuente": "ficha:p2",
+              "estado": "ok",
+              "evidencia": "FT-007 · capacidad_litros 1000 L"
+            },
+            "tara_kg": {
+              "valor": 254.0,
+              "unidad": "kg",
+              "fuente": "ficha:p2",
+              "estado": "ok",
+              "evidencia": "FT-007 · tara_kg 254 kg"
+            },
+            "A": {
+              "valor": 760.0,
+              "unidad": "mm",
+              "fuente": "ficha:p2",
+              "estado": "ok",
+              "evidencia": "FT-007 · A 76 cm"
+            },
+            "B": {
+              "valor": 2380.0,
+              "unidad": "mm",
+              "fuente": "ficha:p2",
+              "estado": "ok",
+              "evidencia": "FT-007 · B 238 cm"
+            },
+            "C": {
+              "valor": 980.0,
+              "unidad": "mm",
+              "fuente": "ficha:p2",
+              "estado": "ok",
+              "evidencia": "FT-007 · C 98 cm"
+            },
+            "D": {
+              "valor": 1350.0,
+              "unidad": "mm",
+              "fuente": "ficha:p2",
+              "estado": "ok",
+              "evidencia": "FT-007 · D 135 cm"
+            },
+            "E": {
+              "valor": 420.0,
+              "unidad": "mm",
+              "fuente": "ficha:p2",
+              "estado": "ok",
+              "evidencia": "FT-007 · E 42 cm"
+            },
+            "F": {
+              "valor": 80.0,
+              "unidad": "mm",
+              "fuente": "ficha:p2",
+              "estado": "ok",
+              "evidencia": "FT-007 · F 8 cm"
+            }
+          },
+          "supuestos": [],
+          "avisos": [
+            "Falta el diámetro de salida de gas. Se omitió la conexión."
+          ]
+        },
+        {
+          "nombre": "FT-008",
+          "geometria": [
+            {
+              "id": "tanque_cuerpo_revolucion",
+              "tipo": "tanque_revolucion",
+              "origen": [
+                0,
+                0,
+                589.2
+              ],
+              "eje": "X",
+              "radio": 480.0,
+              "largo_recto": 1912.0,
+              "prof_cabeza": 264.0,
+              "material": "Acero"
+            },
+            {
+              "id": "pata_1_1",
+              "tipo": "caja",
+              "origen": [
+                -430.0,
+                -250.0,
+                121.8
+              ],
+              "dimensiones": [
+                80.0,
+                92.0,
+                243.6
+              ],
+              "material": "Acero Estructural"
+            },
+            {
+              "id": "pata_1_2",
+              "tipo": "caja",
+              "origen": [
+                -430.0,
+                250.0,
+                121.8
+              ],
+              "dimensiones": [
+                80.0,
+                92.0,
+                243.6
+              ],
+              "material": "Acero Estructural"
+            },
+            {
+              "id": "pata_2_1",
+              "tipo": "caja",
+              "origen": [
+                430.0,
+                -250.0,
+                121.8
+              ],
+              "dimensiones": [
+                80.0,
+                92.0,
+                243.6
+              ],
+              "material": "Acero Estructural"
+            },
+            {
+              "id": "pata_2_2",
+              "tipo": "caja",
+              "origen": [
+                430.0,
+                250.0,
+                121.8
+              ],
+              "dimensiones": [
+                80.0,
+                92.0,
+                243.6
+              ],
+              "material": "Acero Estructural"
+            },
+            {
+              "id": "capuchon_cuerpo",
+              "tipo": "caja",
+              "origen": [
+                0,
+                0,
+                1093.49
+              ],
+              "dimensiones": [
+                260.0,
+                165.0,
+                72.58
+              ],
+              "material": "Acero"
+            },
+            {
+              "id": "capuchon_tapa",
+              "tipo": "caja",
+              "origen": [
+                0,
+                0,
+                1143.89
+              ],
+              "dimensiones": [
+                275.6,
+                132.0,
+                28.22
+              ],
+              "material": "Acero"
+            },
+            {
+              "id": "boquilla_servicio_gas",
+              "tipo": "cilindro",
+              "origen": [
+                0,
+                0,
+                1079.2
+              ],
+              "eje": "Z",
+              "radio": 16,
+              "longitud": 40,
+              "material": "Bronce"
+            }
+          ],
+          "conectores": [],
+          "cotas": {
+            "capacidad_litros": 1500.0,
+            "tara_kg": 375.0,
+            "A": 960.0,
+            "B": 2440.0,
+            "C": 1170.0,
+            "D": 860.0,
+            "E": 500.0,
+            "F": 80.0
+          },
+          "evidencia": {
+            "capacidad_litros": {
+              "valor": 1500.0,
+              "unidad": "L",
+              "fuente": "ficha:p2",
+              "estado": "ok",
+              "evidencia": "FT-008 · capacidad_litros 1500 L"
+            },
+            "tara_kg": {
+              "valor": 375.0,
+              "unidad": "kg",
+              "fuente": "ficha:p2",
+              "estado": "ok",
+              "evidencia": "FT-008 · tara_kg 375 kg"
+            },
+            "A": {
+              "valor": 960.0,
+              "unidad": "mm",
+              "fuente": "ficha:p2",
+              "estado": "ok",
+              "evidencia": "FT-008 · A 96 cm"
+            },
+            "B": {
+              "valor": 2440.0,
+              "unidad": "mm",
+              "fuente": "ficha:p2",
+              "estado": "ok",
+              "evidencia": "FT-008 · B 244 cm"
+            },
+            "C": {
+              "valor": 1170.0,
+              "unidad": "mm",
+              "fuente": "ficha:p2",
+              "estado": "ok",
+              "evidencia": "FT-008 · C 117 cm"
+            },
+            "D": {
+              "valor": 860.0,
+              "unidad": "mm",
+              "fuente": "ficha:p2",
+              "estado": "ok",
+              "evidencia": "FT-008 · D 86 cm"
+            },
+            "E": {
+              "valor": 500.0,
+              "unidad": "mm",
+              "fuente": "ficha:p2",
+              "estado": "ok",
+              "evidencia": "FT-008 · E 50 cm"
+            },
+            "F": {
+              "valor": 80.0,
+              "unidad": "mm",
+              "fuente": "ficha:p2",
+              "estado": "ok",
+              "evidencia": "FT-008 · F 8 cm"
+            }
+          },
+          "supuestos": [],
+          "avisos": [
+            "Falta el diámetro de salida de gas. Se omitió la conexión."
+          ]
+        },
+        {
+          "nombre": "FT-009",
+          "geometria": [
+            {
+              "id": "tanque_cuerpo_revolucion",
+              "tipo": "tanque_revolucion",
+              "origen": [
+                0,
+                0,
+                589.2
+              ],
+              "eje": "X",
+              "radio": 480.0,
+              "largo_recto": 2412.0,
+              "prof_cabeza": 264.0,
+              "material": "Acero"
+            },
+            {
+              "id": "pata_1_1",
+              "tipo": "caja",
+              "origen": [
+                -760.0,
+                -250.0,
+                121.8
+              ],
+              "dimensiones": [
+                80.0,
+                92.0,
+                243.6
+              ],
+              "material": "Acero Estructural"
+            },
+            {
+              "id": "pata_1_2",
+              "tipo": "caja",
+              "origen": [
+                -760.0,
+                250.0,
+                121.8
+              ],
+              "dimensiones": [
+                80.0,
+                92.0,
+                243.6
+              ],
+              "material": "Acero Estructural"
+            },
+            {
+              "id": "pata_2_1",
+              "tipo": "caja",
+              "origen": [
+                760.0,
+                -250.0,
+                121.8
+              ],
+              "dimensiones": [
+                80.0,
+                92.0,
+                243.6
+              ],
+              "material": "Acero Estructural"
+            },
+            {
+              "id": "pata_2_2",
+              "tipo": "caja",
+              "origen": [
+                760.0,
+                250.0,
+                121.8
+              ],
+              "dimensiones": [
+                80.0,
+                92.0,
+                243.6
+              ],
+              "material": "Acero Estructural"
+            },
+            {
+              "id": "capuchon_cuerpo",
+              "tipo": "caja",
+              "origen": [
+                0,
+                0,
+                1093.49
+              ],
+              "dimensiones": [
+                260.0,
+                165.0,
+                72.58
+              ],
+              "material": "Acero"
+            },
+            {
+              "id": "capuchon_tapa",
+              "tipo": "caja",
+              "origen": [
+                0,
+                0,
+                1143.89
+              ],
+              "dimensiones": [
+                275.6,
+                132.0,
+                28.22
+              ],
+              "material": "Acero"
+            },
+            {
+              "id": "boquilla_servicio_gas",
+              "tipo": "cilindro",
+              "origen": [
+                0,
+                0,
+                1079.2
+              ],
+              "eje": "Z",
+              "radio": 16,
+              "longitud": 40,
+              "material": "Bronce"
+            }
+          ],
+          "conectores": [],
+          "cotas": {
+            "capacidad_litros": 1850.0,
+            "tara_kg": 455.0,
+            "A": 960.0,
+            "B": 2940.0,
+            "C": 1170.0,
+            "D": 1520.0,
+            "E": 500.0,
+            "F": 80.0
+          },
+          "evidencia": {
+            "capacidad_litros": {
+              "valor": 1850.0,
+              "unidad": "L",
+              "fuente": "ficha:p2",
+              "estado": "ok",
+              "evidencia": "FT-009 · capacidad_litros 1850 L"
+            },
+            "tara_kg": {
+              "valor": 455.0,
+              "unidad": "kg",
+              "fuente": "ficha:p2",
+              "estado": "ok",
+              "evidencia": "FT-009 · tara_kg 455 kg"
+            },
+            "A": {
+              "valor": 960.0,
+              "unidad": "mm",
+              "fuente": "ficha:p2",
+              "estado": "ok",
+              "evidencia": "FT-009 · A 96 cm"
+            },
+            "B": {
+              "valor": 2940.0,
+              "unidad": "mm",
+              "fuente": "ficha:p2",
+              "estado": "ok",
+              "evidencia": "FT-009 · B 294 cm"
+            },
+            "C": {
+              "valor": 1170.0,
+              "unidad": "mm",
+              "fuente": "ficha:p2",
+              "estado": "ok",
+              "evidencia": "FT-009 · C 117 cm"
+            },
+            "D": {
+              "valor": 1520.0,
+              "unidad": "mm",
+              "fuente": "ficha:p2",
+              "estado": "ok",
+              "evidencia": "FT-009 · D 152 cm"
+            },
+            "E": {
+              "valor": 500.0,
+              "unidad": "mm",
+              "fuente": "ficha:p2",
+              "estado": "ok",
+              "evidencia": "FT-009 · E 50 cm"
+            },
+            "F": {
+              "valor": 80.0,
+              "unidad": "mm",
+              "fuente": "ficha:p2",
+              "estado": "ok",
+              "evidencia": "FT-009 · F 8 cm"
+            }
+          },
+          "supuestos": [],
+          "avisos": [
+            "Falta el diámetro de salida de gas. Se omitió la conexión."
+          ]
+        },
+        {
+          "nombre": "FT-010",
+          "geometria": [
+            {
+              "id": "tanque_cuerpo_revolucion",
+              "tipo": "tanque_revolucion",
+              "origen": [
+                0,
+                0,
+                629.2
+              ],
+              "eje": "X",
+              "radio": 520.0,
+              "largo_recto": 2428.0,
+              "prof_cabeza": 286.0,
+              "material": "Acero"
+            },
+            {
+              "id": "pata_1_1",
+              "tipo": "caja",
+              "origen": [
+                -665.0,
+                -270.0,
+                127.4
+              ],
+              "dimensiones": [
+                150.0,
+                172.5,
+                254.8
+              ],
+              "material": "Acero Estructural"
+            },
+            {
+              "id": "pata_1_2",
+              "tipo": "caja",
+              "origen": [
+                -665.0,
+                270.0,
+                127.4
+              ],
+              "dimensiones": [
+                150.0,
+                172.5,
+                254.8
+              ],
+              "material": "Acero Estructural"
+            },
+            {
+              "id": "pata_2_1",
+              "tipo": "caja",
+              "origen": [
+                665.0,
+                -270.0,
+                127.4
+              ],
+              "dimensiones": [
+                150.0,
+                172.5,
+                254.8
+              ],
+              "material": "Acero Estructural"
+            },
+            {
+              "id": "pata_2_2",
+              "tipo": "caja",
+              "origen": [
+                665.0,
+                270.0,
+                127.4
+              ],
+              "dimensiones": [
+                150.0,
+                172.5,
+                254.8
+              ],
+              "material": "Acero Estructural"
+            },
+            {
+              "id": "capuchon_cuerpo",
+              "tipo": "caja",
+              "origen": [
+                0,
+                0,
+                1173.49
+              ],
+              "dimensiones": [
+                260.0,
+                165.0,
+                72.58
+              ],
+              "material": "Acero"
+            },
+            {
+              "id": "capuchon_tapa",
+              "tipo": "caja",
+              "origen": [
+                0,
+                0,
+                1223.89
+              ],
+              "dimensiones": [
+                275.6,
+                132.0,
+                28.22
+              ],
+              "material": "Acero"
+            },
+            {
+              "id": "boquilla_servicio_gas",
+              "tipo": "cilindro",
+              "origen": [
+                0,
+                0,
+                1159.2
+              ],
+              "eje": "Z",
+              "radio": 16,
+              "longitud": 40,
+              "material": "Bronce"
+            }
+          ],
+          "conectores": [],
+          "cotas": {
+            "capacidad_litros": 2200.0,
+            "tara_kg": 525.0,
+            "A": 1040.0,
+            "B": 3000.0,
+            "C": 1250.0,
+            "D": 1330.0,
+            "E": 540.0,
+            "F": 150.0
+          },
+          "evidencia": {
+            "capacidad_litros": {
+              "valor": 2200.0,
+              "unidad": "L",
+              "fuente": "ficha:p2",
+              "estado": "ok",
+              "evidencia": "FT-010 · capacidad_litros 2200 L"
+            },
+            "tara_kg": {
+              "valor": 525.0,
+              "unidad": "kg",
+              "fuente": "ficha:p2",
+              "estado": "ok",
+              "evidencia": "FT-010 · tara_kg 525 kg"
+            },
+            "A": {
+              "valor": 1040.0,
+              "unidad": "mm",
+              "fuente": "ficha:p2",
+              "estado": "ok",
+              "evidencia": "FT-010 · A 104 cm"
+            },
+            "B": {
+              "valor": 3000.0,
+              "unidad": "mm",
+              "fuente": "ficha:p2",
+              "estado": "ok",
+              "evidencia": "FT-010 · B 300 cm"
+            },
+            "C": {
+              "valor": 1250.0,
+              "unidad": "mm",
+              "fuente": "ficha:p2",
+              "estado": "ok",
+              "evidencia": "FT-010 · C 125 cm"
+            },
+            "D": {
+              "valor": 1330.0,
+              "unidad": "mm",
+              "fuente": "ficha:p2",
+              "estado": "ok",
+              "evidencia": "FT-010 · D 133 cm"
+            },
+            "E": {
+              "valor": 540.0,
+              "unidad": "mm",
+              "fuente": "ficha:p2",
+              "estado": "ok",
+              "evidencia": "FT-010 · E 54 cm"
+            },
+            "F": {
+              "valor": 150.0,
+              "unidad": "mm",
+              "fuente": "ficha:p2",
+              "estado": "ok",
+              "evidencia": "FT-010 · F 15 cm"
+            }
+          },
+          "supuestos": [],
+          "avisos": [
+            "Falta el diámetro de salida de gas. Se omitió la conexión."
+          ]
+        },
+        {
+          "nombre": "FT-011",
+          "geometria": [
+            {
+              "id": "tanque_cuerpo_revolucion",
+              "tipo": "tanque_revolucion",
+              "origen": [
+                0,
+                0,
+                629.2
+              ],
+              "eje": "X",
+              "radio": 520.0,
+              "largo_recto": 3148.0,
+              "prof_cabeza": 286.0,
+              "material": "Acero"
+            },
+            {
+              "id": "pata_1_1",
+              "tipo": "caja",
+              "origen": [
+                -1080.0,
+                -270.0,
+                127.4
+              ],
+              "dimensiones": [
+                150.0,
+                172.5,
+                254.8
+              ],
+              "material": "Acero Estructural"
+            },
+            {
+              "id": "pata_1_2",
+              "tipo": "caja",
+              "origen": [
+                -1080.0,
+                270.0,
+                127.4
+              ],
+              "dimensiones": [
+                150.0,
+                172.5,
+                254.8
+              ],
+              "material": "Acero Estructural"
+            },
+            {
+              "id": "pata_2_1",
+              "tipo": "caja",
+              "origen": [
+                1080.0,
+                -270.0,
+                127.4
+              ],
+              "dimensiones": [
+                150.0,
+                172.5,
+                254.8
+              ],
+              "material": "Acero Estructural"
+            },
+            {
+              "id": "pata_2_2",
+              "tipo": "caja",
+              "origen": [
+                1080.0,
+                270.0,
+                127.4
+              ],
+              "dimensiones": [
+                150.0,
+                172.5,
+                254.8
+              ],
+              "material": "Acero Estructural"
+            },
+            {
+              "id": "capuchon_cuerpo",
+              "tipo": "caja",
+              "origen": [
+                0,
+                0,
+                1173.49
+              ],
+              "dimensiones": [
+                260.0,
+                165.0,
+                72.58
+              ],
+              "material": "Acero"
+            },
+            {
+              "id": "capuchon_tapa",
+              "tipo": "caja",
+              "origen": [
+                0,
+                0,
+                1223.89
+              ],
+              "dimensiones": [
+                275.6,
+                132.0,
+                28.22
+              ],
+              "material": "Acero"
+            },
+            {
+              "id": "boquilla_servicio_gas",
+              "tipo": "cilindro",
+              "origen": [
+                0,
+                0,
+                1159.2
+              ],
+              "eje": "Z",
+              "radio": 16,
+              "longitud": 40,
+              "material": "Bronce"
+            }
+          ],
+          "conectores": [],
+          "cotas": {
+            "capacidad_litros": 2800.0,
+            "tara_kg": 650.0,
+            "A": 1040.0,
+            "B": 3720.0,
+            "C": 1250.0,
+            "D": 2160.0,
+            "E": 540.0,
+            "F": 150.0
+          },
+          "evidencia": {
+            "capacidad_litros": {
+              "valor": 2800.0,
+              "unidad": "L",
+              "fuente": "ficha:p2",
+              "estado": "ok",
+              "evidencia": "FT-011 · capacidad_litros 2800 L"
+            },
+            "tara_kg": {
+              "valor": 650.0,
+              "unidad": "kg",
+              "fuente": "ficha:p2",
+              "estado": "ok",
+              "evidencia": "FT-011 · tara_kg 650 kg"
+            },
+            "A": {
+              "valor": 1040.0,
+              "unidad": "mm",
+              "fuente": "ficha:p2",
+              "estado": "ok",
+              "evidencia": "FT-011 · A 104 cm"
+            },
+            "B": {
+              "valor": 3720.0,
+              "unidad": "mm",
+              "fuente": "ficha:p2",
+              "estado": "ok",
+              "evidencia": "FT-011 · B 372 cm"
+            },
+            "C": {
+              "valor": 1250.0,
+              "unidad": "mm",
+              "fuente": "ficha:p2",
+              "estado": "ok",
+              "evidencia": "FT-011 · C 125 cm"
+            },
+            "D": {
+              "valor": 2160.0,
+              "unidad": "mm",
+              "fuente": "ficha:p2",
+              "estado": "ok",
+              "evidencia": "FT-011 · D 216 cm"
+            },
+            "E": {
+              "valor": 540.0,
+              "unidad": "mm",
+              "fuente": "ficha:p2",
+              "estado": "ok",
+              "evidencia": "FT-011 · E 54 cm"
+            },
+            "F": {
+              "valor": 150.0,
+              "unidad": "mm",
+              "fuente": "ficha:p2",
+              "estado": "ok",
+              "evidencia": "FT-011 · F 15 cm"
+            }
+          },
+          "supuestos": [],
+          "avisos": [
+            "Falta el diámetro de salida de gas. Se omitió la conexión."
+          ]
+        },
+        {
+          "nombre": "FT-012",
+          "geometria": [
+            {
+              "id": "tanque_cuerpo_revolucion",
+              "tipo": "tanque_revolucion",
+              "origen": [
+                0,
+                0,
+                629.2
+              ],
+              "eje": "X",
+              "radio": 520.0,
+              "largo_recto": 3868.0,
+              "prof_cabeza": 286.0,
+              "material": "Acero"
+            },
+            {
+              "id": "pata_1_1",
+              "tipo": "caja",
+              "origen": [
+                -1125.0,
+                -270.0,
+                127.4
+              ],
+              "dimensiones": [
+                150.0,
+                172.5,
+                254.8
+              ],
+              "material": "Acero Estructural"
+            },
+            {
+              "id": "pata_1_2",
+              "tipo": "caja",
+              "origen": [
+                -1125.0,
+                270.0,
+                127.4
+              ],
+              "dimensiones": [
+                150.0,
+                172.5,
+                254.8
+              ],
+              "material": "Acero Estructural"
+            },
+            {
+              "id": "pata_2_1",
+              "tipo": "caja",
+              "origen": [
+                1125.0,
+                -270.0,
+                127.4
+              ],
+              "dimensiones": [
+                150.0,
+                172.5,
+                254.8
+              ],
+              "material": "Acero Estructural"
+            },
+            {
+              "id": "pata_2_2",
+              "tipo": "caja",
+              "origen": [
+                1125.0,
+                270.0,
+                127.4
+              ],
+              "dimensiones": [
+                150.0,
+                172.5,
+                254.8
+              ],
+              "material": "Acero Estructural"
+            },
+            {
+              "id": "capuchon_cuerpo",
+              "tipo": "caja",
+              "origen": [
+                0,
+                0,
+                1173.49
+              ],
+              "dimensiones": [
+                260.0,
+                165.0,
+                72.58
+              ],
+              "material": "Acero"
+            },
+            {
+              "id": "capuchon_tapa",
+              "tipo": "caja",
+              "origen": [
+                0,
+                0,
+                1223.89
+              ],
+              "dimensiones": [
+                275.6,
+                132.0,
+                28.22
+              ],
+              "material": "Acero"
+            },
+            {
+              "id": "boquilla_servicio_gas",
+              "tipo": "cilindro",
+              "origen": [
+                0,
+                0,
+                1159.2
+              ],
+              "eje": "Z",
+              "radio": 16,
+              "longitud": 40,
+              "material": "Bronce"
+            }
+          ],
+          "conectores": [],
+          "cotas": {
+            "capacidad_litros": 3400.0,
+            "tara_kg": 760.0,
+            "A": 1040.0,
+            "B": 4440.0,
+            "C": 1250.0,
+            "D": 2250.0,
+            "E": 540.0,
+            "F": 150.0
+          },
+          "evidencia": {
+            "capacidad_litros": {
+              "valor": 3400.0,
+              "unidad": "L",
+              "fuente": "ficha:p2",
+              "estado": "ok",
+              "evidencia": "FT-012 · capacidad_litros 3400 L"
+            },
+            "tara_kg": {
+              "valor": 760.0,
+              "unidad": "kg",
+              "fuente": "ficha:p2",
+              "estado": "ok",
+              "evidencia": "FT-012 · tara_kg 760 kg"
+            },
+            "A": {
+              "valor": 1040.0,
+              "unidad": "mm",
+              "fuente": "ficha:p2",
+              "estado": "ok",
+              "evidencia": "FT-012 · A 104 cm"
+            },
+            "B": {
+              "valor": 4440.0,
+              "unidad": "mm",
+              "fuente": "ficha:p2",
+              "estado": "ok",
+              "evidencia": "FT-012 · B 444 cm"
+            },
+            "C": {
+              "valor": 1250.0,
+              "unidad": "mm",
+              "fuente": "ficha:p2",
+              "estado": "ok",
+              "evidencia": "FT-012 · C 125 cm"
+            },
+            "D": {
+              "valor": 2250.0,
+              "unidad": "mm",
+              "fuente": "ficha:p2",
+              "estado": "ok",
+              "evidencia": "FT-012 · D 225 cm"
+            },
+            "E": {
+              "valor": 540.0,
+              "unidad": "mm",
+              "fuente": "ficha:p2",
+              "estado": "ok",
+              "evidencia": "FT-012 · E 54 cm"
+            },
+            "F": {
+              "valor": 150.0,
+              "unidad": "mm",
+              "fuente": "ficha:p2",
+              "estado": "ok",
+              "evidencia": "FT-012 · F 15 cm"
+            }
+          },
+          "supuestos": [],
+          "avisos": [
+            "Falta el diámetro de salida de gas. Se omitió la conexión."
+          ]
+        },
+        {
+          "nombre": "FT-013",
+          "geometria": [
+            {
+              "id": "tanque_cuerpo_revolucion",
+              "tipo": "tanque_revolucion",
+              "origen": [
+                0,
+                0,
+                629.2
+              ],
+              "eje": "X",
+              "radio": 520.0,
+              "largo_recto": 4298.0,
+              "prof_cabeza": 286.0,
+              "material": "Acero"
+            },
+            {
+              "id": "pata_1_1",
+              "tipo": "caja",
+              "origen": [
+                -1600.0,
+                -270.0,
+                127.4
+              ],
+              "dimensiones": [
+                150.0,
+                172.5,
+                254.8
+              ],
+              "material": "Acero Estructural"
+            },
+            {
+              "id": "pata_1_2",
+              "tipo": "caja",
+              "origen": [
+                -1600.0,
+                270.0,
+                127.4
+              ],
+              "dimensiones": [
+                150.0,
+                172.5,
+                254.8
+              ],
+              "material": "Acero Estructural"
+            },
+            {
+              "id": "pata_2_1",
+              "tipo": "caja",
+              "origen": [
+                1600.0,
+                -270.0,
+                127.4
+              ],
+              "dimensiones": [
+                150.0,
+                172.5,
+                254.8
+              ],
+              "material": "Acero Estructural"
+            },
+            {
+              "id": "pata_2_2",
+              "tipo": "caja",
+              "origen": [
+                1600.0,
+                270.0,
+                127.4
+              ],
+              "dimensiones": [
+                150.0,
+                172.5,
+                254.8
+              ],
+              "material": "Acero Estructural"
+            },
+            {
+              "id": "capuchon_cuerpo",
+              "tipo": "caja",
+              "origen": [
+                0,
+                0,
+                1173.49
+              ],
+              "dimensiones": [
+                260.0,
+                165.0,
+                72.58
+              ],
+              "material": "Acero"
+            },
+            {
+              "id": "capuchon_tapa",
+              "tipo": "caja",
+              "origen": [
+                0,
+                0,
+                1223.89
+              ],
+              "dimensiones": [
+                275.6,
+                132.0,
+                28.22
+              ],
+              "material": "Acero"
+            },
+            {
+              "id": "boquilla_servicio_gas",
+              "tipo": "cilindro",
+              "origen": [
+                0,
+                0,
+                1159.2
+              ],
+              "eje": "Z",
+              "radio": 16,
+              "longitud": 40,
+              "material": "Bronce"
+            }
+          ],
+          "conectores": [],
+          "cotas": {
+            "capacidad_litros": 3750.0,
+            "tara_kg": 830.0,
+            "A": 1040.0,
+            "B": 4870.0,
+            "C": 1250.0,
+            "D": 3200.0,
+            "E": 540.0,
+            "F": 150.0
+          },
+          "evidencia": {
+            "capacidad_litros": {
+              "valor": 3750.0,
+              "unidad": "L",
+              "fuente": "ficha:p2",
+              "estado": "ok",
+              "evidencia": "FT-013 · capacidad_litros 3750 L"
+            },
+            "tara_kg": {
+              "valor": 830.0,
+              "unidad": "kg",
+              "fuente": "ficha:p2",
+              "estado": "ok",
+              "evidencia": "FT-013 · tara_kg 830 kg"
+            },
+            "A": {
+              "valor": 1040.0,
+              "unidad": "mm",
+              "fuente": "ficha:p2",
+              "estado": "ok",
+              "evidencia": "FT-013 · A 104 cm"
+            },
+            "B": {
+              "valor": 4870.0,
+              "unidad": "mm",
+              "fuente": "ficha:p2",
+              "estado": "ok",
+              "evidencia": "FT-013 · B 487 cm"
+            },
+            "C": {
+              "valor": 1250.0,
+              "unidad": "mm",
+              "fuente": "ficha:p2",
+              "estado": "ok",
+              "evidencia": "FT-013 · C 125 cm"
+            },
+            "D": {
+              "valor": 3200.0,
+              "unidad": "mm",
+              "fuente": "ficha:p2",
+              "estado": "ok",
+              "evidencia": "FT-013 · D 320 cm"
+            },
+            "E": {
+              "valor": 540.0,
+              "unidad": "mm",
+              "fuente": "ficha:p2",
+              "estado": "ok",
+              "evidencia": "FT-013 · E 54 cm"
+            },
+            "F": {
+              "valor": 150.0,
+              "unidad": "mm",
+              "fuente": "ficha:p2",
+              "estado": "ok",
+              "evidencia": "FT-013 · F 15 cm"
+            }
+          },
+          "supuestos": [],
+          "avisos": [
+            "Revisar escala de B. Se conservaron 4870 mm.",
+            "Falta el diámetro de salida de gas. Se omitió la conexión."
+          ]
+        },
+        {
+          "nombre": "FT-014",
+          "geometria": [
+            {
+              "id": "tanque_cuerpo_revolucion",
+              "tipo": "tanque_revolucion",
+              "origen": [
+                0,
+                0,
+                689.2
+              ],
+              "eje": "X",
+              "radio": 580.0,
+              "largo_recto": 4402.0,
+              "prof_cabeza": 319.0,
+              "material": "Acero"
+            },
+            {
+              "id": "pata_1_1",
+              "tipo": "caja",
+              "origen": [
+                -1700.0,
+                -295.0,
+                135.8
+              ],
+              "dimensiones": [
+                150.0,
+                172.5,
+                271.6
+              ],
+              "material": "Acero Estructural"
+            },
+            {
+              "id": "pata_1_2",
+              "tipo": "caja",
+              "origen": [
+                -1700.0,
+                295.0,
+                135.8
+              ],
+              "dimensiones": [
+                150.0,
+                172.5,
+                271.6
+              ],
+              "material": "Acero Estructural"
+            },
+            {
+              "id": "pata_2_1",
+              "tipo": "caja",
+              "origen": [
+                1700.0,
+                -295.0,
+                135.8
+              ],
+              "dimensiones": [
+                150.0,
+                172.5,
+                271.6
+              ],
+              "material": "Acero Estructural"
+            },
+            {
+              "id": "pata_2_2",
+              "tipo": "caja",
+              "origen": [
+                1700.0,
+                295.0,
+                135.8
+              ],
+              "dimensiones": [
+                150.0,
+                172.5,
+                271.6
+              ],
+              "material": "Acero Estructural"
+            },
+            {
+              "id": "capuchon_cuerpo",
+              "tipo": "caja",
+              "origen": [
+                0,
+                0,
+                1293.49
+              ],
+              "dimensiones": [
+                260.0,
+                165.0,
+                72.58
+              ],
+              "material": "Acero"
+            },
+            {
+              "id": "capuchon_tapa",
+              "tipo": "caja",
+              "origen": [
+                0,
+                0,
+                1343.89
+              ],
+              "dimensiones": [
+                275.6,
+                132.0,
+                28.22
+              ],
+              "material": "Acero"
+            },
+            {
+              "id": "boquilla_servicio_gas",
+              "tipo": "cilindro",
+              "origen": [
+                0,
+                0,
+                1279.2
+              ],
+              "eje": "Z",
+              "radio": 16,
+              "longitud": 40,
+              "material": "Bronce"
+            }
+          ],
+          "conectores": [],
+          "cotas": {
+            "capacidad_litros": 5000.0,
+            "tara_kg": 1115.0,
+            "A": 1160.0,
+            "B": 5040.0,
+            "C": 1370.0,
+            "D": 3400.0,
+            "E": 590.0,
+            "F": 150.0
+          },
+          "evidencia": {
+            "capacidad_litros": {
+              "valor": 5000.0,
+              "unidad": "L",
+              "fuente": "ficha:p2",
+              "estado": "ok",
+              "evidencia": "FT-014 · capacidad_litros 5000 L"
+            },
+            "tara_kg": {
+              "valor": 1115.0,
+              "unidad": "kg",
+              "fuente": "ficha:p2",
+              "estado": "ok",
+              "evidencia": "FT-014 · tara_kg 1115 kg"
+            },
+            "A": {
+              "valor": 1160.0,
+              "unidad": "mm",
+              "fuente": "ficha:p2",
+              "estado": "ok",
+              "evidencia": "FT-014 · A 116 cm"
+            },
+            "B": {
+              "valor": 5040.0,
+              "unidad": "mm",
+              "fuente": "ficha:p2",
+              "estado": "ok",
+              "evidencia": "FT-014 · B 504 cm"
+            },
+            "C": {
+              "valor": 1370.0,
+              "unidad": "mm",
+              "fuente": "ficha:p2",
+              "estado": "ok",
+              "evidencia": "FT-014 · C 137 cm"
+            },
+            "D": {
+              "valor": 3400.0,
+              "unidad": "mm",
+              "fuente": "ficha:p2",
+              "estado": "ok",
+              "evidencia": "FT-014 · D 340 cm"
+            },
+            "E": {
+              "valor": 590.0,
+              "unidad": "mm",
+              "fuente": "ficha:p2",
+              "estado": "ok",
+              "evidencia": "FT-014 · E 59 cm"
+            },
+            "F": {
+              "valor": 150.0,
+              "unidad": "mm",
+              "fuente": "ficha:p2",
+              "estado": "ok",
+              "evidencia": "FT-014 · F 15 cm"
+            }
+          },
+          "supuestos": [],
+          "avisos": [
+            "Falta el diámetro de salida de gas. Se omitió la conexión."
+          ]
+        }
+      ],
+      "montaje": null,
+      "documento": {
+        "url": "https://www.grupoingusa.com.mx/files/TCA-TE-DOM-COM-R01__12nov.pdf",
+        "sha256": "8baf3ad616e7ced43b7949a24e43eb37d1be623f1cf22991551c52ffc0b36ab0",
+        "pagina": 2,
+        "metodo": "transcripción de la tabla comercial horizontal"
+      }
+    }
+  }
+}

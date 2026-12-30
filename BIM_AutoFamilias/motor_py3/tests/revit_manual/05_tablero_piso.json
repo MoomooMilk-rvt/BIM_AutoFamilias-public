@@ -1,0 +1,388 @@
+{
+  "metadata": {
+    "nombre_familia": "Ficticio_Tablero_Ejemplo_piso",
+    "fabricante": "Ficticio",
+    "modelo": "Ejemplo_piso",
+    "categoria": "Electrical Equipment",
+    "arquetipo": "TABLERO_CONTROL",
+    "unidades": "mm",
+    "advertencias": [
+      "Supuesto de la receta V2. Revisa accesorios, materiales y posición de conexiones.",
+      "Sin AGUA_MM. Se omite conexion_agua.",
+      "Sin DRENAJE_MM. Se omite drenaje_tablero."
+    ],
+    "montaje": "piso",
+    "tipo_equipo": "tablero_control"
+  },
+  "tipos": [
+    {
+      "nombre": "Ejemplo_piso",
+      "parametros": {
+        "Ancho_mm": 762.0,
+        "Fondo_mm": 457.0,
+        "Alto_mm": 1727.0,
+        "Fabricante": "Ficticio",
+        "Modelo": "Ejemplo_piso"
+      }
+    }
+  ],
+  "geometria": [
+    {
+      "id": "gabinete_principal",
+      "tipo": "caja",
+      "origen": [
+        0.0,
+        0.0,
+        876.0
+      ],
+      "dimensiones": [
+        762.0,
+        457.0,
+        1702.0
+      ],
+      "material": "Rojo PCI"
+    },
+    {
+      "id": "base_flange_izq",
+      "tipo": "caja",
+      "origen": [
+        -393.5,
+        0.0,
+        12.5
+      ],
+      "dimensiones": [
+        50.0,
+        457.0,
+        25.0
+      ],
+      "material": "Rojo PCI"
+    },
+    {
+      "id": "base_flange_der",
+      "tipo": "caja",
+      "origen": [
+        393.5,
+        0.0,
+        12.5
+      ],
+      "dimensiones": [
+        50.0,
+        457.0,
+        25.0
+      ],
+      "material": "Rojo PCI"
+    },
+    {
+      "id": "puerta_frontal",
+      "tipo": "caja",
+      "origen": [
+        0.0,
+        237.5,
+        898.04
+      ],
+      "dimensiones": [
+        702.0,
+        18.0,
+        1520.0
+      ],
+      "material": "Rojo PCI"
+    },
+    {
+      "id": "pantalla_vizitouch",
+      "tipo": "caja",
+      "origen": [
+        0.0,
+        250.5,
+        1564.0
+      ],
+      "dimensiones": [
+        220.0,
+        20.0,
+        160.0
+      ],
+      "material": "Hierro Fundido"
+    },
+    {
+      "id": "manija_desconectador",
+      "tipo": "caja",
+      "origen": [
+        355.0,
+        254.5,
+        1381.6
+      ],
+      "dimensiones": [
+        38.0,
+        35.0,
+        240.0
+      ],
+      "material": "Hierro Fundido"
+    },
+    {
+      "id": "campana_alarma_izq",
+      "tipo": "cilindro",
+      "eje": "X",
+      "origen": [
+        -405.0,
+        0.0,
+        1575.0
+      ],
+      "radio": 76.0,
+      "longitud": 52.0,
+      "material": "Rojo PCI"
+    },
+    {
+      "id": "oreja_izaje_izq",
+      "tipo": "caja",
+      "origen": [
+        -340.0,
+        0.0,
+        1741.0
+      ],
+      "dimensiones": [
+        45.0,
+        12.0,
+        28.0
+      ],
+      "material": "Acero Estructural"
+    },
+    {
+      "id": "oreja_izaje_der",
+      "tipo": "caja",
+      "origen": [
+        340.0,
+        0.0,
+        1741.0
+      ],
+      "dimensiones": [
+        45.0,
+        12.0,
+        28.0
+      ],
+      "material": "Acero Estructural"
+    },
+    {
+      "id": "caja_conexion_agua_drenaje",
+      "tipo": "caja",
+      "origen": [
+        -415.0,
+        0.0,
+        649.0
+      ],
+      "dimensiones": [
+        68.0,
+        110.0,
+        142.0
+      ],
+      "material": "Acero Estructural"
+    }
+  ],
+  "conectores": [],
+  "family_spec": {
+    "version": "1.0",
+    "tipo_equipo": "tablero_control",
+    "categoria": "Electrical Equipment",
+    "plantilla": null,
+    "parametros": {
+      "W": {
+        "valor": 762.0,
+        "unidad": "mm",
+        "fuente": "manual",
+        "estado": "ok",
+        "evidencia": "Ejemplo sintético de prueba"
+      },
+      "D": {
+        "valor": 457.0,
+        "unidad": "mm",
+        "fuente": "manual",
+        "estado": "ok",
+        "evidencia": "Ejemplo sintético de prueba"
+      },
+      "H": {
+        "valor": 1727.0,
+        "unidad": "mm",
+        "fuente": "manual",
+        "estado": "ok",
+        "evidencia": "Ejemplo sintético de prueba"
+      }
+    },
+    "planos": [],
+    "geometria": [
+      {
+        "id": "gabinete_principal",
+        "tipo": "caja",
+        "origen": [
+          0.0,
+          0.0,
+          876.0
+        ],
+        "expresiones": {},
+        "dimensiones": [
+          762.0,
+          457.0,
+          1702.0
+        ],
+        "material": "Rojo PCI"
+      },
+      {
+        "id": "base_flange_izq",
+        "tipo": "caja",
+        "origen": [
+          -393.5,
+          0.0,
+          12.5
+        ],
+        "expresiones": {},
+        "dimensiones": [
+          50.0,
+          457.0,
+          25.0
+        ],
+        "material": "Rojo PCI"
+      },
+      {
+        "id": "base_flange_der",
+        "tipo": "caja",
+        "origen": [
+          393.5,
+          0.0,
+          12.5
+        ],
+        "expresiones": {},
+        "dimensiones": [
+          50.0,
+          457.0,
+          25.0
+        ],
+        "material": "Rojo PCI"
+      },
+      {
+        "id": "puerta_frontal",
+        "tipo": "caja",
+        "origen": [
+          0.0,
+          237.5,
+          898.04
+        ],
+        "expresiones": {},
+        "dimensiones": [
+          702.0,
+          18.0,
+          1520.0
+        ],
+        "material": "Rojo PCI"
+      },
+      {
+        "id": "pantalla_vizitouch",
+        "tipo": "caja",
+        "origen": [
+          0.0,
+          250.5,
+          1564.0
+        ],
+        "expresiones": {},
+        "dimensiones": [
+          220.0,
+          20.0,
+          160.0
+        ],
+        "material": "Hierro Fundido"
+      },
+      {
+        "id": "manija_desconectador",
+        "tipo": "caja",
+        "origen": [
+          355.0,
+          254.5,
+          1381.6
+        ],
+        "expresiones": {},
+        "dimensiones": [
+          38.0,
+          35.0,
+          240.0
+        ],
+        "material": "Hierro Fundido"
+      },
+      {
+        "id": "campana_alarma_izq",
+        "tipo": "cilindro",
+        "origen": [
+          -405.0,
+          0.0,
+          1575.0
+        ],
+        "expresiones": {},
+        "eje": "X",
+        "radio": 76.0,
+        "longitud": 52.0,
+        "material": "Rojo PCI"
+      },
+      {
+        "id": "oreja_izaje_izq",
+        "tipo": "caja",
+        "origen": [
+          -340.0,
+          0.0,
+          1741.0
+        ],
+        "expresiones": {},
+        "dimensiones": [
+          45.0,
+          12.0,
+          28.0
+        ],
+        "material": "Acero Estructural"
+      },
+      {
+        "id": "oreja_izaje_der",
+        "tipo": "caja",
+        "origen": [
+          340.0,
+          0.0,
+          1741.0
+        ],
+        "expresiones": {},
+        "dimensiones": [
+          45.0,
+          12.0,
+          28.0
+        ],
+        "material": "Acero Estructural"
+      },
+      {
+        "id": "caja_conexion_agua_drenaje",
+        "tipo": "caja",
+        "origen": [
+          -415.0,
+          0.0,
+          649.0
+        ],
+        "expresiones": {},
+        "dimensiones": [
+          68.0,
+          110.0,
+          142.0
+        ],
+        "material": "Acero Estructural"
+      }
+    ],
+    "conectores": [],
+    "tipos": [
+      {
+        "nombre": "Ejemplo_piso",
+        "parametros": {
+          "Ancho_mm": 762.0,
+          "Fondo_mm": 457.0,
+          "Alto_mm": 1727.0,
+          "Fabricante": "Ficticio",
+          "Modelo": "Ejemplo_piso"
+        }
+      }
+    ],
+    "pendientes": [],
+    "extras": {
+      "web": {},
+      "catalogo": {}
+    }
+  }
+}

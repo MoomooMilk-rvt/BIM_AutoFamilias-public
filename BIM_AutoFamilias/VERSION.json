@@ -1,0 +1,16 @@
+{
+  "version": "2.0.0-alpha.5",
+  "familySpec": "1.0",
+  "revitObjetivo": [
+    2023,
+    2024,
+    2025,
+    2026,
+    2027
+  ],
+  "revitValidados": [
+    2024,
+    2025
+  ],
+  "alcanceValidacion": "Alfa 5. Una familia de tres tipos por versión con control de RGB, atributos y geometría. Alfa 4. Dieciséis familias por versión."
+}

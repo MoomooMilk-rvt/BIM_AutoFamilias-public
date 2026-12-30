@@ -1,0 +1,230 @@
+{
+  "metadata": {
+    "cotas_por_defecto": [],
+    "advertencias": [],
+    "nombre_familia": "Ficticio_Tanque_Gas_Ejemplo",
+    "categoria": "Mechanical Equipment",
+    "plantilla_rft": "Metric Mechanical Equipment.rft",
+    "unidades": "mm",
+    "modo_geometria": "cad_step"
+  },
+  "tipos": [
+    {
+      "nombre": "150_L",
+      "parametros": {
+        "Fabricante": "Ficticio",
+        "Modelo": "Ejemplo",
+        "Capacidad_Litros": 150,
+        "Tara_kg": 55,
+        "Tipo_Cabeza": "Semielipsoidal",
+        "Diametro_A_mm": 550,
+        "Longitud_B_mm": 850,
+        "Altura_C_mm": 760,
+        "D": 480,
+        "E": 300,
+        "F": 40
+      }
+    },
+    {
+      "nombre": "400_L",
+      "parametros": {
+        "Fabricante": "Ficticio",
+        "Modelo": "Ejemplo",
+        "Capacidad_Litros": 400,
+        "Tara_kg": 110,
+        "Tipo_Cabeza": "Semielipsoidal",
+        "Diametro_A_mm": 700,
+        "Longitud_B_mm": 1300,
+        "Altura_C_mm": 910,
+        "D": 620,
+        "E": 380,
+        "F": 50
+      }
+    },
+    {
+      "nombre": "1_200_L",
+      "parametros": {
+        "Fabricante": "Ficticio",
+        "Modelo": "Ejemplo",
+        "Capacidad_Litros": 1200,
+        "Tara_kg": 260,
+        "Tipo_Cabeza": "Semielipsoidal",
+        "Diametro_A_mm": 950,
+        "Longitud_B_mm": 2000,
+        "Altura_C_mm": 1170,
+        "D": 850,
+        "E": 500,
+        "F": 60
+      }
+    },
+    {
+      "nombre": "2_500_L_(Esférica)",
+      "parametros": {
+        "Fabricante": "Ficticio",
+        "Modelo": "Ejemplo",
+        "Capacidad_Litros": 2500,
+        "Tara_kg": 480,
+        "Tipo_Cabeza": "Semielipsoidal",
+        "Diametro_A_mm": 1700,
+        "Longitud_B_mm": 1700,
+        "Altura_C_mm": 1950,
+        "D": 1100,
+        "E": 1100,
+        "F": 80
+      }
+    },
+    {
+      "nombre": "4_000_L",
+      "parametros": {
+        "Fabricante": "Ficticio",
+        "Modelo": "Ejemplo",
+        "Capacidad_Litros": 4000,
+        "Tara_kg": 820,
+        "Tipo_Cabeza": "Semielipsoidal",
+        "Diametro_A_mm": 1300,
+        "Longitud_B_mm": 3400,
+        "Altura_C_mm": 1550,
+        "D": 1150,
+        "E": 700,
+        "F": 80
+      }
+    }
+  ],
+  "geometria": [
+    {
+      "id": "tanque_cuerpo_revolucion",
+      "tipo": "tanque_revolucion",
+      "origen": [
+        0,
+        0,
+        384.2
+      ],
+      "eje": "X",
+      "radio": 275.0,
+      "largo_recto": 547.5,
+      "prof_cabeza": 151.25,
+      "material": "Acero"
+    },
+    {
+      "id": "pata_1_1",
+      "tipo": "caja",
+      "origen": [
+        -240.0,
+        -150.0,
+        93.1
+      ],
+      "dimensiones": [
+        40.0,
+        46.0,
+        186.2
+      ],
+      "material": "Acero Estructural"
+    },
+    {
+      "id": "pata_1_2",
+      "tipo": "caja",
+      "origen": [
+        -240.0,
+        150.0,
+        93.1
+      ],
+      "dimensiones": [
+        40.0,
+        46.0,
+        186.2
+      ],
+      "material": "Acero Estructural"
+    },
+    {
+      "id": "pata_2_1",
+      "tipo": "caja",
+      "origen": [
+        240.0,
+        -150.0,
+        93.1
+      ],
+      "dimensiones": [
+        40.0,
+        46.0,
+        186.2
+      ],
+      "material": "Acero Estructural"
+    },
+    {
+      "id": "pata_2_2",
+      "tipo": "caja",
+      "origen": [
+        240.0,
+        150.0,
+        93.1
+      ],
+      "dimensiones": [
+        40.0,
+        46.0,
+        186.2
+      ],
+      "material": "Acero Estructural"
+    },
+    {
+      "id": "capuchon_cuerpo",
+      "tipo": "caja",
+      "origen": [
+        0,
+        0,
+        683.49
+      ],
+      "dimensiones": [
+        260.0,
+        165.0,
+        72.58
+      ],
+      "material": "Acero"
+    },
+    {
+      "id": "capuchon_tapa",
+      "tipo": "caja",
+      "origen": [
+        0,
+        0,
+        733.89
+      ],
+      "dimensiones": [
+        275.6,
+        132.0,
+        28.22
+      ],
+      "material": "Acero"
+    },
+    {
+      "id": "boquilla_servicio_gas",
+      "tipo": "cilindro",
+      "origen": [
+        0,
+        0,
+        669.2
+      ],
+      "eje": "Z",
+      "radio": 16,
+      "longitud": 40,
+      "material": "Bronce"
+    }
+  ],
+  "conectores": [
+    {
+      "id": "salida_gas",
+      "disciplina": "Piping",
+      "sistema": "OtherPipe",
+      "origen": [
+        0,
+        0,
+        689.2
+      ],
+      "direccion": [
+        0,
+        0,
+        1
+      ],
+      "diametro_mm": 19.05
+    }
+  ]
+}

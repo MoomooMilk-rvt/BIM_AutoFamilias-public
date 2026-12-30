@@ -1,0 +1,23 @@
+{
+  "nombre": "Bomba dúplex",
+  "instrucciones": "skid_largo skid_ancho skid_alto altura_total altura_cabezales.",
+  "obligatorias": [
+    "skid_largo",
+    "skid_ancho",
+    "altura_total",
+    "succion_mm",
+    "descarga_mm"
+  ],
+  "alias": {
+    "skid_largo": "Skid_Largo_mm",
+    "skid_ancho": "Skid_Ancho_mm",
+    "altura_total": "Altura_Total_mm"
+  },
+  "ejemplo_sintetico": {
+    "skid_largo": 1400,
+    "skid_ancho": 1500,
+    "altura_total": 1600,
+    "succion_mm": 62,
+    "descarga_mm": 51
+  }
+}

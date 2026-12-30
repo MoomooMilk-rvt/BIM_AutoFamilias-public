@@ -1,5 +1,7 @@
 # Prueba de la Fase 1 en Revit
 
+> **Actualización V2.** Este documento conserva el corte de la Fase 1. Para continuar rigen el [plan actualizado](02_PLAN_MEJORA.md) y la [auditoría y pruebas de la V2](07_AUDITORIA_V2.md). D1 a D7 quedaron resueltas. Las pruebas eléctricas anteriores ahora deben comprobar que se omiten esos conectores.
+
 > Parte del paquete de mejora de BIM_AutoFamilias. Si llegaste aquí directo, empieza por [00_LEEME.md](00_LEEME.md).
 
 Para: el autor del plugin · Tiempo estimado: 30 minutos · Requisito: Revit con pyRevit (las preferencias indican Revit 2023)
@@ -15,11 +17,11 @@ La Fase 1 ya pasó 74 pruebas automáticas, pero esas pruebas no abren Revit. Es
    - **No reemplaces** `motor_py3\venv\` ni `motor_py3\config.json`.
 3. En Revit: pestaña pyRevit → **Reload**.
 
-Los ejemplos 02, 03 y 04 están incluidos en `BIM_AutoFamilias/motor_py3/tests/revit_manual/` desde la raíz del repositorio. Ábrelos directamente. El catálogo comercial 01 se excluye de la versión pública. Si no cuentas con la salida original, omite P1 y P2 y carga el ejemplo 02 antes de P3. Para reconstruir el primer caso, `generar_fixtures.py` requiere la salida original del tanque en `salidas/ultimo_modelo.json`, que se excluye de Git. No ejecutes ese script con la salida de otra ficha.
+Los cuatro JSON de prueba ya están incluidos en `BIM_AutoFamilias/motor_py3/tests/revit_manual/` desde la raíz del repositorio. Ábrelos directamente. El catálogo de tanques es ficticio y se puede regenerar con `generar_fixtures.py` sin una ficha previa.
 
 | Archivo | Para qué |
 |---|---|
-| `01_tanque_catalogo_corregido.json` | Solo local. Tanque con 17 tipos, regenerado con el motor corregido |
+| `01_tanque_catalogo_corregido.json` | Tanque de prueba con 5 tipos, de 150 a 4 000 L |
 | `02_valvula_pipe_accessories.json` | Válvula (categoría Pipe Accessories) con 6 cotas supuestas |
 | `03_conectores_mep.json` | Caja con 4 conectores: tubería, eléctrico, ducto redondo y ducto rectangular |
 | `04_electrico_sin_sistema.json` | Caja con un conector eléctrico sin sistema indicado |
@@ -39,11 +41,16 @@ Esperado: la ventana abre sin error y se ve la vista previa de la hoja. El botó
 
 1. Carga `01_tanque_catalogo_corregido.json`. Plantilla: `Metric Mechanical Equipment.rft`.
 2. **Generar Familia** → guarda como `Prueba_Tanque.rfa`.
-3. Si aparecen alertas de validación, responde **Sí** para continuar.
+3. Con esta plantilla se esperan **0 alertas** de validación.
 4. En "Generación por lote" responde **No**.
 5. Abre `Prueba_Tanque.txt` (junto al `.rfa`) con el Bloc de notas.
 
-Comprueba que la capacidad, el diámetro, la longitud y la tara de cada tipo coincidan con la fila correspondiente de la ficha original.
+Esperado:
+
+| Tipo | Capacidad_Litros | Diametro_A_mm | Longitud_B_mm | Tara_kg |
+|---|---:|---:|---:|---:|
+| 400_L | 400 | 700 | 1300 | 110 |
+| 4_000_L | 4000 | 1300 | 3400 | 820 |
 
 Antes de la corrección, todas las filas decían 120 y 508. Si cargaste la familia al proyecto, Revit debe ofrecerte elegir los tipos del catálogo.
 
@@ -53,9 +60,9 @@ Antes de la corrección, todas las filas decían 120 y 508. Si cargaste la famil
 
 Esperado:
 
-- Mensaje "Resultado del lote" con **Creados: 17. Fallidos: 0.**
-- Carpeta `Lote_Prueba_Tanque` con 17 archivos `.rfa`.
-- Al abrir `..._180_L.rfa` y `..._5_000_L.rfa`, los tamaños son distintos y las piezas tienen material (`BIM_Acero…`, `BIM_Acero_Estructural…`). Antes, el lote salía sin materiales.
+- Mensaje "Resultado del lote" con **Creados: 5. Fallidos: 0.**
+- Carpeta `Lote_Prueba_Tanque` con 5 archivos `.rfa`.
+- Al abrir `Prueba_Tanque_400_L.rfa` y `Prueba_Tanque_4_000_L.rfa`, los tamaños son distintos y las piezas tienen material (`BIM_Acero…`, `BIM_Acero_Estructural…`). Antes, el lote salía sin materiales.
 - La ventana sigue abierta y el botón **Generar** vuelve a estar activo.
 
 ### P3. Error y cancelación
@@ -114,8 +121,8 @@ Commit probado o nombre del ZIP: ____   Issue relacionado (si existe): ____
 | Prueba | OK / Falla | Notas (mensaje exacto si falló) |
 |---|---|---|
 | P0 Arranque | | |
-| P1 Catálogo (180_L y 5_000_L) | | |
-| P2 Lote (17 creados, materiales, botón activo) | | |
+| P1 Catálogo (400_L y 4_000_L, 0 alertas) | | |
+| P2 Lote (5 creados, materiales, botón activo) | | |
 | P3.1 Cancelar guardado | | |
 | P3.2 Error con "abc" | | |
 | P3.3 Esc cierra | | |

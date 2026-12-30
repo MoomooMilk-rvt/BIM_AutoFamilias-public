@@ -1,0 +1,21 @@
+{
+  "nombre": "Bomba vertical",
+  "instrucciones": "A B C F brida_a_brida altura_eje base_largo base_ancho base_alto pernos_x pernos_y diametro_brida diametro_perno_base.",
+  "obligatorias": [
+    "A",
+    "B",
+    "brida_a_brida",
+    "succion_mm",
+    "descarga_mm"
+  ],
+  "alias": {
+    "brida_a_brida": "Brida_a_Brida_mm"
+  },
+  "ejemplo_sintetico": {
+    "A": 440,
+    "B": 300,
+    "brida_a_brida": 255,
+    "succion_mm": 32,
+    "descarga_mm": 32
+  }
+}

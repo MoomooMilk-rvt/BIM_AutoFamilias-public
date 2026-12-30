@@ -32,7 +32,7 @@ Convertir fichas técnicas en familias de Revit correctas, trazables y verificab
 3. Cambio no trivial (3 o más archivos, contrato, geometría o interfaz) → plan y aprobación del autor. Cambio trivial → ejecuta y verifica.
 4. Decisiones del autor: una por una, con contexto, recomendación y opciones. Lo decidido no se reabre.
 5. Cierre: pruebas con conteo real; `python -m py_compile` en todo archivo de pyRevit tocado; pasos de prueba manual en Revit para lo que dependa de la API; plan actualizado.
-6. Sin commit ni push salvo pedido explícito del autor.
+6. Por instrucción permanente del autor, al terminar y verificar cada modificación haz commit y push a la rama de trabajo sin pedir otra confirmación, salvo indicación contraria para esa tarea. Incluye únicamente los archivos y cambios propios de la tarea. Comprueba el SHA remoto y reporta el resultado. Si el remoto diverge, conserva los cambios de los demás y evita el push forzado.
 
 ## 5. Skills
 

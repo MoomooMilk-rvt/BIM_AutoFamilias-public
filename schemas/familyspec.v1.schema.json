@@ -1,0 +1,297 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "Parametro": {
+      "additionalProperties": false,
+      "properties": {
+        "valor": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Valor"
+        },
+        "unidad": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Unidad"
+        },
+        "fuente": {
+          "anyOf": [
+            {
+              "pattern": "^(manual|supuesto|ficha:p[1-9][0-9]*|web:https?://.+)$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Fuente"
+        },
+        "estado": {
+          "enum": [
+            "ok",
+            "supuesto",
+            "NeedsInput",
+            "conflicto"
+          ],
+          "title": "Estado",
+          "type": "string"
+        },
+        "evidencia": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidencia"
+        }
+      },
+      "required": [
+        "valor",
+        "unidad",
+        "fuente",
+        "estado"
+      ],
+      "title": "Parametro",
+      "type": "object"
+    },
+    "Pieza": {
+      "additionalProperties": true,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "tipo": {
+          "enum": [
+            "caja",
+            "cilindro",
+            "tanque_revolucion"
+          ],
+          "title": "Tipo",
+          "type": "string"
+        },
+        "origen": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Origen",
+          "type": "array"
+        },
+        "expresiones": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "default": {},
+          "title": "Expresiones",
+          "type": "object"
+        }
+      },
+      "required": [
+        "id",
+        "tipo",
+        "origen"
+      ],
+      "title": "Pieza",
+      "type": "object"
+    },
+    "Puerto": {
+      "additionalProperties": true,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "disciplina": {
+          "enum": [
+            "Piping",
+            "Duct",
+            "HVAC"
+          ],
+          "title": "Disciplina",
+          "type": "string"
+        },
+        "origen": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Origen",
+          "type": "array"
+        },
+        "direccion": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Direccion",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "disciplina",
+        "origen",
+        "direccion"
+      ],
+      "title": "Puerto",
+      "type": "object"
+    },
+    "Tipo": {
+      "additionalProperties": false,
+      "properties": {
+        "nombre": {
+          "title": "Nombre",
+          "type": "string"
+        },
+        "parametros": {
+          "additionalProperties": true,
+          "title": "Parametros",
+          "type": "object"
+        }
+      },
+      "required": [
+        "nombre",
+        "parametros"
+      ],
+      "title": "Tipo",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Version",
+      "type": "string"
+    },
+    "tipo_equipo": {
+      "title": "Tipo Equipo",
+      "type": "string"
+    },
+    "categoria": {
+      "title": "Categoria",
+      "type": "string"
+    },
+    "plantilla": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Plantilla"
+    },
+    "parametros": {
+      "additionalProperties": {
+        "$ref": "#/$defs/Parametro"
+      },
+      "title": "Parametros",
+      "type": "object"
+    },
+    "planos": {
+      "default": [],
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Planos",
+      "type": "array"
+    },
+    "geometria": {
+      "items": {
+        "$ref": "#/$defs/Pieza"
+      },
+      "title": "Geometria",
+      "type": "array"
+    },
+    "conectores": {
+      "items": {
+        "$ref": "#/$defs/Puerto"
+      },
+      "title": "Conectores",
+      "type": "array"
+    },
+    "tipos": {
+      "items": {
+        "$ref": "#/$defs/Tipo"
+      },
+      "title": "Tipos",
+      "type": "array"
+    },
+    "pendientes": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Pendientes",
+      "type": "array"
+    },
+    "extras": {
+      "additionalProperties": true,
+      "default": {},
+      "title": "Extras",
+      "type": "object"
+    }
+  },
+  "required": [
+    "tipo_equipo",
+    "categoria",
+    "plantilla",
+    "parametros",
+    "geometria",
+    "conectores",
+    "tipos",
+    "pendientes"
+  ],
+  "title": "FamilySpec",
+  "type": "object"
+}

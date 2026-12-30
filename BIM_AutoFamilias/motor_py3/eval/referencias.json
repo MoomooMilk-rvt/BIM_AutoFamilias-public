@@ -1,0 +1,347 @@
+[
+  {
+    "archivo": "HJ10125HLP.pdf",
+    "url": "https://www.hammfg.com/files/parts/pdf/HJ10125HLP.pdf",
+    "sha256": "58f3c8755d1e4bab8b192e40c34d1c7b1f383450785bbf0a6fd46f2da787359f",
+    "pagina": 1,
+    "tipo_equipo": "tablero_control",
+    "modelos_mm": {
+      "HJ10125HLP": {
+        "W": 304.8,
+        "H": 254.0,
+        "D": 127.0
+      }
+    }
+  },
+  {
+    "archivo": "HJ1084HLP.pdf",
+    "url": "https://www.hammfg.com/files/parts/pdf/HJ1084HLP.pdf",
+    "sha256": "ebeded1bbb3301c39a9baea5932c7ffae8635990a02e869cb1954b95e7031583",
+    "pagina": 1,
+    "tipo_equipo": "tablero_control",
+    "modelos_mm": {
+      "HJ1084HLP": {
+        "W": 203.2,
+        "H": 254.0,
+        "D": 101.6
+      }
+    }
+  },
+  {
+    "archivo": "HJ1086HLP.pdf",
+    "url": "https://www.hammfg.com/files/parts/pdf/HJ1086HLP.pdf",
+    "sha256": "330959587d0244304e93cf6b4615607d650ad92471792250aa0019eb14254b1a",
+    "pagina": 1,
+    "tipo_equipo": "tablero_control",
+    "modelos_mm": {
+      "HJ1086HLP": {
+        "W": 203.2,
+        "H": 254.0,
+        "D": 152.4
+      }
+    }
+  },
+  {
+    "archivo": "HJ12108HLP.pdf",
+    "url": "https://www.hammfg.com/files/parts/pdf/HJ12108HLP.pdf",
+    "sha256": "51b97fbcb2c29bc284770b44495c41176fbd5a8e7409880d8bb8b6a16e81d844",
+    "pagina": 1,
+    "tipo_equipo": "tablero_control",
+    "modelos_mm": {
+      "HJ12108HLP": {
+        "W": 254.0,
+        "H": 304.8,
+        "D": 203.2
+      }
+    }
+  },
+  {
+    "archivo": "HJ12126HLP.pdf",
+    "url": "https://www.hammfg.com/files/parts/pdf/HJ12126HLP.pdf",
+    "sha256": "110da72bc4a97fddf9c375c802bbddabb13e2a8fb3197efb4540f090e929fe85",
+    "pagina": 1,
+    "tipo_equipo": "tablero_control",
+    "modelos_mm": {
+      "HJ12126HLP": {
+        "W": 304.8,
+        "H": 304.8,
+        "D": 152.4
+      }
+    }
+  },
+  {
+    "archivo": "HJ14126HLP.pdf",
+    "url": "https://www.hammfg.com/files/parts/pdf/HJ14126HLP.pdf",
+    "sha256": "8483f42b5ffded41c9dd179364fc43665a7bc19c3de15741fef56bd13bb185d0",
+    "pagina": 1,
+    "tipo_equipo": "tablero_control",
+    "modelos_mm": {
+      "HJ14126HLP": {
+        "W": 304.8,
+        "H": 355.6,
+        "D": 152.4
+      }
+    }
+  },
+  {
+    "archivo": "HJ14128HLP.pdf",
+    "url": "https://www.hammfg.com/files/parts/pdf/HJ14128HLP.pdf",
+    "sha256": "1cf4ea51ee49844bc3cd9cd996586ac6e3472f4ddc18a7f4f0ac81db1a54e566",
+    "pagina": 1,
+    "tipo_equipo": "tablero_control",
+    "modelos_mm": {
+      "HJ14128HLP": {
+        "W": 304.8,
+        "H": 355.6,
+        "D": 203.2
+      }
+    }
+  },
+  {
+    "archivo": "HJ161410HLP.pdf",
+    "url": "https://www.hammfg.com/files/parts/pdf/HJ161410HLP.pdf",
+    "sha256": "ead678196a3156ebdf0ca5dc6a62d2119cb3108883a947a3cba236132eea51b0",
+    "pagina": 1,
+    "tipo_equipo": "tablero_control",
+    "modelos_mm": {
+      "HJ161410HLP": {
+        "W": 355.6,
+        "H": 406.4,
+        "D": 254.0
+      }
+    }
+  },
+  {
+    "archivo": "HJ16146HLP.pdf",
+    "url": "https://www.hammfg.com/files/parts/pdf/HJ16146HLP.pdf",
+    "sha256": "745ffad9fd2f1ab8ecfd179e07ae974e0cb446ace085e194d6a30f8659865ce6",
+    "pagina": 1,
+    "tipo_equipo": "tablero_control",
+    "modelos_mm": {
+      "HJ16146HLP": {
+        "W": 355.6,
+        "H": 406.4,
+        "D": 152.4
+      }
+    }
+  },
+  {
+    "archivo": "HJ16148HLP.pdf",
+    "url": "https://www.hammfg.com/files/parts/pdf/HJ16148HLP.pdf",
+    "sha256": "fc284c282259a8d40378a01aa655c7272980d78b4c9fe83f00206b7d5a5e5bb3",
+    "pagina": 1,
+    "tipo_equipo": "tablero_control",
+    "modelos_mm": {
+      "HJ16148HLP": {
+        "W": 355.6,
+        "H": 406.4,
+        "D": 203.2
+      }
+    }
+  },
+  {
+    "archivo": "HJ664HLP.pdf",
+    "url": "https://www.hammfg.com/files/parts/pdf/HJ664HLP.pdf",
+    "sha256": "be4d76a71f22a984d1c9838f1fa3fdd6075289a5377297e93fb3a00aa04f589c",
+    "pagina": 1,
+    "tipo_equipo": "tablero_control",
+    "modelos_mm": {
+      "HJ664HLP": {
+        "W": 152.4,
+        "H": 152.4,
+        "D": 101.6
+      }
+    }
+  },
+  {
+    "archivo": "HJ884HLP.pdf",
+    "url": "https://www.hammfg.com/files/parts/pdf/HJ884HLP.pdf",
+    "sha256": "569578c18d423813a9a245651abb9558492a12210df375a1758e9b092e0b5c04",
+    "pagina": 1,
+    "tipo_equipo": "tablero_control",
+    "modelos_mm": {
+      "HJ884HLP": {
+        "W": 203.2,
+        "H": 203.2,
+        "D": 101.6
+      }
+    }
+  },
+  {
+    "archivo": "EN_COR-N.pdf",
+    "url": "https://statics.solerpalau.com/media/import/documentation/EN_COR-N.pdf",
+    "sha256": "743647311795e924995cc4cc865015aa2c93e8275758efa530200a8a7a288494",
+    "pagina": 1,
+    "tipo_equipo": "cortina_aire",
+    "modelos_mm": {
+      "1000": {
+        "alto": 210,
+        "L": 1080,
+        "profundidad": 250
+      },
+      "1500": {
+        "alto": 210,
+        "L": 1686,
+        "profundidad": 250
+      },
+      "2000": {
+        "alto": 210,
+        "L": 2186,
+        "profundidad": 250
+      }
+    }
+  },
+  {
+    "archivo": "ES_COR-NW.pdf",
+    "url": "https://statics.solerpalau.com/media/import/documentation/ES_COR-NW.pdf",
+    "sha256": "94d44a318dd4b089be92a8ea66bd414f51c085798c8b4e36ac53a117ae76ebe7",
+    "pagina": 1,
+    "tipo_equipo": "cortina_aire",
+    "modelos_mm": {
+      "1000": {
+        "alto": 210,
+        "L": 1080,
+        "profundidad": 250
+      },
+      "1500": {
+        "alto": 210,
+        "L": 1686,
+        "profundidad": 250
+      },
+      "2000": {
+        "alto": 210,
+        "L": 2186,
+        "profundidad": 250
+      }
+    }
+  },
+  {
+    "archivo": "ES_COR-IND-M.pdf",
+    "url": "https://statics.solerpalau.com/media/import/documentation/ES_COR-IND-M.pdf",
+    "sha256": "6cad49a54e32a09df4771221da19852e249bc1e98665fc1fbef595cd6a85755f",
+    "pagina": 1,
+    "tipo_equipo": "cortina_aire",
+    "modelos_mm": {
+      "1000": {
+        "alto": 315,
+        "L": 1390,
+        "profundidad": 405
+      },
+      "1500": {
+        "alto": 315,
+        "L": 1970,
+        "profundidad": 405
+      }
+    }
+  },
+  {
+    "archivo": "ES_COR-PRO.pdf",
+    "url": "https://statics.solerpalau.com/media/import/documentation/ES_COR-PRO.pdf",
+    "sha256": "74a08d66137b1093f2e3bdd59187e1e570f3d2eee6a4cdc58cbb5184cdf83098",
+    "pagina": 2,
+    "tipo_equipo": "cortina_aire",
+    "modelos_mm": {
+      "1000": {
+        "alto": 330,
+        "L": 1000,
+        "profundidad": 700
+      },
+      "1500": {
+        "alto": 330,
+        "L": 1500,
+        "profundidad": 700
+      },
+      "2000": {
+        "alto": 330,
+        "L": 2000,
+        "profundidad": 700
+      },
+      "2500": {
+        "alto": 330,
+        "L": 2500,
+        "profundidad": 700
+      }
+    }
+  },
+  {
+    "archivo": "TCA.pdf",
+    "url": "https://www.grupoingusa.com.mx/files/TCA-TE-DOM-COM-R01__12nov.pdf",
+    "sha256": "8baf3ad616e7ced43b7949a24e43eb37d1be623f1cf22991551c52ffc0b36ab0",
+    "pagina": 2,
+    "tipo_equipo": "tanque_gas_estacionario",
+    "modelos_mm": {
+      "FT-006": {
+        "A": 610,
+        "B": 1850,
+        "C": 820,
+        "D": 1030,
+        "E": 360,
+        "F": 80
+      },
+      "FT-007": {
+        "A": 760,
+        "B": 2380,
+        "C": 980,
+        "D": 1350,
+        "E": 420,
+        "F": 80
+      },
+      "FT-008": {
+        "A": 960,
+        "B": 2440,
+        "C": 1170,
+        "D": 860,
+        "E": 500,
+        "F": 80
+      },
+      "FT-009": {
+        "A": 960,
+        "B": 2940,
+        "C": 1170,
+        "D": 1520,
+        "E": 500,
+        "F": 80
+      },
+      "FT-010": {
+        "A": 1040,
+        "B": 3000,
+        "C": 1250,
+        "D": 1330,
+        "E": 540,
+        "F": 150
+      },
+      "FT-011": {
+        "A": 1040,
+        "B": 3720,
+        "C": 1250,
+        "D": 2160,
+        "E": 540,
+        "F": 150
+      },
+      "FT-012": {
+        "A": 1040,
+        "B": 4440,
+        "C": 1250,
+        "D": 2250,
+        "E": 540,
+        "F": 150
+      },
+      "FT-013": {
+        "A": 1040,
+        "B": 4870,
+        "C": 1250,
+        "D": 3200,
+        "E": 540,
+        "F": 150
+      },
+      "FT-014": {
+        "A": 1160,
+        "B": 5040,
+        "C": 1370,
+        "D": 3400,
+        "E": 590,
+        "F": 150
+      }
+    }
+  }
+]

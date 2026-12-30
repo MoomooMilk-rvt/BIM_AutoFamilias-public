@@ -1,0 +1,17 @@
+{
+  "nombre": "Bomba horizontal",
+  "instrucciones": "HB HA HG HE HF HH C CP W X YY D Z S HY.",
+  "obligatorias": [
+    "HB",
+    "HA",
+    "succion_mm",
+    "descarga_mm"
+  ],
+  "alias": {},
+  "ejemplo_sintetico": {
+    "HB": 1300,
+    "HA": 480,
+    "succion_mm": 100,
+    "descarga_mm": 80
+  }
+}

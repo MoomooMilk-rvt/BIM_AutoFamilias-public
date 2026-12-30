@@ -49,34 +49,18 @@ def test_liberar_boton(boton, error):
     assert boton.forms.alert.called == bool(error)
 
 
-def test_salida_lote_y_resumen(boton, tmp_path):
-    ventana = object.__new__(boton.GeneradorFamiliasWindow)
-    ventana.btnGenerar = Mock()
-    ventana.txtRft = Mock(Text=str(tmp_path / "prueba.rft"))
-    Path(ventana.txtRft.Text).touch()
-    ventana.txtSalida = Mock(Text=str(tmp_path))
-    ventana.txtNombre = Mock(Text="Tanques")
-    ventana.txtJson = Mock(Text="")
-    ventana.txtEstado = Mock()
-    ventana.piezas_vm = MagicMock(Count=1)
-    ventana.json_data = {"geometria": [{"tipo": "caja", "dimensiones": [1, 2, 3]}],
-                         "tipos": [{"nombre": "A"}, {"nombre": "B"}]}
-    dialogo = boton.SaveFileDialog.return_value
-
-    def elegir_ruta():
-        dialogo.FileName = str(tmp_path / "Tanques.rfa")
-        return boton.DialogResult.OK
-
-    dialogo.ShowDialog.side_effect = elegir_ruta
-    boton.forms.alert.return_value = True
-    boton.inyectar_parametros_tipo = Mock()
-    boton.generar_lote = Mock(return_value=(["Tanques_A.rfa"], ["B: fallo"], []))
-    ventana.on_generar(None, None)
-    boton.generar_lote.assert_called_once()
-    mensaje = boton.forms.alert.call_args.args[0]
-    assert "Tanques_A.rfa" in mensaje and "B: fallo" in mensaje
-    assert ventana.btnGenerar.IsEnabled is True
-    assert ventana._generando is False
+def test_tipos_en_una_familia(boton):
+    doc = Mock()
+    fm = doc.FamilyManager
+    fm.Types, fm.Parameters = [], []
+    fm.AddParameter.return_value.IsReadOnly = False
+    fm.NewType.side_effect = ["A", "B"]
+    tipos = [{"nombre": nombre, "parametros": {"Ancho_mm": valor}}
+             for nombre, valor in (("A", 150), ("B", 250))]
+    assert boton.cargar_tipos_familia(doc, tipos) == 2
+    assert fm.NewType.call_args_list == [call("A"), call("B")]
+    assert fm.CurrentType == "A" and doc.Regenerate.call_count == 3
+    assert [c.args[1] for c in fm.Set.call_args_list] == pytest.approx([150 / 304.8, 250 / 304.8], abs=1e-12)
 
 
 def test_lote_continua_tras_error(boton, tmp_path):
@@ -122,7 +106,7 @@ def test_materiales_lote(boton):
         call(elem, doc, "Acero") for elem in elementos.values()]
 
 
-@pytest.mark.parametrize("disciplina", ["Electrical", "HVAC", "Duct"])
+@pytest.mark.parametrize("disciplina", ["HVAC", "Duct"])
 def test_enruta_conector(boton, disciplina):
     doc, cara = Mock(), Mock()
     boton.buscar_cara_conector = Mock(return_value=cara)
@@ -148,9 +132,134 @@ def test_perfil_ducto(boton, medidas, perfil):
     boton.ConnectorElement.CreateDuctConnector.assert_called_once_with(doc, sistema, forma, cara)
 
 
-def test_conector_electrico(boton):
+@pytest.mark.parametrize("datos", [{"disciplina": "Electrical"}, {"disciplina": "Eléctrico"},
+                                    {"tipo": "electrical"}, {"disciplina": "electrico"}])
+def test_sin_conector_electrico(boton, datos):
     doc, cara = Mock(), Mock()
-    datos = {"disciplina": "Electrical", "sistema": "PowerBalanced"}
-    boton.crear_conector_multidisciplina(doc, datos, cara)
-    sistema = sys.modules["Autodesk.Revit.DB.Electrical"].ElectricalSystemType.PowerBalanced
-    boton.ConnectorElement.CreateElectricalConnector.assert_called_once_with(doc, sistema, cara)
+    assert boton.crear_conector_multidisciplina(doc, datos, cara) is None
+    assert boton.crear_conectores_mep(doc, {}, [datos]) == 0
+    boton.ConnectorElement.CreateElectricalConnector.assert_not_called()
+    boton.ConnectorElement.CreatePipeConnector.assert_not_called()
+
+def test_cota_tanque(boton):
+    db = sys.modules["Autodesk.Revit.DB"]
+    vista = Mock(IsTemplate=False, ViewType=db.ViewType.Elevation)
+    vista.ViewDirection.Y = 1
+    db.FilteredElementCollector.return_value.OfClass.return_value = [vista]
+    doc = Mock()
+    param = Mock()
+    param.Definition.Name = "Longitud_B_mm"
+    doc.FamilyManager.Parameters = [param]
+    boton.referencias_tanque(doc, [{"parametros": {"Longitud_B_mm": 1300}}])
+    assert doc.FamilyCreate.NewReferencePlane.call_count == 2
+    doc.FamilyManager.SetFormula.assert_called_once_with(doc.FamilyManager.AddParameter.return_value, "Diametro_A_mm / 2")
+    assert doc.FamilyCreate.NewLinearDimension.return_value.FamilyLabel == param
+
+
+def test_un_parametro_omitido_detiene_guardado(boton):
+    doc = Mock()
+    doc.FamilyManager.Types = []
+    boton.inyectar_parametros_tipo = Mock(return_value=0)
+    with pytest.raises(ValueError, match="asignar"):
+        boton.cargar_tipos_familia(doc, [{"nombre": "A", "parametros": {"A": 100}}])
+    doc.SaveAs.assert_not_called()
+
+
+def test_medidas_mal_formadas(boton):
+    pieza = boton.PiezaVM({"id": "prueba", "tipo": "caja", "dimensiones": [1, 2, 3]})
+    for valor in ("-1,2,3", "nan,2,3", "1,2", "1,2,3,4"):
+        pieza.Medidas = valor
+        with pytest.raises(ValueError):
+            pieza.to_dict()
+
+
+def test_plantilla_metrica_sin_hospedaje(boton, tmp_path):
+    app = Mock()
+    app.FamilyTemplatePath = str(tmp_path / "Spanish")
+    for ruta in ("Spanish/Modelo genérico métrico Adaptativo.rft",
+                 "English/Mechanical Equipment.rft", "English/Metric Mechanical Equipment.rft",
+                 "English/Metric Generic Model.rft", "English/Metric Generic Model wall based.rft"):
+        archivo = tmp_path / ruta
+        archivo.parent.mkdir(exist_ok=True)
+        archivo.touch()
+    assert Path(boton.resolver_plantilla_rft_inteligente(app, "Mechanical Equipment")).name == "Metric Mechanical Equipment.rft"
+    assert Path(boton.resolver_plantilla_rft_inteligente(app, "Pipe Accessories")).name == "Metric Generic Model.rft"
+
+
+def test_asociacion_diametro_antes_que_radio(boton):
+    fm, elemento, diametro = Mock(), Mock(), Mock()
+    diametro.IsReadOnly = False
+    elemento.get_Parameter.return_value = diametro
+    boton.af.vincular_diametro(fm, elemento, "entrada", 22, True)
+    elemento.get_Parameter.assert_called_once_with(boton.BuiltInParameter.CONNECTOR_DIAMETER)
+    diametro.Set.assert_called_once_with(pytest.approx(22 / 304.8))
+    fm.AssociateElementParameterToFamilyParameter.assert_called_once_with(diametro, fm.get_Parameter.return_value)
+
+
+def test_respaldo_radio_asociable(boton):
+    fm, elemento, diametro, radio = Mock(), Mock(), Mock(), Mock()
+    diametro.IsReadOnly = radio.IsReadOnly = False
+    fm.CanElementParameterBeAssociated.side_effect = [False, True]
+    elemento.get_Parameter.side_effect = [diametro, radio]
+    boton.af.vincular_diametro(fm, elemento, "salida", 28, True)
+    diametro.Set.assert_not_called()
+    radio.Set.assert_called_once_with(pytest.approx(14 / 304.8))
+    fm.SetFormula.assert_called_once_with(fm.AddParameter.return_value, "Salida_mm / 2")
+
+
+def test_reutiliza_solo_la_vista_de_geometria_identica(boton, tmp_path):
+    w = object.__new__(boton.GeneradorFamiliasWindow)
+    w._activo = False
+    w._vista3d = None
+    w.aplicar_cambios = Mock(return_value=True)
+    w.ejecutar_analisis = Mock()
+    w.indice = 0
+    w.carpeta = str(tmp_path)
+    w.variantes = [dict(nombre="Tipo A", geometria=[dict(id="A", radio=10)], conectores=[])]
+    w.json_data = dict(tipos=[{}])
+    w.btnVista, w.btnIfc, w.escena, w.tab3d, w.txtEstado = (Mock() for _ in range(5))
+    w.on_regenerar_cad(w.btnVista, None)
+    firma = w.ejecutar_analisis.call_args.args[2][2]
+    w._vista3d = (firma, None)
+    w.on_regenerar_cad(w.btnVista, None)
+    assert w.tab3d.IsSelected and w.ejecutar_analisis.call_count == 1
+    w.on_regenerar_cad(Mock(), None)
+    assert w.ejecutar_analisis.call_args.args[0] == []
+    w.variantes[0]["geometria"][0]["radio"] = 12
+    w.on_regenerar_cad(w.btnVista, None)
+    assert w.ejecutar_analisis.call_count == 3
+
+
+@pytest.mark.parametrize("ocupado,indice,proveedor", [(True, 1, 0), (False, -1, 0),
+                                                        (False, 1, 1), (False, 0, 2)])
+def test_disponibilidad_segun_modelo_y_proveedor(boton, ocupado, indice, proveedor):
+    w = Mock(_activo=ocupado, indice=indice, pagina_actual=1, total_paginas=2)
+    w.cmbProveedor.SelectedItem.Tag = ["gemini", "compatible", "claude"][proveedor]
+    boton.GeneradorFamiliasWindow.actualizar_acciones(w)
+    assert w.progreso.IsIndeterminate == ocupado
+    assert w.btnGenerar.IsEnabled == w.btnVista.IsEnabled == (not ocupado and indice >= 0)
+    assert w.chkBuscarWeb.IsEnabled == (not ocupado and proveedor == 0)
+    assert w.txtUrl.IsEnabled == (not ocupado and proveedor == 1)
+    assert not w.btnPagAnt.IsEnabled
+    assert w.btnPagSig.IsEnabled == (not ocupado)
+
+
+def test_aviso_de_plantilla_lleva_al_campo(boton):
+    w = Mock()
+    w.txtRft.Text = ""
+    boton.GeneradorFamiliasWindow._generar_familia(w)
+    assert w.ajustes.IsExpanded
+    w.txtRft.Focus.assert_called_once()
+    w.aplicar_cambios.assert_not_called()
+
+
+def test_nombre_y_encabezados_del_editor():
+    import xml.etree.ElementTree as ET
+    raiz = ET.parse(SCRIPT.with_name("ui.xaml"))
+    elementos = {e.get("{http://schemas.microsoft.com/winfx/2006/xaml}Name"): e for e in raiz.iter()}
+    for nombre in ("dgPiezas", "dgCotas", "dgTipos", "dgConectores"):
+        assert elementos[nombre].get("AutomationProperties.Name")
+        columnas = elementos[nombre].findall(".//{*}DataGridTextColumn")
+        assert columnas and all(int(c.get("MinWidth")) >= 40 for c in columnas)
+    assert elementos["btnPagAnt"].get("AutomationProperties.Name") == "Página anterior"
+    assert elementos["btnPagSig"].get("AutomationProperties.Name") == "Página siguiente"

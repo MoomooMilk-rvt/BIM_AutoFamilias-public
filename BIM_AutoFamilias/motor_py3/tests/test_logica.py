@@ -7,32 +7,32 @@ import autofamilias_logica as logica
 import extraer_ficha as motor
 
 
-def test_catalogo_180_l(tmp_path):
-    fila = {"capacidad_litros": 180, "tara_kg": 66, "A": 609.6, "B": 997.0,
-            "C": 717.6, "D": 558.8, "E": 316.0, "F": 50.8}
-    info = {"tipo_equipo": "tanque_gas_estacionario", "fabricante": "INGUSA",
-            "catalogo_filas": [{"nombre": "180 L", "parametros": fila}]}
+def test_catalogo_fila_ficticia(tmp_path):
+    fila = {"capacidad_litros": 400, "tara_kg": 110, "A": 700, "B": 1300,
+            "C": 910, "D": 620, "E": 380, "F": 50}
+    info = {"tipo_equipo": "tanque_gas_estacionario", "fabricante": "Ficticio",
+            "catalogo_filas": [{"nombre": "400 L", "parametros": fila}]}
     modelo = motor.fusionar_catalogo_tipos(motor.construir_tanque_gas_estacionario(info), info)
     tipos = logica.limpiar_parametros_tipos(modelo["tipos"])
     base, variante = tipos
     assert base["parametros"]["Capacidad_Litros"] == 120
     assert base["parametros"]["Diametro_A_mm"] == 508
-    assert variante["nombre"] == "180_L"
+    assert variante["nombre"] == "400_L"
     params = variante["parametros"]
-    assert params == dict(base["parametros"], Capacidad_Litros=180, Tara_kg=66,
-                          Diametro_A_mm=609.6, Longitud_B_mm=997, Altura_C_mm=717.6,
-                          D=558.8, E=316, F=50.8)
+    assert params == dict(base["parametros"], Capacidad_Litros=400, Tara_kg=110,
+                          Diametro_A_mm=700, Longitud_B_mm=1300, Altura_C_mm=910,
+                          D=620, E=380, F=50)
     geo = logica._reescalar_geometria_tipo(modelo["geometria"], variante["nombre"], params)
-    assert geo[0]["radio"] == 304.8
+    assert geo[0]["radio"] == 350
     assert modelo["geometria"][0]["radio"] == 254
     pata = next(p for p in geo if p["id"].startswith("pata_"))
-    assert list(map(abs, pata["origen"][:2])) == [279.4, 158]
-    assert pata["dimensiones"][0] == 50.8
+    assert list(map(abs, pata["origen"][:2])) == [310, 190]
+    assert pata["dimensiones"][0] == 50
     ruta = logica.generar_catalogo_tipos_txt(str(tmp_path / "tanque.rfa"), tipos)
-    encabezado, _, fila_180 = Path(ruta).read_text(encoding="utf-16").splitlines()
-    columnas = dict(zip(encabezado.split(","), fila_180.split(","), strict=True))
-    assert columnas["Capacidad_Litros##NUMBER##GENERAL"] == "180"
-    assert columnas["Diametro_A_mm##LENGTH##MILLIMETERS"] == "609.6"
+    encabezado, _, fila_400 = Path(ruta).read_text(encoding="utf-16").splitlines()
+    columnas = dict(zip(encabezado.split(","), fila_400.split(","), strict=True))
+    assert columnas["Capacidad_Litros##NUMBER##GENERAL"] == "400"
+    assert columnas["Diametro_A_mm##LENGTH##MILLIMETERS"] == "700"
 
 
 def test_alias_aislados_por_constructor():

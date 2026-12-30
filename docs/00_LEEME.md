@@ -1,5 +1,33 @@
 # BIM_AutoFamilias: paquete de mejora
 
+![Propuesta de icono para AutoFamilias](identidad/autofamilias-96.png)
+
+## AutoFamilias 2.0.0-alpha.5
+
+**[Revisar la oferta y los colores de cada modelo](12_SEGURIDAD_Y_OFERTA.md)**
+
+La pestaña Oferta muestra la fuente y la cita por pieza. Un código de color documentado puede controlar el material de cada tipo.
+
+## AutoFamilias 2.0.0-alpha.4
+
+**[Nuevo editor y configuración de los ocho perfiles de IA](11_INTERFAZ_Y_PROVEEDORES.md)**
+
+Abre un JSON para probar el editor sin conexión. En Ajustes puedes comprobar el perfil de visión sin enviar una ficha. La guía incluye las capturas en Revit y las mediciones de tiempo.
+
+**[Validación en Revit 2024 y 2025 con capturas de las familias](10_VALIDACION_REVIT.md)**
+
+**[Resultados, visor 3D y prueba con tanques de hasta 5.000 L](09_EJECUCION_V2.md)**
+
+**[Actualizar AutoFamilias desde Git o ZIP](08_ACTUALIZACION.md)**
+
+El botón de pyRevit permite revisar cada tipo, consultar su fuente y exportar el tipo activo en IFC. Se generaron y reabrieron 16 familias por versión. Siguen pendientes Revit 2023, 2026 y 2027 y la aceptación en proyecto.
+
+**[Abrir la auditoría de la V2 y la propuesta de logo](07_AUDITORIA_V2.md)** · [Decisiones y avance](02_PLAN_MEJORA.md) · [Icono vectorial](identidad/autofamilias.svg)
+
+## Archivo de la fase 1
+
+El resto de la portada documenta el estado previo a recibir la V2. Las decisiones y pruebas actuales se recogen arriba.
+
 **Léeme primero.** Fecha: 29 de diciembre de 2026. Para el autor del plugin y para quien continúe el desarrollo.
 
 Este paquete reúne la revisión completa del plugin, lo que ya se corrigió, cómo probarlo en Revit y el plan para las siguientes etapas. Se puede leer en 10 minutos empezando por esta página; los demás documentos entran en detalle.

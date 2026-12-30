@@ -1,0 +1,105 @@
+{
+  "revit": "Revit 2025",
+  "familias": 16,
+  "casos": [
+    {
+      "caso": "01_tanque_catalogo_corregido",
+      "tipos": 5,
+      "solidos": 40,
+      "puertos": 5
+    },
+    {
+      "caso": "02_valvula_pipe_accessories",
+      "tipos": 1,
+      "solidos": 20,
+      "puertos": 2
+    },
+    {
+      "caso": "03_conectores_mep",
+      "tipos": 1,
+      "solidos": 1,
+      "puertos": 3
+    },
+    {
+      "caso": "04_electrico_sin_sistema",
+      "tipos": 1,
+      "solidos": 1,
+      "puertos": 0
+    },
+    {
+      "caso": "05_tablero_pared",
+      "tipos": 1,
+      "solidos": 9,
+      "puertos": 0
+    },
+    {
+      "caso": "05_tablero_piso",
+      "tipos": 1,
+      "solidos": 10,
+      "puertos": 0
+    },
+    {
+      "caso": "06_dos_tipos_sinteticos",
+      "tipos": 2,
+      "solidos": 18,
+      "puertos": 0
+    },
+    {
+      "caso": "07_INGUSA_TCA_horizontal",
+      "tipos": 9,
+      "solidos": 72,
+      "puertos": 0
+    },
+    {
+      "caso": "bomba_duplex_vertical",
+      "tipos": 2,
+      "solidos": 74,
+      "puertos": 4
+    },
+    {
+      "caso": "bomba_splitcase",
+      "tipos": 2,
+      "solidos": 114,
+      "puertos": 4
+    },
+    {
+      "caso": "bomba_splitcase_diesel",
+      "tipos": 2,
+      "solidos": 142,
+      "puertos": 4
+    },
+    {
+      "caso": "bomba_vertical_multietapa",
+      "tipos": 2,
+      "solidos": 66,
+      "puertos": 4
+    },
+    {
+      "caso": "cortina_aire",
+      "tipos": 2,
+      "solidos": 50,
+      "puertos": 0
+    },
+    {
+      "caso": "tablero_control",
+      "tipos": 2,
+      "solidos": 18,
+      "puertos": 0
+    },
+    {
+      "caso": "tanque_gas_estacionario",
+      "tipos": 2,
+      "solidos": 16,
+      "puertos": 2
+    },
+    {
+      "caso": "valvula_expansion_termostatica",
+      "tipos": 2,
+      "solidos": 40,
+      "puertos": 4
+    }
+  ],
+  "tipos": 37,
+  "solidos": 691,
+  "puertos": 32
+}

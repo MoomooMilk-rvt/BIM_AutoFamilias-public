@@ -1,0 +1,19 @@
+{
+  "nombre": "Cortina de aire",
+  "instrucciones": "L largo, A y B anclajes, profundidad, alto.",
+  "obligatorias": [
+    "L",
+    "profundidad",
+    "alto"
+  ],
+  "alias": {
+    "l": "Longitud_L_mm",
+    "alto": "Altura_mm",
+    "profundidad": "Profundidad_mm"
+  },
+  "ejemplo_sintetico": {
+    "L": 1500,
+    "profundidad": 300,
+    "alto": 250
+  }
+}

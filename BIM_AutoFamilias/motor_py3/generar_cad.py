@@ -1,4 +1,5 @@
-﻿import math
+import sys
+import math
 import json
 import cadquery as cq
 
@@ -46,18 +47,16 @@ def crear_tanque_revolucion(p: dict, pasos_tapa: int = 24) -> cq.Workplane:
         pts.append((x, y))
 
     # Tapa izquierda (de -half_lr hasta -half_lr-pc)
-    for i in range(1, pasos_tapa + 1):
+    for i in range(pasos_tapa + 1):
         ang = (math.pi / 2.0) + (math.pi / 2.0) * (i / float(pasos_tapa))
         x = -half_lr + pc * math.cos(ang)
         y = r * math.sin(ang)
-        pts.append((x, max(y, 0.0)))
+        pts.append((x, 0.0 if i == pasos_tapa else y))
 
     # Cerrar perfil sobre el eje X
     sol = (
         cq.Workplane("XY")
-        .moveTo(pts[0][0], 0.0)
         .polyline(pts)
-        .lineTo(pts[-1][0], 0.0)
         .close()
         .revolve(360, (0, 0, 0), (1, 0, 0))
     )
@@ -70,42 +69,56 @@ def crear_tanque_revolucion(p: dict, pasos_tapa: int = 24) -> cq.Workplane:
     return sol.translate((ox, oy, oz))
 
 
-def main():
-    if not JSON_PATH.exists():
-        raise FileNotFoundError(f"No existe el archivo JSON: {JSON_PATH}")
+def piezas_solidas(geometria):
+    fabricas = {"caja": crear_caja, "cilindro": crear_cilindro, "tanque_revolucion": crear_tanque_revolucion}
+    for pieza in geometria:
+        try:
+            sol = fabricas[pieza["tipo"]](pieza)
+            if not sol.val().isValid() or sol.val().Volume() <= 0:
+                raise ValueError("Volumen no válido")
+        except Exception as exc:
+            raise ValueError(f"No se pudo construir {pieza['id']}. Revisa las medidas.") from exc
+        yield pieza, sol
 
-    data = json.loads(JSON_PATH.read_text(encoding="utf-8-sig"))
+
+def mallar(geometria):
+    piezas = []
+    for pieza, sol in piezas_solidas(geometria):
+        puntos, caras = sol.val().tessellate(0.15, 0.16)
+        if not caras:
+            raise ValueError(f"Sin triángulos en {pieza['id']}")
+        piezas.append({"id": pieza["id"], "material": pieza.get("material"),
+                       "xyz": [p.toTuple() for p in puntos], "caras": caras})
+    return piezas
+
+
+def main():
+    ruta = JSON_PATH.with_name("modelo_cad.json") if "--edicion" in sys.argv else JSON_PATH
+    if not ruta.exists():
+        raise FileNotFoundError(f"No existe el archivo JSON: {ruta}")
+    data = json.loads(ruta.read_text(encoding="utf-8-sig"))
     geometria = data.get("geometria", [])
     if not geometria:
         raise ValueError("El JSON no contiene piezas en 'geometria'.")
-
+    if "--vista" in sys.argv or "--ifc" in sys.argv:
+        malla = mallar(geometria)
+        if "--ifc" in sys.argv:
+            from exportar_ifc import exportar
+            exportar(data, malla, ruta.with_name("propuesta.ifc"))
+        else:
+            ruta.with_name("malla.json").write_text(json.dumps(malla, allow_nan=False), encoding="utf-8")
+        return
     ensamblaje = cq.Assembly()
     solidos = []
+    for pieza, sol in piezas_solidas(geometria):
+        ensamblaje.add(sol, name=pieza["id"])
+        solidos.append(sol.val())
 
-    for p in geometria:
-        pid = p.get("id", "pieza")
-        tipo = (p.get("tipo") or "caja").lower()
-        try:
-            if tipo == "caja":
-                sol = crear_caja(p)
-            elif tipo == "cilindro":
-                sol = crear_cilindro(p)
-            elif tipo == "tanque_revolucion":
-                sol = crear_tanque_revolucion(p)
-            else:
-                print(f"Aviso: tipo no soportado '{tipo}' en pieza '{pid}', se omite.")
-                continue
-
-            ensamblaje.add(sol, name=pid)
-            solidos.append(sol.val())
-        except Exception as e:
-            print(f"Error creando pieza '{pid}' ({tipo}): {e}")
-
-    if not solidos:
-        raise RuntimeError("No se pudo generar ningún sólido 3D.")
+    if len(solidos) != len(geometria):
+        raise RuntimeError("Hay piezas sin construir. Revisa las medidas antes de exportar.")
 
     STEP_PATH.parent.mkdir(parents=True, exist_ok=True)
-    ensamblaje.save(str(STEP_PATH))
+    ensamblaje.export(str(STEP_PATH))
 
     compuesto = cq.Compound.makeCompound(solidos)
     cq.exporters.export(compuesto, str(STL_PATH))

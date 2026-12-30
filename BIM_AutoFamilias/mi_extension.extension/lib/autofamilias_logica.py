@@ -122,13 +122,19 @@ def _es_param_longitud(nombre):
     return n in ("a", "b", "c", "d", "e", "f", "g")
 
 
-def limpiar_parametros_tipos(tipos):
+def limpiar_parametros_tipos(tipos, tablero=False):
     """Limpia parámetros vacíos, nulos o duplicados (case-insensitive) en cada tipo."""
     tipos_limpios = []
+    canon = {"min_hp": "Min_HP", "max_hp": "Max_HP", "voltaje_v": "Voltaje_V"} if tablero else {}
     for t in tipos or []:
+        parametros = OrderedDict()
+        for k, v in _limpiar_params_unicos(t.get("parametros")).items():
+            if tablero and k.lower() in ("descarga_mm", "succion_mm", "tamano", "tamaño"):
+                continue
+            parametros[canon.setdefault(k.lower(), k)] = v
         tipos_limpios.append({
             "nombre": texto(t.get("nombre") or "Tipo").strip(),
-            "parametros": _limpiar_params_unicos(t.get("parametros"))
+            "parametros": parametros
         })
     return tipos_limpios
 
@@ -137,6 +143,7 @@ def _categoria_plantilla(nombre):
     nombre = os.path.splitext(os.path.basename(nombre))[0].lower().strip()
     for categoria, variantes in (
         ("mechanical equipment", ("mechanical equipment", "equipo mec", "equipos mec")),
+        ("electrical equipment", ("electrical equipment", "equipo eléc", "equipos eléc", "equipo elec")),
         ("pipe accessories", ("pipe accessories", "accesorios de tuber")),
         ("generic model", ("generic model", "modelo gen")),
     ):
@@ -235,6 +242,7 @@ def generar_catalogo_tipos_txt(rfa_path, tipos):
     if not tipos or len(tipos) < 2:
         return None
 
+    tipos = limpiar_parametros_tipos(tipos)
     import codecs
 
     # Recopilar todos los parámetros únicos y detectar si son numéricos o texto
@@ -287,7 +295,7 @@ def generar_catalogo_tipos_txt(rfa_path, tipos):
         for p in orden_params:
             v = params.get(p)
             if v is None or (isinstance(v, tipos_texto) and not v.strip()):
-                fila.append("0" if es_numerico.get(p) else "")
+                fila.append("")
             elif es_numerico.get(p) and isinstance(v, (int, float)) and not isinstance(v, bool):
                 fila.append(texto(v))
             else:
@@ -299,3 +307,29 @@ def generar_catalogo_tipos_txt(rfa_path, tipos):
     with codecs.open(txt_path, "w", encoding="utf-16") as f:
         f.write(contenido)
     return txt_path
+
+def funcionales(conectores):
+    permitidos = ("piping", "pipe", "duct", "ducto", "hvac", "mecanico", "mecánico")
+    salida = []
+    for dato in conectores or []:
+        disciplina = (dato.get("disciplina") or dato.get("tipo") or "Piping").strip().lower()
+        if disciplina not in permitidos or (dato.get("tipo") or "").lower().startswith("elec"):
+            continue
+        if disciplina in ("pipe", "piping"):
+            salida.append(dict(dato, disciplina="Piping"))
+        elif dato.get("disciplina"):
+            salida.append(dato)
+        else:
+            salida.append(dict(dato, disciplina=disciplina))
+    return salida
+
+
+def purgar_temporales(carpeta):
+    """Borra sólo archivos del motor en la carpeta privada de la ventana."""
+    for nombre in ("ultimo_modelo.json", "modelo_cad.json", "variantes.json", "revision.json", "malla.json", "propuesta.ifc", "extraccion.json", "respuesta.json", "pendientes.json",
+                   "familyspec.json", "preview_hoja.png", "solido_temp.step", "solido_temp.stl"):
+        ruta = os.path.join(carpeta, nombre)
+        if os.path.isfile(ruta):
+            os.remove(ruta)
+    if os.path.isdir(carpeta) and not os.listdir(carpeta):
+        os.rmdir(carpeta)

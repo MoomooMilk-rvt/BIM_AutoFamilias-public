@@ -1,7 +1,7 @@
 """Genera los JSON de la prueba manual de la Fase 1 en Revit (docs/06_PRUEBA_FASE1_REVIT.md).
 
-No llama a la IA: reconstruye el catálogo del tanque INGUSA con el motor corregido y arma
-modelos mínimos para probar conectores y la alerta de categoría.
+Los valores del catálogo de tanques son ficticios, elegidos para esta prueba y no
+corresponden a ningún fabricante. El script no llama a la IA.
 Uso: python generar_fixtures.py
 """
 import json
@@ -16,8 +16,6 @@ sys.path[:0] = [str(MOTOR), str(BASE / "mi_extension.extension" / "lib")]
 import extraer_ficha  # noqa: E402
 from autofamilias_logica import validar_modelo_previo  # noqa: E402
 
-ORIGINAL_TANQUE = BASE / "salidas" / "ultimo_modelo.json"
-
 
 def guardar(nombre, datos):
     ruta = AQUI / nombre
@@ -31,23 +29,32 @@ def guardar(nombre, datos):
 
 
 def tanque_catalogo():
-    viejo = json.loads(ORIGINAL_TANQUE.read_text(encoding="utf-8-sig"))
-    base = viejo["tipos"][0]
-    claves_base = set(base["parametros"])
+    claves = ("capacidad_litros", "tara_kg", "A", "B", "C", "D", "E", "F")
     filas = [
-        {"nombre": t["nombre"],
-         "parametros": {k: v for k, v in t["parametros"].items() if k not in claves_base}}
-        for t in viejo["tipos"][1:]
+        {"nombre": nombre, "parametros": dict(zip(claves, valores, strict=True))}
+        for nombre, *valores in [
+            ("150 L", 150, 55, 550, 850, 760, 480, 300, 40),
+            ("400 L", 400, 110, 700, 1300, 910, 620, 380, 50),
+            ("1 200 L", 1200, 260, 950, 2000, 1170, 850, 500, 60),
+            ("2 500 L (Esférica)", 2500, 480, 1700, 1700, 1950, 1100, 1100, 80),
+            ("4 000 L", 4000, 820, 1300, 3400, 1550, 1150, 700, 80),
+        ]
     ]
-    extraido = {"tipo_equipo": "tanque_gas_estacionario", "catalogo_filas": filas}
-    datos = extraer_ficha.fusionar_catalogo_tipos(
-        {"tipos": [base]}, extraido)
-    return {
-        "metadata": viejo["metadata"],
-        "tipos": datos["tipos"],
-        "geometria": viejo["geometria"],
-        "conectores": viejo["conectores"],
+    base = filas[0]["parametros"]
+    extraido = {
+        "tipo_equipo": "tanque_gas_estacionario",
+        "fabricante": "Ficticio",
+        "modelo": "Ejemplo",
+        "capacidad_litros": base["capacidad_litros"],
+        "tara_kg": base["tara_kg"],
+        "cotas": {k: base[k] for k in "ABCDEF"},
+        "catalogo_filas": filas,
     }
+    modelo = extraer_ficha.construir_tanque_gas_estacionario(extraido)
+    datos = extraer_ficha.fusionar_catalogo_tipos(modelo, extraido)
+    # La fila 150_L ya incluye las cotas D, E y F que faltan en el tipo base Tanque_150L.
+    datos["tipos"] = datos["tipos"][1:]
+    return datos
 
 
 def caja_con_conectores(nombre, conectores):

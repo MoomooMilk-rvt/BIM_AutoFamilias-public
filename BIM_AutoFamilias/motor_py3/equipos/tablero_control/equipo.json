@@ -1,0 +1,40 @@
+{
+  "nombre": "Tablero o controlador",
+  "instrucciones": "W ancho, D fondo, H alto, H_PANTALLA, agua_mm, drenaje_mm. Indica montaje pared o piso solo si está documentado. No uses cotas de bomba.",
+  "obligatorias": [
+    "W",
+    "D",
+    "H"
+  ],
+  "alias": {
+    "w": "Ancho_mm",
+    "ancho": "Ancho_mm",
+    "ancho_mm": "Ancho_mm",
+    "width": "Ancho_mm",
+    "width_mm": "Ancho_mm",
+    "a": "Ancho_mm",
+    "d": "Fondo_mm",
+    "fondo": "Fondo_mm",
+    "fondo_mm": "Fondo_mm",
+    "profundidad": "Fondo_mm",
+    "depth": "Fondo_mm",
+    "depth_mm": "Fondo_mm",
+    "b": "Fondo_mm",
+    "h": "Alto_mm",
+    "alto": "Alto_mm",
+    "alto_mm": "Alto_mm",
+    "altura": "Alto_mm",
+    "altura_mm": "Alto_mm",
+    "height": "Alto_mm",
+    "height_mm": "Alto_mm",
+    "c": "Alto_mm",
+    "min_hp": "Min_HP",
+    "max_hp": "Max_HP",
+    "voltaje_v": "Voltaje_V"
+  },
+  "ejemplo_sintetico": {
+    "W": 241,
+    "D": 170,
+    "H": 305
+  }
+}

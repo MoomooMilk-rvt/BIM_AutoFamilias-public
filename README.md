@@ -1,10 +1,12 @@
 # BIM_AutoFamilias
 
-Extensión de pyRevit que lee una ficha técnica (PDF o imagen) con Gemini y genera una familia de Revit (`.rfa`) con geometría, materiales, parámetros, catálogo de tipos y conectores MEP.
+Extensión de pyRevit que lee una ficha técnica (PDF o imagen) con el modelo de visión que elijas y genera una familia de Revit (`.rfa`) con geometría, materiales, parámetros, catálogo de tipos y conectores MEP.
 
-Admite bombas *split-case* eléctrica y diésel, bomba vertical multietapa, equipo dúplex vertical, tanque estacionario de gas LP, cortina de aire y válvula de expansión termostática.
+Admite bombas *split-case* eléctrica y diésel, bomba vertical multietapa, equipo dúplex vertical, tanque estacionario de gas LP, cortina de aire, válvula de expansión termostática y tablero de control de pared o piso.
 
-**Para el creador del complemento** · [Trazabilidad de la Fase 1](docs/07_TRAZABILIDAD.md) reúne el historial, los 31 hallazgos de la auditoría, sus pruebas y las decisiones pendientes. Incluye un [ensayo de catálogo y lote con dos tipos](docs/07_TRAZABILIDAD.md#prueba-publica) y el [inventario verificable de la entrega](docs/07_TRAZABILIDAD.md#inventario).
+**[Actualizar una instalación existente desde Git o ZIP](docs/08_ACTUALIZACION.md)**
+
+**2.0.0-alpha.5.** [Oferta y color de la ficha por tipo](docs/12_SEGURIDAD_Y_OFERTA.md) · [Interfaz, rendimiento y ocho perfiles de visión](docs/11_INTERFAZ_Y_PROVEEDORES.md) · [Pruebas de reapertura en Revit](docs/10_VALIDACION_REVIT.md)
 
 ## 1. Descargar desde GitHub
 
@@ -24,30 +26,29 @@ Set-Location .\BIM_AutoFamilias-public
 
 ## 2. Instalar el complemento
 
-Necesitas Windows, Python 3.11, Revit y pyRevit. Estos comandos crean el entorno del motor en la carpeta interior y te devuelven a la raíz.
+Para la alfa 5 necesitas Windows, Python 3.13 de 64 bits, Revit y pyRevit. El instalador prepara el entorno local, comprueba las dependencias y ejecuta las pruebas sin consultar a un proveedor de IA. La primera instalación descarga paquetes de Python. Abre PowerShell en la raíz del paquete.
 
 ```powershell
-Set-Location .\BIM_AutoFamilias
-py -3.11 -m venv .\motor_py3\venv
-.\motor_py3\venv\Scripts\python.exe -m pip install -r .\motor_py3\requirements.txt
-Set-Location ..
+.\Preparar-AutoFamilias.ps1
 ```
 
-1. Para analizar fichas, configura `GEMINI_API_KEY` en las variables de entorno de usuario de Windows. También puedes copiar `motor_py3\config.example.json` como `config.json` en la misma carpeta y completar la copia local. **Analizar una ficha con Gemini puede generar cargos.**
+1. En **Ajustes de IA, plantilla y archivos** elige Gemini, OpenAI, Claude, Mistral, Groq, OpenRouter, Ollama local o Personalizado. Consulta los [requisitos por perfil](docs/11_INTERFAZ_Y_PROVEEDORES.md). **Comprobar sin enviar** valida los campos sin consultas. **Analizar ficha** requiere confirmar el envío y puede tener costo.
 2. En pyRevit, abre **Settings → Custom Extension Directories** y agrega la **carpeta interior** que contiene `mi_extension.extension`. Si el motor está en otra ubicación, define `BIM_AUTOFAMILIAS_HOME` con la ruta de la carpeta que contiene `motor_py3`.
 3. Reinicia Revit si cambiaste variables de entorno. Pulsa **pyRevit → Reload** y abre **Herramientas → Familias → GeneradorFamilias**.
 
 ## 3. Probar los cambios
 
-**Pruebas automáticas.** Se ejecutan en un entorno independiente (`.venv`), sin Revit ni llamadas a Gemini. La Fase 1 se verificó con Python 3.13.5. Esta prueba es independiente del entorno del motor en Python 3.11.
+**Pruebas automáticas.** El instalador ya las ejecuta en `.venv` sin abrir Revit ni consultar a la IA. Para repetirlas por separado, ejecuta estos comandos desde la raíz.
 
 ```powershell
 py -3 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r .\BIM_AutoFamilias\motor_py3\requirements-dev.txt
+.\.venv\Scripts\python.exe -m pip install -r .\BIM_AutoFamilias\motor_py3\requirements.txt -r .\BIM_AutoFamilias\motor_py3\requirements-dev.txt
 .\.venv\Scripts\python.exe -m pytest -q .\BIM_AutoFamilias\motor_py3\tests
 ```
 
-**Pruebas en Revit pendientes.** El [plan de mejora](docs/02_PLAN_MEJORA.md) registra 74 de 74 pruebas automáticas aprobadas en la Fase 1. El autor aún debe verificar el complemento en Revit con la [guía P0 a P6](docs/06_PRUEBA_FASE1_REVIT.md), que incluye ejemplos y una tabla de resultados.
+**Pruebas de la quinta alfa.** Pasaron 227 pruebas del motor y la interfaz y 5 de privacidad. En Revit 2024 y 2025 se generó y reabrió una familia sintética con tres tipos por versión. Se comprobaron los atributos de cada tipo, los colores de los materiales y las medidas de nueve sólidos por tipo.
+
+**Pruebas de la cuarta alfa.** Pasaron 213 pruebas automáticas. Se generaron y reabrieron 16 familias en cada una de las dos versiones verificadas. Sigue la [guía de actualización](docs/08_ACTUALIZACION.md) para repetir el ensayo. Pendientes Revit 2023, 2026 y 2027 y la validación en proyecto.
 
 ## 4. Colaborar sin perder el historial
 
@@ -105,9 +106,9 @@ git rev-parse --short HEAD
 | --- | --- |
 | `7c4e4a59` | Primera versión del historial actual, con la plantilla `config.example.json`. |
 | `cf3a57b3` y `39ca356c` | Reglas de Git para excluir la configuración local, preferencias, salidas y respaldos. |
-| Fase 1 | Corrección del catálogo, avisos de cotas supuestas, rutas portables, 74 pruebas y tres ejemplos públicos para Revit. |
+| [Fase 1](docs/07_TRAZABILIDAD.md) | Corrección del catálogo, avisos de cotas supuestas, rutas portables, 74 pruebas y tres ejemplos públicos para Revit. |
 
-**Ejemplo del catálogo de tanques.** Las pruebas P1 y P2 completas requieren el catálogo original del autor. El [ensayo público](docs/07_TRAZABILIDAD.md#prueba-publica) permite comprobar dos tipos sin esa ficha. Antes, los 17 tipos repetían los datos de 120 L. La Fase 1 corrigió la lectura de cada fila. Al probar el tipo de 5,000 L, anota en el Issue el identificador de `HEAD`, la versión de Revit y el resultado de P1. Si el error reaparece, el autor podrá comparar la última versión correcta con la que falló.
+**Ejemplo del catálogo de tanques.** La alfa 5 incluye [cinco tipos ficticios](docs/06_PRUEBA_FASE1_REVIT.md) para comprobar las medidas de cada fila. Al probar el tipo de 4,000 L, anota en el Issue el identificador de `HEAD`, la versión de Revit y el resultado de P1. Si el error reaparece, el autor podrá comparar la última versión correcta con la que falló.
 
 ## Mapa del proyecto
 
@@ -120,4 +121,4 @@ git rev-parse --short HEAD
 
 Consulta la [guía inicial](docs/00_LEEME.md), la [auditoría](docs/01_INFORME_AUDITORIA.md), el [plan por fases](docs/02_PLAN_MEJORA.md) y las [reglas para agentes](AGENTS.md). También hay un [prompt maestro](docs/03_PROMPT_MAESTRO.md), [prompts por fase](docs/04_PROMPTS_POR_FASE.md) y [repositorios de referencia](docs/05_REPOSITORIOS_REFERENCIA.md).
 
-**Licencias de dependencias.** Antes de distribuir o vender el complemento, revisa el hallazgo H-41 de la [auditoría](docs/01_INFORME_AUDITORIA.md) sobre PyMuPDF (AGPL-3.0) y pyRevit (GPL-3.0).
+**Distribución.** PDFium sustituyó a PyMuPDF. Consulta el [inventario y las comprobaciones pendientes](docs/10_VALIDACION_REVIT.md#dependencias).

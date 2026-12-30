@@ -1,0 +1,25 @@
+{
+  "nombre": "Tanque de gas horizontal",
+  "instrucciones": "A diámetro, B largo total, C alto, D y E separaciones de patas, F ancho de pata, G orejas, capacidad_litros, tara_kg, salida_gas_mm.",
+  "obligatorias": [
+    "A",
+    "B",
+    "C"
+  ],
+  "alias": {
+    "a": "Diametro_A_mm",
+    "b": "Longitud_B_mm",
+    "c": "Altura_C_mm",
+    "capacidad_litros": "Capacidad_Litros",
+    "tara_kg": "Tara_kg"
+  },
+  "ejemplo_sintetico": {
+    "A": 700,
+    "B": 1300,
+    "C": 910,
+    "D": 620,
+    "E": 380,
+    "F": 50,
+    "salida_gas_mm": 20
+  }
+}

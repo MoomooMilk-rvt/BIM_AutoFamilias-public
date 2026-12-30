@@ -1,0 +1,50 @@
+[
+  {
+    "id": "gemini",
+    "nombre": "Gemini",
+    "url": "",
+    "ayuda": "Deja el modelo vacío para usar la configuración de Gemini. La clave local es opcional si indicas una de sesión."
+  },
+  {
+    "id": "compatible",
+    "nombre": "Personalizado",
+    "url": "",
+    "ayuda": "Usa un modelo de visión y la URL HTTPS completa de Chat Completions. Confirma el destino antes de enviar la ficha."
+  },
+  {
+    "id": "claude",
+    "nombre": "Claude",
+    "url": "https://api.anthropic.com/v1/messages",
+    "ayuda": "Escribe el identificador de un modelo de visión habilitado en Anthropic y su clave de API."
+  },
+  {
+    "id": "openai",
+    "nombre": "OpenAI",
+    "url": "https://api.openai.com/v1/responses",
+    "ayuda": "Usa la clave de API de OpenAI y el identificador de un modelo de visión con Responses y salida JSON."
+  },
+  {
+    "id": "mistral",
+    "nombre": "Mistral",
+    "url": "https://api.mistral.ai/v1/chat/completions",
+    "ayuda": "Elige un modelo con visión en Mistral, por ejemplo ministral-14b-latest, e indica tu clave de API."
+  },
+  {
+    "id": "groq",
+    "nombre": "Groq",
+    "url": "https://api.groq.com/openai/v1/chat/completions",
+    "ayuda": "Indica un modelo de visión con salida JSON habilitado en Groq y la clave de tu cuenta."
+  },
+  {
+    "id": "openrouter",
+    "nombre": "OpenRouter",
+    "url": "https://openrouter.ai/api/v1/chat/completions",
+    "ayuda": "Indica proveedor/modelo con visión y JSON. OpenRouter puede transmitir la ficha a terceros."
+  },
+  {
+    "id": "ollama",
+    "nombre": "Ollama local",
+    "url": "http://127.0.0.1:11434/api/chat",
+    "ayuda": "Escribe el nombre de un modelo de visión instalado en este equipo. Requiere Ollama en el puerto 11434. Sin clave."
+  }
+]

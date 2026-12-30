@@ -1,5 +1,7 @@
 # Prompt maestro: mejorar BIM_AutoFamilias
 
+> **Actualización V2.** Este documento conserva el corte de la Fase 1. Para continuar rigen el [plan actualizado](02_PLAN_MEJORA.md) y la [auditoría y pruebas de la V2](07_AUDITORIA_V2.md). D1 a D7 quedaron resueltas. Las pruebas eléctricas anteriores ahora deben comprobar que se omiten esos conectores.
+
 > Parte del paquete de mejora de BIM_AutoFamilias. Si llegaste aquí directo, empieza por [00_LEEME.md](00_LEEME.md).
 
 Este documento tiene dos partes:
@@ -76,7 +78,7 @@ Lee antes de proponer nada, en este orden:
 - Decides tú: estructura interna de módulos, nombres internos, pruebas, orden de implementación.
 - Decide el autor: todo lo listado como D1–D7 en el plan, cambios visibles en la interfaz, nuevas
   dependencias y su licencia, y cualquier cambio de geometría.
-- Sin commit ni push salvo que el autor lo pida. Sin `stash`, `reset` ni `checkout` de cambios ajenos.
+- Haz commit y push de cada modificación verificada y confirma el SHA remoto según AGENTS.md. Sin `stash`, `reset` ni `checkout` de cambios ajenos.
 
 ## 7. Flujo multiagente
 - Claude Code planifica (plan mode), decide el diseño dentro de lo aprobado y audita.
@@ -160,7 +162,7 @@ Fuera de alcance: [exclusiones].
 - Extensión: […] · Tono: […] · Idioma: […]
 
 ## 7. Límites de autonomía
-Decides tú: […] · Decide el usuario: […] · Archivos permitidos: […] · Git: [sí/no commit].
+Decides tú: […] · Decide el usuario: […] · Archivos permitidos: […] · Git: commit y push de la tarea verificada.
 
 ## 8. Flujo multiagente (si aplica)
 [Planificador] → [Implementador] → [Auditor]. Herramientas: […].
