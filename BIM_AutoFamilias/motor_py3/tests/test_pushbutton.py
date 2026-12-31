@@ -276,3 +276,77 @@ def test_analisis_local_no_pide_sesion(boton, tmp_path):
     w.sesion_ia.assert_not_called()
     w.ejecutar_analisis.assert_called_once_with(
         ["--local", w.ficha_actual, "3", "--arquetipo", "auto"], {})
+
+
+def test_motor_aislado_de_python_heredado(boton, tmp_path, monkeypatch):
+    import subprocess
+    conflicto = tmp_path / "externo"
+    conflicto.mkdir()
+    (conflicto / "PIL.py").write_text("raise ModuleNotFoundError('PIL')")
+    monkeypatch.setenv("PYTHONPATH", str(conflicto))
+    monkeypatch.setenv("PYTHONHOME", str(conflicto))
+    monkeypatch.setenv("PYTHONSAFEPATH", "1")
+    env = boton.GeneradorFamiliasWindow.entorno(Mock(carpeta=str(tmp_path)))
+    assert not {"PYTHONHOME", "PYTHONPATH", "PYTHONSAFEPATH"}.intersection(env.keys())
+    assert env["PYTHONNOUSERSITE"] == "1"
+    assert env["PYTHONIOENCODING"] == "utf-8"
+    from PIL import Image
+    ficha = tmp_path / "válvula técnica.pdf"
+    Image.new("RGB", (40, 40)).save(ficha)
+    subprocess.run([sys.executable, boton.SCRIPT_PREVIEW, ficha, "1"], check=True, env=env)
+    assert (tmp_path / "preview_hoja.png").is_file()
+    r = subprocess.run([sys.executable, boton.SCRIPT_EXTRAER, "--local", ficha, "1",
+                        "--arquetipo", "bomba_periferica"], capture_output=True, env=env)
+    assert r.returncode == 3 and b"NeedsInput" in r.stderr
+
+
+def test_cambio_de_perfil_sugiere_modelo_y_solo_pide_lo_necesario(boton, monkeypatch):
+    from proveedores import PERFILES, configurar
+    monkeypatch.setattr(boton.os.path, "isfile", lambda p: False)
+    w = Mock(perfiles=list(PERFILES.values()))
+    for i, perfil in enumerate(w.perfiles):
+        tipo = perfil["id"]
+        w.cmbProveedor.SelectedIndex = i
+        w.cmbProveedor.SelectedItem.Tag = tipo
+        w.pwdClave.Clear.reset_mock()
+        boton.GeneradorFamiliasWindow.cambiar_proveedor(w, None, None)
+        w.pwdClave.Clear.assert_called_once()
+        assert bool(w.txtModelo.Text) == (tipo != "compatible")
+        assert w.txtUrl.Text == perfil["url"]
+        assert w.txtUrl.Visibility == (boton.Visibility.Visible if tipo == "compatible"
+                                       else boton.Visibility.Collapsed)
+        assert w.pwdClave.Visibility == (boton.Visibility.Collapsed if tipo == "ollama"
+                                         else boton.Visibility.Visible)
+        if tipo == "compatible":
+            w.txtModelo.Text = "vision"
+            w.txtUrl.Text = "https://example.invalid/v1/chat/completions"
+        w.pwdClave.Password = "" if tipo == "ollama" else "prueba"
+        sesion = boton.GeneradorFamiliasWindow.sesion_ia(w)
+        assert configurar({}, sesion, False)[1] == w.txtModelo.Text
+
+
+def test_gemini_conserva_modelo_configurado_y_admite_edicion(boton, monkeypatch):
+    from proveedores import PERFILES, configurar
+    monkeypatch.setattr(boton.os.path, "isfile", lambda p: True)
+    w = Mock(perfiles=[PERFILES["gemini"]])
+    w.cmbProveedor.SelectedIndex = 0
+    w.cmbProveedor.SelectedItem.Tag = "gemini"
+    w.pwdClave.Password = "prueba"
+    boton.GeneradorFamiliasWindow.cambiar_proveedor(w, None, None)
+    for esperado in ("previo", "escrito"):
+        if esperado == "escrito":
+            w.txtModelo.Text = esperado
+        sesion = boton.GeneradorFamiliasWindow.sesion_ia(w)
+        assert configurar({"modelo": "previo"}, sesion, False)[1] == esperado
+
+
+def test_reintento_descarta_el_indicador_de_error(boton, tmp_path):
+    w = Mock(ficha_actual=str(tmp_path / "ficha.pdf"))
+    Path(w.ficha_actual).touch()
+    ventana = boton.GeneradorFamiliasWindow
+    ventana.presentar_hoja(w, boton.vistas.ErrorVista("Falta Pillow"))
+    assert w.txtPagInfo.Text == "—" and "Pillow" in w.txtSinPreview.Text
+    ventana.mostrar_preview(w, 2)
+    assert w.txtPagInfo.Text == "…" and w.imgPreview.Source is None
+    ventana.presentar_hoja(w, (2, 3, "imagen"))
+    assert w.txtPagInfo.Text == "2 / 3" and w.imgPreview.Source == "imagen"

@@ -1,6 +1,6 @@
 # AutoFamilias · Revisión del catálogo y modelos de visión
 
-**2.0.0-alpha.4** · [Actualizar en Revit](08_ACTUALIZACION.md) · [Resultados de la tercera alfa](10_VALIDACION_REVIT.md) · [Índice](00_LEEME.md)
+**2.0.0-alpha.7** · [Actualizar en Revit](08_ACTUALIZACION.md) · [Resultados de la tercera alfa](10_VALIDACION_REVIT.md) · [Índice](00_LEEME.md)
 
 ## Abrir el editor sin gastar consultas
 
@@ -12,15 +12,15 @@ En **Herramientas → Familias → GeneradorFamilias**, pulsa **Abrir JSON** y e
 2. Pulsa **Avisos** para revisar las advertencias de la familia. Inspecciona los valores supuestos y resuelve las medidas pendientes. Cambia primero las cotas y luego las piezas. Reconstruir desde cotas después de editar piezas requiere recargar el JSON y descartar esas ediciones.
 3. Arrastra el divisor o selecciónalo con Tab y usa las flechas. La primera columna de la tabla permanece fija al desplazarte. Las pestañas separan cotas, piezas, conectores y parámetros del tipo.
 4. Pulsa **Ver en 3D** y ajusta el giro y el zoom. Cambia de tipo y regresa al primero. La última escena se recupera si coincide la geometría, incluidos sus materiales.
-5. Abre **Ajustes de IA, plantilla y archivos** para indicar la plantilla RFT y la carpeta de salida. En una ventana de poca altura, pliega los ajustes para recuperar el nombre y los controles de exportación.
+5. Abre **Ajustes de IA opcional, plantilla y archivos** para indicar la plantilla RFT y la carpeta de salida. En una ventana de poca altura, pliega los ajustes para recuperar el nombre y los controles de exportación.
 6. **Generar familia RFA** incluye todos los tipos. **Exportar IFC** y **STEP y STL** usan el tipo seleccionado. Copia los sólidos temporales antes de cerrar o cambiar de ficha.
 
 ## Configurar un proveedor
 
-![Ajustes del perfil de OpenAI sin credenciales en Revit 2024](identidad/perfiles-alfa4.png)
+**Para abrir y analizar una ficha en tu equipo, deja estos ajustes como están.** Pulsa **Abrir ficha**, indica las páginas y pulsa **Analizar ficha**. El lector local funciona sin clave. Si el formato requiere captura, elige el equipo para completar las medidas.
 
-1. Abre **Ajustes de IA, plantilla y archivos**. Selecciona el servicio y escribe el identificador exacto de un modelo que admita imágenes y respuesta JSON. El acceso al modelo depende de la cuenta. La dirección queda fijada por perfil, salvo en **Personalizado**.
-2. Escribe la clave de sesión del servicio cuando corresponda. Cambiar de proveedor borra el modelo y la clave. Editar la URL personalizada también borra la clave. La selección inicial de cada ventana es Gemini.
+1. Para usar un proveedor, abre **Ajustes de IA opcional, plantilla y archivos**. Elige el servicio. AutoFamilias muestra un modelo sugerido y permite editarlo. Comprueba que tu cuenta tenga acceso. Solo **Personalizado** requiere la URL y el identificador del modelo.
+2. En **Clave de API** pega la credencial emitida por el proveedor para esta sesión. No introduzcas tu contraseña. Al cambiar de proveedor, editar la URL o cerrar la ventana, el complemento borra la clave. Ollama funciona sin clave. Con Gemini puedes dejarla vacía si ya configuraste una en el equipo. Si existe un archivo de configuración de Gemini, **Configuración local** conserva tu elección anterior. Puedes sustituir ese texto por un identificador de modelo.
 3. Pulsa **Comprobar sin enviar**. El motor revisa localmente la configuración, el formato de los campos y la instalación. Esta operación no abre la ficha, no transmite la clave y no valida el saldo, la conexión, los permisos ni la disponibilidad del modelo.
 4. Pulsa **Abrir ficha** y elige las páginas y el equipo. Comprueba el destino en el aviso de **Usar IA** (desde la alfa 6). Al confirmar se transmiten las imágenes de las páginas elegidas y las instrucciones de extracción. El proveedor puede cobrar la operación. La búsqueda web opcional solo se habilita con Gemini.
 
@@ -34,6 +34,21 @@ En **Herramientas → Familias → GeneradorFamilias**, pulsa **Abrir JSON** y e
 | [OpenRouter](https://www.openrouter.ai/docs/guides/overview/multimodal/image-understanding) | [Chat Completions](https://www.openrouter.ai/docs/api/api-reference/chat/create-a-chat-completion) con identificador `proveedor/modelo`. El intermediario puede enviar los datos a terceros. |
 | [Ollama local](https://docs.ollama.com/capabilities/vision) | [API de chat](https://docs.ollama.com/api/chat) en el puerto 11434 de este equipo. Requiere servicio en ejecución y modelo visual instalado, sin clave. El perfil rechaza nombres de modelo que contengan `cloud`. Comprueba también la configuración del servidor. |
 | Personalizado | URL HTTPS completa con ruta para Chat Completions, sin credenciales ni parámetros de consulta. Requiere autenticación Bearer, imágenes PNG en base64 y modo `json_object`. |
+
+### Modelos sugeridos en la alfa 7
+
+Los enlaces llevan a las fichas o guías de los proveedores. Las sugerencias son editables. El complemento no consulta el catálogo de tu cuenta ni descarga modelos.
+
+| Servicio | Modelo sugerido | Dónde obtener la clave |
+|---|---|---|
+| Gemini | [`gemini-3.5-flash-lite`](https://aistudio.google.com/docs/models/gemini-3.5-flash-lite) | Google AI Studio |
+| OpenAI | [`gpt-5-mini`](https://developers.openai.com/api/docs/models/gpt-5-mini) | OpenAI Platform, en tu proyecto |
+| Claude | [`claude-haiku-5-5`](https://platform.claude.com/docs/en/models/haiku-5-5/overview) | Anthropic Console |
+| Mistral | [`ministral-14b-latest`](https://docs.mistral.ai/models/ministral-3-14b-25-12) | Mistral Studio |
+| Groq | [`meta-models/muse-spark-open`](https://console.groq.com/docs/vision) | Groq Console |
+| OpenRouter | [`google/gemini-3.5-flash-lite`](https://openrouter.ai/google/gemini-3.5-flash-lite) | OpenRouter |
+| Ollama | [`gemma3:4b`](https://ollama.com/library/gemma3:4b) | Sin clave. Comprueba los modelos instalados con `ollama list`. |
+| Personalizado | Según el servicio | Pide al administrador la URL completa, el modelo y la clave. |
 
 Los proveedores de nube distintos de Gemini necesitan su propia clave de sesión. La extensión no guarda esas claves en preferencias ni cambia automáticamente a otro proveedor. La comprobación del contenido con el esquema se ejecuta antes de construir la familia.
 

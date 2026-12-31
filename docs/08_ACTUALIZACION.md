@@ -1,6 +1,6 @@
 # Cómo actualizar AutoFamilias en Revit
 
-**Guía para Windows · Versión de referencia 2.0.0-alpha.6**
+**Guía para Windows · Versión de referencia 2.0.0-alpha.7**
 
 Pulsa **Analizar ficha** para leer un PDF en el equipo. **Usar IA** abre el flujo opcional con proveedor. [Prueba con bombas](13_BOMBAS_Y_LECTURA_LOCAL.md).
 
@@ -56,7 +56,13 @@ Get-Content -Raw .\BIM_AutoFamilias\VERSION.json | ConvertFrom-Json | Select-Obj
 
 El preparador crea o reutiliza `.venv` en la raíz, instala dependencias, ejecuta `pip check`, comprueba el motor y corre las pruebas. Puede descargar paquetes de Python. Estas comprobaciones no envían fichas a la IA.
 
-En la alfa 2.0.0-alpha.6 se verificaron **10 recetas y 238 pruebas aprobadas**. El conteo puede cambiar en versiones posteriores. Comprueba que no haya errores y que el preparador muestre la ruta para pyRevit al terminar. Si falla, corrige la causa antes de sustituir la instalación anterior.
+En la alfa 2.0.0-alpha.7 se verificaron **10 recetas y 245 pruebas aprobadas**. El conteo puede cambiar en versiones posteriores. Comprueba que no haya errores y que el preparador muestre la ruta para pyRevit al terminar. Si falla, corrige la causa antes de sustituir la instalación anterior.
+
+### Si la vista previa falla o aparece ModuleNotFoundError
+
+1. Cierra Revit. Desde la raíz de la copia que usa pyRevit, ejecuta `.\Preparar-AutoFamilias.ps1`. El preparador comprueba Python 3.13 de 64 bits e instala las dependencias. Si el entorno se trasladó de otra computadora o falla la comprobación, usa una carpeta nueva según la opción B. Conserva la anterior.
+2. Comprueba la ruta de la extensión según el paso 3. Si ves una sola acción de análisis o sigues viendo el campo URL con Gemini, verifica que Revit esté cargando la copia actualizada.
+3. Abre la [ficha PK 60](13_BOMBAS_Y_LECTURA_LOCAL.md) en Revit. Indica `2`, pulsa **Ver** y comprueba que aparezca **2 / 2**. Pulsa **Analizar ficha**. Deben aparecer dos tipos sin pedir clave. Prueba la página 9 y vuelve a la 2 para comprobar el reintento.
 
 ## 3. Activar la versión en pyRevit
 
@@ -79,7 +85,7 @@ Raíz de la descarga
 
 ## 4. Confirmar la actualización sin gastar consultas de IA
 
-En la cabecera aparecen **Abrir ficha** y **Abrir JSON**. Despliega **Ajustes de IA, plantilla y archivos**. El selector debe contener ocho perfiles. Usa **Comprobar sin enviar** para revisar los campos locales. [Consulta la guía de proveedores y capturas del editor](11_INTERFAZ_Y_PROVEEDORES.md).
+En la cabecera aparecen **Abrir ficha** y **Abrir JSON**. Despliega **Ajustes de IA opcional, plantilla y archivos**. El selector debe contener ocho perfiles. Usa **Comprobar sin enviar** para revisar los campos locales. [Consulta la guía de proveedores y capturas del editor](11_INTERFAZ_Y_PROVEEDORES.md).
 
 Abre un proyecto vacío. En **Abrir JSON** selecciona estos ejemplos de `BIM_AutoFamilias\motor_py3\tests\revit_manual`. El botón **Usar IA** consulta a un proveedor y puede generar cargos. Para esta comprobación basta cargar los JSON.
 

@@ -1684,6 +1684,8 @@ def main():
                 prompt += f"\nEl usuario seleccionó {forzado}. Extrae sólo sus datos."
             try:
                 respuesta, cliente = consultar(ajustes, prompt, hojas)
+            except ImportError:
+                raise
             except Exception as exc:
                 raise ErrorProveedor(mensaje_error(exc)) from None
             try:
@@ -1718,6 +1720,10 @@ def main():
 if __name__ == "__main__":
     try:
         sys.exit(main())
+    except ImportError as error:
+        from config_app import aviso_dependencia
+        print(aviso_dependencia(error), file=sys.stderr)
+        sys.exit(1)
     except Exception as error:
         from proveedores import ErrorConfiguracion, ErrorProveedor
         from reconocer_local import ErrorLectura

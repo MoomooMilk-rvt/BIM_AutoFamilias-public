@@ -23,3 +23,11 @@ def cargar_config():
     if clave is not None:
         config["gemini_api_key"] = clave
     return config
+
+
+def aviso_dependencia(error):
+    paquetes = {"PIL": "Pillow", "pypdfium2": "pypdfium2", "pypdfium2_raw": "pypdfium2",
+                "pint": "pint", "pydantic": "pydantic", "pydantic_core": "pydantic-core",
+                "google": "google-genai", "numpy": "numpy"}
+    paquete = paquetes.get((error.name or "").split(".")[0], "una dependencia del motor")
+    return f"No se pudo cargar {paquete}. Cierra Revit y ejecuta Preparar-AutoFamilias.ps1 en la raíz de AutoFamilias."

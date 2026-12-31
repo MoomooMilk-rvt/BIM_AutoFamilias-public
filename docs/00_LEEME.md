@@ -2,6 +2,10 @@
 
 ![Propuesta de icono para AutoFamilias](identidad/autofamilias-96.png)
 
+## AutoFamilias 2.0.0-alpha.7
+
+[Reparar el visor de PDF](08_ACTUALIZACION.md) · [Modelo sugerido y clave de API por proveedor](11_INTERFAZ_Y_PROVEEDORES.md)
+
 ## AutoFamilias 2.0.0-alpha.6
 
 [Leer fichas sin clave y comprobar bombas en Revit](13_BOMBAS_Y_LECTURA_LOCAL.md)

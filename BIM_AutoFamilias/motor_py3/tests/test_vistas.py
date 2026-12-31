@@ -77,3 +77,29 @@ def test_limite_de_pantalla_no_amplia_recortes(size, esperado):
     from render_preview import vista_pantalla
     with Image.new("RGB", size) as imagen:
         assert vista_pantalla(imagen).size == esperado
+
+
+def test_error_de_instalacion_no_se_guarda_en_cache(cola):
+    from autofamilias_vistas import ErrorVista
+    c, tareas, vistas = cola
+    c.pedir("A", 2, "", 1)
+    fallo = ErrorVista("Falta Pillow")
+    tareas[0][1](fallo)
+    c.pedir("A", 2, "", 1)
+    assert vistas == [fallo] and len(tareas) == 2 and not c.cache
+
+
+@pytest.mark.parametrize("script,paquete", [("render_preview.py", "Pillow"),
+                                            ("extraer_ficha.py", "pydantic")])
+def test_dependencia_ausente_indica_reparacion(tmp_path, script, paquete):
+    import json
+    import subprocess
+    import sys
+    from pathlib import Path
+    ruta = Path(__file__).resolve().parents[1] / script
+    r = subprocess.run([sys.executable, "-E", "-S", "-X", "utf8", ruta,
+                        tmp_path / "ficha.pdf", "1"], capture_output=True, encoding="utf8")
+    assert r.returncode != 0
+    texto = json.loads(r.stdout)["error"] if script == "render_preview.py" else r.stderr
+    assert paquete in texto and "Preparar-AutoFamilias.ps1" in texto
+    assert "Traceback" not in texto and "ModuleNotFoundError" not in texto

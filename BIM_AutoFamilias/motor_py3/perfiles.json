@@ -3,48 +3,56 @@
     "id": "gemini",
     "nombre": "Gemini",
     "url": "",
-    "ayuda": "Deja el modelo vacío para usar la configuración de Gemini. La clave local es opcional si indicas una de sesión."
+    "ayuda": "Clave de API de Google AI Studio. Déjala vacía si ya la configuraste en el equipo. Borra el modelo para usar la configuración local.",
+    "modelo": "gemini-3.5-flash-lite"
   },
   {
     "id": "compatible",
     "nombre": "Personalizado",
     "url": "",
-    "ayuda": "Usa un modelo de visión y la URL HTTPS completa de Chat Completions. Confirma el destino antes de enviar la ficha."
+    "ayuda": "Pide al administrador el modelo de visión, la URL HTTPS completa de Chat Completions y la clave de API del servicio.",
+    "modelo": ""
   },
   {
     "id": "claude",
     "nombre": "Claude",
     "url": "https://api.anthropic.com/v1/messages",
-    "ayuda": "Escribe el identificador de un modelo de visión habilitado en Anthropic y su clave de API."
+    "ayuda": "Copia la clave de API de Anthropic Console. Puedes cambiar el modelo por otro con visión habilitado en tu cuenta.",
+    "modelo": "claude-haiku-5-5"
   },
   {
     "id": "openai",
     "nombre": "OpenAI",
     "url": "https://api.openai.com/v1/responses",
-    "ayuda": "Usa la clave de API de OpenAI y el identificador de un modelo de visión con Responses y salida JSON."
+    "ayuda": "Copia la clave de API de tu proyecto en OpenAI Platform. La contraseña de ChatGPT no sirve aquí.",
+    "modelo": "gpt-5-mini"
   },
   {
     "id": "mistral",
     "nombre": "Mistral",
     "url": "https://api.mistral.ai/v1/chat/completions",
-    "ayuda": "Elige un modelo con visión en Mistral, por ejemplo ministral-14b-latest, e indica tu clave de API."
+    "ayuda": "Copia la clave de API de Mistral Studio. Usa un modelo de tu cuenta que admita imágenes y respuestas JSON.",
+    "modelo": "ministral-14b-latest"
   },
   {
     "id": "groq",
     "nombre": "Groq",
     "url": "https://api.groq.com/openai/v1/chat/completions",
-    "ayuda": "Indica un modelo de visión con salida JSON habilitado en Groq y la clave de tu cuenta."
+    "ayuda": "Copia la clave de API de Groq Console. Comprueba que el modelo admite imágenes y está disponible en tu cuenta.",
+    "modelo": "meta-models/muse-spark-open"
   },
   {
     "id": "openrouter",
     "nombre": "OpenRouter",
     "url": "https://openrouter.ai/api/v1/chat/completions",
-    "ayuda": "Indica proveedor/modelo con visión y JSON. OpenRouter puede transmitir la ficha a terceros."
+    "ayuda": "Copia la clave de API de OpenRouter. Usa el formato proveedor/modelo. OpenRouter puede enviar la ficha a terceros.",
+    "modelo": "google/gemini-3.5-flash-lite"
   },
   {
     "id": "ollama",
     "nombre": "Ollama local",
     "url": "http://127.0.0.1:11434/api/chat",
-    "ayuda": "Escribe el nombre de un modelo de visión instalado en este equipo. Requiere Ollama en el puerto 11434. Sin clave."
+    "ayuda": "Sin clave. Inicia Ollama y escribe el nombre de un modelo de visión instalado en este equipo. Puedes consultarlo con ollama list.",
+    "modelo": "gemma3:4b"
   }
 ]

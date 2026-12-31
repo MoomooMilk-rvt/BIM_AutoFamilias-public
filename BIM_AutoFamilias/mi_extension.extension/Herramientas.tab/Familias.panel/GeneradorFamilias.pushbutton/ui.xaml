@@ -166,7 +166,7 @@
                     <CheckBox x:Name="chkBuscarWeb" Content="Consultar web" VerticalAlignment="Center" Margin="14,0,0,0" ToolTip="Solo con Usar IA y Gemini. La ficha conserva prioridad."/>
                     <TextBlock x:Name="txtProveedor" Foreground="#486277" Text="Gemini" TextAlignment="Right" VerticalAlignment="Center" Margin="6,0,12,0" TextTrimming="CharacterEllipsis"/>
                 </DockPanel>
-                <Expander Grid.Row="1" x:Name="ajustes" Header="Ajustes de IA, plantilla y archivos" Margin="3,6,0,0" Foreground="#344F62">
+                <Expander Grid.Row="1" x:Name="ajustes" Header="Ajustes de IA opcional, plantilla y archivos" Margin="3,6,0,0" Foreground="#344F62">
                     <Grid Margin="0,6,0,0">
                         <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
                         <Grid.ColumnDefinitions>
@@ -178,10 +178,12 @@
                             <Label Content="Provee_dor" Target="{Binding ElementName=cmbProveedor}"/>
                             <ComboBox x:Name="cmbProveedor" Width="134" AutomationProperties.Name="Proveedor de IA"/>
                             <Label Content="_Modelo" Target="{Binding ElementName=txtModelo}"/>
-                            <TextBox x:Name="txtModelo" Width="170" ToolTip="Identificador del modelo de visión"/>
-                            <PasswordBox DockPanel.Dock="Right" x:Name="pwdClave" Width="138" VerticalContentAlignment="Center" AutomationProperties.Name="Clave de sesión"/>
-                            <Label DockPanel.Dock="Right" Content="_Clave de sesión" Target="{Binding ElementName=pwdClave}"/>
-                            <Label Content="_URL" Target="{Binding ElementName=txtUrl}"/>
+                            <TextBox x:Name="txtModelo" Width="224" ToolTip="Modelo de visión sugerido. Puedes escribir otro disponible en tu cuenta."/>
+                            <PasswordBox DockPanel.Dock="Right" x:Name="pwdClave" Width="150" VerticalContentAlignment="Center"
+                                         AutomationProperties.Name="Clave de API para esta sesión"
+                                         ToolTip="Pega la clave de API del proveedor. Se borra al cerrar o cambiar de proveedor."/>
+                            <Label x:Name="lblClave" DockPanel.Dock="Right" Content="_Clave de API" Target="{Binding ElementName=pwdClave}"/>
+                            <Label x:Name="lblUrl" Content="_URL" Target="{Binding ElementName=txtUrl}"/>
                             <TextBox x:Name="txtUrl" IsEnabled="False" ToolTip="Dirección HTTPS del servicio de visión compatible"/>
                         </DockPanel>
                         <DockPanel Margin="5,4,0,1">

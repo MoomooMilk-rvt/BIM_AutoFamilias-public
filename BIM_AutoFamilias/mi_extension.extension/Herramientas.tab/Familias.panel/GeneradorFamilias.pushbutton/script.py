@@ -47,6 +47,7 @@ if os.path.isfile(PYTHON_LOCAL):
 SCRIPT_CAD = os.path.join(BASE_DIR, "motor_py3", "generar_cad.py")
 SCRIPT_EXTRAER = os.path.join(BASE_DIR, "motor_py3", "extraer_ficha.py")
 SCRIPT_PREVIEW = os.path.join(BASE_DIR, "motor_py3", "render_preview.py")
+MODELO_CONFIGURADO = "Configuración local"
 SALIDA_DEFAULT = os.path.join(BASE_DIR, "salidas")
 
 PREFS_PATH = os.path.join(SCRIPT_DIR, "prefs.json")
@@ -865,16 +866,25 @@ class GeneradorFamiliasWindow(forms.WPFWindow):
         self.txtAyudaProveedor.Text = perfil["ayuda"]
         if perfil["id"] != "gemini":
             self.chkBuscarWeb.IsChecked = False
-        self.txtUrl.Text = perfil["url"]
-        self.txtUrl.ToolTip = perfil["url"] or ("Gemini usa su conexión integrada." if perfil["id"] == "gemini"
-                                                 else "Dirección HTTPS de Chat Completions")
-        self.txtModelo.Text = ""
         self.pwdClave.Clear()
+        self.txtUrl.Text = perfil["url"]
+        self.txtUrl.Visibility = self.lblUrl.Visibility = (
+            Visibility.Visible if perfil["id"] == "compatible" else Visibility.Collapsed)
+        self.pwdClave.Visibility = self.lblClave.Visibility = (
+            Visibility.Collapsed if perfil["id"] == "ollama" else Visibility.Visible)
+        self.txtModelo.Width = 160 if perfil["id"] == "compatible" else 224
+        configurado = perfil["id"] == "gemini" and os.path.isfile(
+            os.path.join(BASE_DIR, "motor_py3", "config.json"))
+        self.txtModelo.Text = MODELO_CONFIGURADO if configurado else perfil["modelo"]
         self.actualizar_acciones()
 
     def sesion_ia(self):
-        return {"proveedor": self.cmbProveedor.SelectedItem.Tag, "url": self.txtUrl.Text.strip(),
-                "modelo": self.txtModelo.Text.strip(), "clave": self.pwdClave.Password}
+        proveedor = self.cmbProveedor.SelectedItem.Tag
+        modelo = self.txtModelo.Text.strip()
+        if proveedor == "gemini" and modelo == MODELO_CONFIGURADO:
+            modelo = ""
+        return {"proveedor": proveedor, "url": self.txtUrl.Text.strip(),
+                "modelo": modelo, "clave": self.pwdClave.Password}
 
     def comprobar_ajustes(self, sender, e):
         if self._activo:
@@ -929,7 +939,11 @@ class GeneradorFamiliasWindow(forms.WPFWindow):
             forms.alert("Quedaron archivos temporales en " + self.carpeta)
 
     def entorno(self):
-        return dict(os.environ, BIM_AUTOFAMILIAS_RUN=self.carpeta, PYTHONIOENCODING="utf-8")
+        # Las rutas del intérprete de Revit pueden ocultar las bibliotecas de .venv.
+        entorno = dict((k, v) for k, v in os.environ.items() if not k.upper().startswith("PYTHON"))
+        entorno.update(BIM_AUTOFAMILIAS_RUN=self.carpeta, PYTHONIOENCODING="utf-8",
+                       PYTHONUTF8="1", PYTHONNOUSERSITE="1")
+        return entorno
 
     def nueva_corrida(self):
         self.vistas.limpiar()
@@ -962,7 +976,7 @@ class GeneradorFamiliasWindow(forms.WPFWindow):
         self.avisos = []
         self.btnAvisos.Visibility = Visibility.Collapsed
         self.txtResumen.Text = "Sin modelo cargado"
-        self.txtEstado.Text = "Abre una ficha para analizarla o un JSON para trabajar sin IA."
+        self.txtEstado.Text = "Abre la ficha y pulsa Analizar ficha para trabajar sin conexión ni clave."
         self.actualizar_acciones()
 
     def _primer_numero_pagina(self, texto):
@@ -978,6 +992,7 @@ class GeneradorFamiliasWindow(forms.WPFWindow):
         self.tabHoja.IsSelected = True
         self.imgPreview.Source = None
         self.txtSinPreview.Visibility = Visibility.Visible
+        self.txtPagInfo.Text = "…"
         self.txtSinPreview.Text = "Cargando la hoja {}…".format(num_pagina)
         try:
             archivo = os.stat(self.ficha_actual)
@@ -989,14 +1004,21 @@ class GeneradorFamiliasWindow(forms.WPFWindow):
             self.presentar_hoja(None)
 
     def lanzar_hoja(self, solicitud, terminar):
+        if not os.path.isfile(PYTHON_EXE) or not os.path.isfile(SCRIPT_PREVIEW):
+            terminar(vistas.ErrorVista(vistas.ERROR_MOTOR))
+            return
         entorno = self.entorno()
         vistas.iniciar(self.Dispatcher, lambda: vistas.renderizar(
             PYTHON_EXE, SCRIPT_PREVIEW, solicitud, entorno), terminar)
 
     def presentar_hoja(self, resultado):
-        if resultado is None:
-            self.txtSinPreview.Text = "No se pudo abrir la hoja. Revisa el archivo y vuelve a intentar."
+        if resultado is None or isinstance(resultado, vistas.ErrorVista):
+            self.txtSinPreview.Text = (resultado.mensaje if resultado is not None else
+                                       "No se pudo mostrar la hoja. Comprueba que el archivo siga disponible.")
             self.txtPagInfo.Text = "—"
+            self.total_paginas = 0
+            self.pagina_actual = 1
+            self.actualizar_acciones()
             return
         self.pagina_actual, self.total_paginas, imagen = resultado
         self.txtPagInfo.Text = "{} / {}".format(self.pagina_actual, self.total_paginas)
@@ -1041,7 +1063,7 @@ class GeneradorFamiliasWindow(forms.WPFWindow):
 
     def iniciar_lectura(self, sender, e, local):
         if not os.path.exists(PYTHON_EXE) or not os.path.exists(SCRIPT_EXTRAER):
-            forms.alert("No se encontró Python 3 o extraer_ficha.py en:\n{}".format(BASE_DIR), exitscript=False)
+            forms.alert("Falta el motor. Cierra Revit y ejecuta Preparar-AutoFamilias.ps1 en la raíz de AutoFamilias.", exitscript=False)
             return
 
         if not self.ficha_actual or not os.path.exists(self.ficha_actual):
@@ -1058,14 +1080,14 @@ class GeneradorFamiliasWindow(forms.WPFWindow):
             return
         sesion = self.sesion_ia()
         perfil = sesion["proveedor"]
-        if (perfil != "gemini" and not sesion["modelo"]) or (perfil == "compatible" and not sesion["url"]):
+        if perfil != "gemini" and not sesion["modelo"]:
             self.ajustes.IsExpanded = True
-            self.txtEstado.Text = "Completa el modelo y la dirección del servicio en Ajustes."
+            self.txtEstado.Text = "Indica el modelo de visión en Ajustes."
             self.txtModelo.Focus()
             return
         if perfil not in ("gemini", "ollama") and not sesion["clave"]:
             self.ajustes.IsExpanded = True
-            self.txtEstado.Text = "Indica la clave de sesión de este proveedor."
+            self.txtEstado.Text = "Pega la clave de API de {} en Ajustes.".format(self.txtProveedor.Text)
             self.pwdClave.Focus()
             return
         destino = sesion["url"] or "Gemini"
@@ -1082,8 +1104,8 @@ class GeneradorFamiliasWindow(forms.WPFWindow):
             aviso = "Verifica que el modelo esté instalado localmente."
         elif perfil == "openrouter":
             aviso += " OpenRouter puede transmitir la ficha a otros proveedores."
-        if not forms.alert("Se enviarán las páginas seleccionadas a {}. {} ¿Continuar?".format(
-                destino, aviso), yes=True, no=True):
+        if not forms.alert("Se enviarán las páginas seleccionadas a {}. Modelo elegido · {}. {} ¿Continuar?".format(
+                destino, sesion["modelo"] or MODELO_CONFIGURADO, aviso), yes=True, no=True):
             return
         self.nueva_corrida()
         paginas = self.txtPaginas.Text.strip()
@@ -1137,8 +1159,9 @@ class GeneradorFamiliasWindow(forms.WPFWindow):
                 else:
                     lineas = (err or b"").decode("utf-8", "replace").strip().splitlines()
                     detalle = lineas[-1][:260] if lineas else "No se pudo completar el análisis."
-                    if len(lineas) != 1 or (sesion.get("clave") and sesion["clave"] in detalle):
-                        detalle = "Revisa el motor y la configuración del proveedor."
+                    if (len(lineas) != 1 or detalle.startswith("No Python at") or
+                            (sesion.get("clave") and sesion["clave"] in detalle)):
+                        detalle = "No se pudo ejecutar el motor. Cierra Revit y ejecuta Preparar-AutoFamilias.ps1."
             except Exception:
                 codigo = 1
             finally:

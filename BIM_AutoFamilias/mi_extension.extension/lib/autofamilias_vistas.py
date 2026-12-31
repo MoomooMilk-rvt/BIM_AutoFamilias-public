@@ -7,6 +7,14 @@ import tempfile
 from collections import OrderedDict
 
 
+class ErrorVista(object):
+    def __init__(self, mensaje):
+        self.mensaje = mensaje
+
+
+ERROR_MOTOR = "No se pudo iniciar el visor. Cierra Revit y ejecuta Preparar-AutoFamilias.ps1."
+
+
 class Vistas(object):
     def __init__(self, lanzar, presentar, limite=32 * 1024 * 1024):
         self.lanzar = lanzar
@@ -39,7 +47,7 @@ class Vistas(object):
 
     def _fin(self, clave, valor):
         self.activa = None
-        if valor is not None and self.sesion == clave[0]:
+        if valor is not None and not isinstance(valor, ErrorVista) and self.sesion == clave[0]:
             imagen = valor[2]
             peso = imagen.PixelHeight * imagen.PixelWidth * 4
             if peso <= self.limite:
@@ -66,11 +74,12 @@ def renderizar(python, script, solicitud, entorno):
             env=dict(entorno, BIM_AUTOFAMILIAS_RUN=carpeta),
             stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, creationflags=0x08000000)
         salida, _ = proceso.communicate(evidencia.encode("utf-8"))
-        if proceso.returncode:
-            return None
-        info = json.loads(salida.decode("utf-8").strip().splitlines()[-1])
-        if not info.get("ok"):
-            return None
+        try:
+            info = json.loads(salida.decode("utf-8").strip().splitlines()[-1])
+        except (ValueError, IndexError):
+            return ErrorVista(ERROR_MOTOR)
+        if proceso.returncode or not info.get("ok"):
+            return ErrorVista(info.get("error") or ERROR_MOTOR)
         imagen = BitmapImage()
         imagen.BeginInit()
         imagen.CacheOption = BitmapCacheOption.OnLoad

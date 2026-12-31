@@ -1,8 +1,7 @@
 import sys
 import json
 from pathlib import Path
-from lectura import imagenes
-from config_app import PREVIEW_PNG
+from config_app import PREVIEW_PNG, aviso_dependencia
 
 
 def recorte(ruta, pagina, texto, imagen):
@@ -36,20 +35,35 @@ def vista_pantalla(imagen):
 
 
 def main():
-    pagina = max(1, int(sys.argv[2])) if len(sys.argv) > 2 else 1
-    total, hojas = imagenes(Path(sys.argv[1]), lambda n: [min(n, pagina) - 1], 120)
+    from lectura import imagenes
+    pagina = int(sys.argv[2]) if len(sys.argv) > 2 else 1
+
+    def seleccionar(total):
+        if not 1 <= pagina <= total:
+            raise IndexError
+        return [pagina - 1]
+
+    total, hojas = imagenes(Path(sys.argv[1]), seleccionar, 120)
     PREVIEW_PNG.parent.mkdir(parents=True, exist_ok=True)
     evidencia = sys.argv[3] if len(sys.argv) > 3 else ""
     if evidencia == "--evidencia-stdin":
         evidencia = sys.stdin.buffer.read(1024).decode("utf-8")[:240]
-    vista = recorte(Path(sys.argv[1]), min(pagina, total), evidencia, hojas[0])
+    vista = recorte(Path(sys.argv[1]), pagina, evidencia, hojas[0])
     vista_pantalla(vista).save(PREVIEW_PNG, "PNG")
-    print(json.dumps({"ok": True, "total": total, "pagina": min(total, pagina), "png": str(PREVIEW_PNG)}))
+    print(json.dumps({"ok": True, "total": total, "pagina": pagina, "png": str(PREVIEW_PNG)}))
 
 
 if __name__ == "__main__":
     try:
         main()
-    except Exception:
-        print(json.dumps({"ok": False, "error": "No se pudo abrir la ficha. Revisa el formato y la página."}))
+    except Exception as error:
+        if isinstance(error, ImportError):
+            mensaje = aviso_dependencia(error)
+        elif isinstance(error, IndexError):
+            mensaje = "La página indicada no existe. Elige otra página."
+        elif isinstance(error, PermissionError):
+            mensaje = "Comprueba los permisos de lectura de la ficha y de escritura en la carpeta temporal."
+        else:
+            mensaje = "No se pudo abrir la ficha. Comprueba si está vacía, dañada o protegida."
+        print(json.dumps({"ok": False, "error": mensaje}))
         sys.exit(1)

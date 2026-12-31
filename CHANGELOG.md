@@ -1,5 +1,9 @@
 # AutoFamilias
 
+## 2.0.0-alpha.7 · 2026-12-30
+
+El motor omite rutas de Python heredadas de Revit. El visor identifica dependencias ausentes y páginas inexistentes, y permite volver a intentar la carga. Siete perfiles sugieren un modelo editable. Solo Personalizado pide la URL. Ollama oculta la clave de API. [Actualizar y comprobar](docs/08_ACTUALIZACION.md).
+
 ## 2.0.0-alpha.6 · 2026-12-30
 
 **Analizar ficha** lee las tablas compatibles sin clave. **Usar IA** mantiene el envío opcional con confirmación. Se incorporan bombas periféricas PK y autocebantes JSW. [Resultados y límites](docs/13_BOMBAS_Y_LECTURA_LOCAL.md).

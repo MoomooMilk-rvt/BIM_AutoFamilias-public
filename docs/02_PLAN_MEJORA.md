@@ -10,6 +10,12 @@ El autor autorizó el arranque y resolvió D1–D7. Rigen las respuestas de Hoja
 
 Consulta el [instructivo de actualización](08_ACTUALIZACION.md) para instalar cada revisión. El autor indicó hacer commit y push tras cada modificación verificada. La instalación de cada usuario se actualiza por separado.
 
+### Ejecución de 2.0.0-alpha.7
+
+El autor aprobó corregir el visor y los ajustes de IA, verificar en Revit y publicar en el repositorio público. El motor aísla las rutas de Python heredadas y muestra cómo reparar dependencias ausentes. El visor admite reintentos y distingue una página inexistente. Los [ocho perfiles](11_INTERFAZ_Y_PROVEEDORES.md) tienen ayuda específica y siete sugieren un modelo editable.
+
+En Revit 2024 se reprodujo el error de la alfa 6 al simular un conflicto de Pillow. En la alfa 7 se comprobó la misma página de la bomba PK con el conflicto activo, el aviso al usar un entorno vacío y la recuperación al restaurar el motor. Los cinco PDF del ensayo entregaron 27 tipos. En el lote externo se visualizaron 44 páginas de 26 PDF. El motor reconoció automáticamente 21 fichas y conservó las 126 cotas de control. Pasaron 245 pruebas del motor e interfaz y 5 de privacidad. Quedan por comprobar la instalación de origen, otras versiones de Revit y el acceso real de cada cuenta a los modelos.
+
 ### Ejecución de 2.0.0-alpha.6
 
 [Lectura local de fichas y bombas compactas](13_BOMBAS_Y_LECTURA_LOCAL.md). El autor aprobó integrar el análisis sin clave y comprobar volúmenes y puertos. F2 incorpora lectura de tablas y OCR local de apoyo. F3 y F4 añaden dos recetas. F5 separa la acción de IA. F6 comprobó en Revit 2024 tres familias con 16 tipos, 424 sólidos visibles y 32 puertos al sumar los tipos. Pasaron 238 pruebas del motor y la interfaz y 5 de privacidad. Quedan pendientes otros formatos, la revisión de detalles aproximados y las demás versiones de Revit.
